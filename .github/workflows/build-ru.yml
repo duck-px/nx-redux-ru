@@ -2,39 +2,29 @@
 # Сборка NX Redux с русским интерфейсом.
 # Берёт исходники NX Redux у автора (nx-redux/nx-handheld, тег v2.5.1),
 # накладывает nx-redux-ru.patch из этого репозитория и собирает прошивку.
-# Запуск: вкладка Actions -> "Build NX Redux RU" -> Run workflow.
+# Запускается сам после сохранения этого файла (или вкладка Actions -> Run workflow).
+# Другое устройство: поменяйте DEVICE ниже на brick или smartpro.
 # Результат: внизу страницы запуска, раздел Artifacts -> NXRedux-RU.
 name: Build NX Redux RU
 
 # yamllint disable-line rule:truthy
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-ru.yml"
+      - "nx-redux-ru.patch"
   workflow_dispatch:
-    inputs:
-      device:
-        description: "Устройство"
-        default: "brickpro"
-        required: true
-        type: choice
-        options:
-          - brickpro
-          - brick
-          - smartpro
-      ref:
-        description: "Версия NX Redux (тег), под которую сделан патч"
-        default: "v2.5.1"
-        required: true
-        type: string
-      upstream:
-        description: "Репозиторий автора"
-        default: "nx-redux/nx-handheld"
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 env:
   PLATFORM: tg5040
+  UPSTREAM: nx-redux/nx-handheld
+  REF: v2.5.1
+  DEVICE: brickpro
 
 jobs:
   core-matrix:
@@ -45,8 +35,8 @@ jobs:
       - name: Checkout NX Redux
         uses: actions/checkout@v5.0.0
         with:
-          repository: ${{ inputs.upstream }}
-          ref: ${{ inputs.ref }}
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ env.REF }}
 
       - name: Generate cores matrix
         id: cores
@@ -65,8 +55,8 @@ jobs:
       - name: Checkout NX Redux
         uses: actions/checkout@v5.0.0
         with:
-          repository: ${{ inputs.upstream }}
-          ref: ${{ inputs.ref }}
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ env.REF }}
 
       - name: Compute core cache key
         id: cache-key
@@ -126,15 +116,15 @@ jobs:
       - name: Checkout NX Redux
         uses: actions/checkout@v5.0.0
         with:
-          repository: ${{ inputs.upstream }}
-          ref: ${{ inputs.ref }}
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ env.REF }}
 
       - name: Restore cached prebuilt
         id: cache
         uses: actions/cache@v5
         with:
           path: workspace/all/prebuilts/output/
-          key: prebuilt-tg5040-${{ matrix.prebuilt }}-${{ inputs.ref }}
+          key: prebuilt-tg5040-${{ matrix.prebuilt }}-${{ env.REF }}
 
       - name: Build ${{ matrix.prebuilt }}
         if: steps.cache.outputs.cache-hit != 'true'
@@ -155,8 +145,8 @@ jobs:
       - name: Checkout NX Redux
         uses: actions/checkout@v5.0.0
         with:
-          repository: ${{ inputs.upstream }}
-          ref: ${{ inputs.ref }}
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ env.REF }}
           fetch-depth: 0
 
       - name: Checkout this repository (the patch)
@@ -203,12 +193,12 @@ jobs:
 
       - name: Package
         run: |
-          case "${{ inputs.device }}" in
+          case "${{ env.DEVICE }}" in
             brickpro) DEV="brickpro=tg5040,768p,1024x768" ;;
             brick)    DEV="brick=tg5040,768p,1024x768" ;;
             smartpro) DEV="smartpro=tg5040,720p,1280x720" ;;
           esac
-          make package DEVICES="$DEV" BUILD_TAG=${{ inputs.ref }} RELEASE_NAME=NXRedux-${{ inputs.ref }}-RU
+          make package DEVICES="$DEV" BUILD_TAG=${{ env.REF }} RELEASE_NAME=NXRedux-${{ env.REF }}-RU
 
       - name: Upload firmware
         uses: actions/upload-artifact@v6.0.0
