@@ -1,0 +1,217 @@
+---
+# Сборка NX Redux с русским интерфейсом.
+# Берёт исходники NX Redux у автора (nx-redux/nx-handheld, тег v2.5.1),
+# накладывает nx-redux-ru.patch из этого репозитория и собирает прошивку.
+# Запуск: вкладка Actions -> "Build NX Redux RU" -> Run workflow.
+# Результат: внизу страницы запуска, раздел Artifacts -> NXRedux-RU.
+name: Build NX Redux RU
+
+# yamllint disable-line rule:truthy
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "Устройство"
+        default: "brickpro"
+        required: true
+        type: choice
+        options:
+          - brickpro
+          - brick
+          - smartpro
+      ref:
+        description: "Версия NX Redux (тег), под которую сделан патч"
+        default: "v2.5.1"
+        required: true
+        type: string
+      upstream:
+        description: "Репозиторий автора"
+        default: "nx-redux/nx-handheld"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  PLATFORM: tg5040
+
+jobs:
+  core-matrix:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      cores: ${{ steps.cores.outputs.cores }}
+    steps:
+      - name: Checkout NX Redux
+        uses: actions/checkout@v5.0.0
+        with:
+          repository: ${{ inputs.upstream }}
+          ref: ${{ inputs.ref }}
+
+      - name: Generate cores matrix
+        id: cores
+        run: |
+          CORES="$(make cores-json)"
+          echo "cores=$CORES" >> $GITHUB_OUTPUT
+
+  build-core:
+    needs: core-matrix
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: true
+      matrix:
+        core: ${{ fromJson(needs.core-matrix.outputs.cores) }}
+    steps:
+      - name: Checkout NX Redux
+        uses: actions/checkout@v5.0.0
+        with:
+          repository: ${{ inputs.upstream }}
+          ref: ${{ inputs.ref }}
+
+      - name: Compute core cache key
+        id: cache-key
+        run: |
+          FILES="workspace/tg5040/cores/Makefile workspace/all/cores/Makefile"
+          if [ -f "workspace/tg5040/cores/patches/${{ matrix.core }}.patch" ]; then
+            FILES="$FILES workspace/tg5040/cores/patches/${{ matrix.core }}.patch"
+          fi
+          for f in workspace/all/cores/patches/${{ matrix.core }}/*.patch; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          FILES="$FILES workspace/all/cores/apply-patches.sh"
+          for f in $(find workspace/all/cores/${{ matrix.core }} -type f 2>/dev/null | sort); do
+            FILES="$FILES $f"
+          done
+          case "${{ matrix.core }}" in
+            gpsp|mgba)
+              for f in $(find workspace/all/cores/sio_lockstep -type f 2>/dev/null | sort); do
+                FILES="$FILES $f"
+              done
+              ;;
+          esac
+          HASH=$(cat $FILES | sha256sum | cut -d' ' -f1)
+          echo "hash=$HASH" >> $GITHUB_OUTPUT
+
+      - name: Restore cached core
+        id: cache
+        uses: actions/cache@v5
+        with:
+          path: workspace/tg5040/cores/output/
+          key: core-tg5040-${{ matrix.core }}-${{ steps.cache-key.outputs.hash }}
+
+      - name: Fetch ${{ matrix.core }} build inputs
+        if: steps.cache.outputs.cache-hit != 'true' && hashFiles(format('workspace/all/cores/{0}/fetch-deps.sh', matrix.core)) != ''
+        run: sh workspace/all/cores/${{ matrix.core }}/fetch-deps.sh tg5040
+
+      - name: Build ${{ matrix.core }} core
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: make build-core CORE=${{ matrix.core }}
+
+      - name: Upload core
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: core-tg5040-${{ matrix.core }}.zip
+          path: workspace/tg5040/cores/output/
+
+  build-prebuilt:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { prebuilt: ffplay }
+          - { prebuilt: rsync }
+          - { prebuilt: sdl2-drastic }
+    steps:
+      - name: Checkout NX Redux
+        uses: actions/checkout@v5.0.0
+        with:
+          repository: ${{ inputs.upstream }}
+          ref: ${{ inputs.ref }}
+
+      - name: Restore cached prebuilt
+        id: cache
+        uses: actions/cache@v5
+        with:
+          path: workspace/all/prebuilts/output/
+          key: prebuilt-tg5040-${{ matrix.prebuilt }}-${{ inputs.ref }}
+
+      - name: Build ${{ matrix.prebuilt }}
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: make build-prebuilt PLATFORM=tg5040 PREBUILT=${{ matrix.prebuilt }}
+
+      - name: Upload prebuilt
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: prebuilt-tg5040-${{ matrix.prebuilt }}
+          path: workspace/all/prebuilts/output/
+
+  build:
+    needs:
+      - build-core
+      - build-prebuilt
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout NX Redux
+        uses: actions/checkout@v5.0.0
+        with:
+          repository: ${{ inputs.upstream }}
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Checkout this repository (the patch)
+        uses: actions/checkout@v5.0.0
+        with:
+          path: ru-patch
+
+      - name: Apply Russian translation
+        run: |
+          git apply --binary --whitespace=nowarn ru-patch/nx-redux-ru.patch
+          rm -rf ru-patch
+          python3 scripts/i18n/gen-i18n.py
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zipmerge
+
+      - name: Setup
+        run: make setup
+
+      - name: ScreenScraper credentials (none in this build)
+        run: sh scripts/gen-ss-credentials.sh --optional
+
+      - name: Download prebuilts
+        uses: actions/download-artifact@v7.0.0
+        with:
+          path: workspace/all/prebuilts/output/
+          pattern: prebuilt-*
+          merge-multiple: true
+
+      - name: Download cores
+        uses: actions/download-artifact@v7.0.0
+        with:
+          path: workspace/tg5040/cores/output/
+          pattern: core-tg5040-*
+          merge-multiple: true
+
+      - name: Build (tg5040)
+        run: make common PLATFORM=tg5040
+
+      - name: Special
+        run: make special
+
+      - name: Package
+        run: |
+          case "${{ inputs.device }}" in
+            brickpro) DEV="brickpro=tg5040,768p,1024x768" ;;
+            brick)    DEV="brick=tg5040,768p,1024x768" ;;
+            smartpro) DEV="smartpro=tg5040,720p,1280x720" ;;
+          esac
+          make package DEVICES="$DEV" BUILD_TAG=${{ inputs.ref }} RELEASE_NAME=NXRedux-${{ inputs.ref }}-RU
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: NXRedux-RU
+          path: releases/*.zip
