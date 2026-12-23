@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index bc29e47..ae79072 100644
+index bc29e47..fbddc73 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -178,6 +178,12 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+@@ -178,6 +178,13 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
  	cp ./workspace/all/extras/build/$(PLATFORM)/extras.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/
  	cp ./workspace/all/cheatdb/build/$(PLATFORM)/cheatdb.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/catalog/cheatdb/pak/
  
@@ -11,10 +11,20 @@ index bc29e47..ae79072 100644
 +	# Game Check / Card Cleanup / What to Play (NX Redux RU) share one binary
 +	cp ./workspace/all/cardtools/build/$(PLATFORM)/cardtools.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Game\ Check.pak/
 +	cp ./workspace/all/themes/build/$(PLATFORM)/themes.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Themes.pak/
++	cp ./workspace/all/reader/build/$(PLATFORM)/reader.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Reader.pak/
 +
  	# Netplay pre-launch wizard (run bare off PATH by netplay-prelaunch.sh and the
  	# DC/N64 netplay helpers);
  	# gated here, not with the other SYSTEM bin copies, because it is only built
+@@ -546,7 +553,7 @@ package: tidy
+ 		\
+ 		echo "  creating release zip"; \
+ 		cd ./build/BASE && zip -r ../../releases/$(RELEASE_NAME)-$$dev.zip \
+-			Bios Cheats Collections Emus Favorites Music Overlays \
++			Bios Cheats Collections Emus Favorites Guides Music Overlays \
+ 			"Recently Played" Roms Saves Shaders Tools trimui Videos *.pakz README.txt \
+ 			-x '*/720p/*' -x '*/768p/*' -x 'Emus/shared/*' \
+ 			&& cd ../..; \
 diff --git a/licenses/inter.txt b/licenses/inter.txt
 new file mode 100644
 index 0000000..4977c94
@@ -411,10 +421,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..c864be9
+index 0000000..3525595
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1468 @@
+@@ -0,0 +1,1471 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -798,7 +808,7 @@ index 0000000..c864be9
 +Enable simplified menu for children or casual users.	Упрощённое меню для детей и новичков.
 +How it works	Как это работает
 +Explains Simple Mode and PIN recovery.	О Простом режиме и сбросе PIN.
-+NX Redux version	Версия NX Redux
++NX Redux version	Версия (Русское издание+)
 +Release date	Дата выпуска
 +Platform	Платформа
 +Firmware version	Версия прошивки
@@ -1883,6 +1893,163 @@ index 0000000..c864be9
 +Clock	Часы
 +DIM	ПРИГЛУШИТЬ
 +BRIGHT	ЯРЧЕ
++Guide	Шпаргалка
++READ	ЧИТАТЬ
++Reader	Читалка
+diff --git a/skeleton/BASE/Guides/FC/Battle City.txt b/skeleton/BASE/Guides/FC/Battle City.txt
+new file mode 100644
+index 0000000..d9c7332
+--- /dev/null
++++ b/skeleton/BASE/Guides/FC/Battle City.txt	
+@@ -0,0 +1,20 @@
++# Танчики / Battle City (NES / Денди)
++
++# Цель
++Защитите штаб (орла) внизу карты и уничтожьте 20 вражеских танков.
++
++# Бонусы
++Звезда — улучшение пушки (до 3 уровней: быстрее снаряды,
++         два выстрела, пробивает бетон).
++Каска — временная неуязвимость.
++Лопата — бетонная стена вокруг штаба на время.
++Граната — взрывает все танки на экране.
++Часы — враги замирают.
++Танк — дополнительная жизнь.
++
++# Редактор карт
++На заставке выберите CONSTRUCTION — можно нарисовать свою карту.
++
++# Выбор уровня
++На экране выбора уровня перед началом жмите A / B,
++чтобы листать номер уровня вперёд и назад.
+diff --git a/skeleton/BASE/Guides/FC/Contra.txt b/skeleton/BASE/Guides/FC/Contra.txt
+new file mode 100644
+index 0000000..91565c4
+--- /dev/null
++++ b/skeleton/BASE/Guides/FC/Contra.txt
+@@ -0,0 +1,19 @@
++# Контра (NES / Денди)
++
++# 30 жизней (код Konami)
++На заставке, до нажатия START, наберите:
++↑ ↑ ↓ ↓ ← → ← → B A, затем START.
++Для игры вдвоём: … B A SELECT START.
++
++# Управление
++A — прыжок, B — выстрел.
++Прыжок + вниз на мосту — спрыгнуть вниз.
++
++# Оружие
++M — пулемёт, S — веер (лучшее), L — лазер,
++F — огненное кольцо, R — скорострельность,
++B — временная неуязвимость.
++
++# Советы
++На уровнях-базах сначала стреляйте в ядро в центре стены.
++Оружие S сохраняется до потери жизни — берегите его.
+diff --git a/skeleton/BASE/Guides/FC/Super Mario Bros..txt b/skeleton/BASE/Guides/FC/Super Mario Bros..txt
+new file mode 100644
+index 0000000..b210950
+--- /dev/null
++++ b/skeleton/BASE/Guides/FC/Super Mario Bros..txt	
+@@ -0,0 +1,19 @@
++# Супер Марио Брос. (NES / Денди)
++
++# Варп-зоны (трубы-телепорты)
++1-2: в конце уровня поднимитесь по блокам на потолок
++     и бегите по верху до конца — три трубы в миры 2, 3, 4.
++4-2: лиана из скрытого блока ведёт к трубе в мир 5;
++     в конце уровня по потолку — трубы в миры 6, 7, 8.
++
++# Продолжить с того же мира
++После «Game Over» зажмите A и нажмите START на заставке.
++
++# Бесконечные жизни
++3-1: в конце у лестницы прыгайте на черепашку (Купу)
++     на ступеньке, чтобы её панцирь отскакивал от стены —
++     очки растут, потом начнут прибавляться жизни.
++Не набирайте больше 127 жизней.
++
++# Управление
++A — прыжок, B — бег / огонь (с огненным цветком).
+diff --git a/skeleton/BASE/Guides/GBA/Metroid Fusion.txt b/skeleton/BASE/Guides/GBA/Metroid Fusion.txt
+new file mode 100644
+index 0000000..66bac2c
+--- /dev/null
++++ b/skeleton/BASE/Guides/GBA/Metroid Fusion.txt	
+@@ -0,0 +1,13 @@
++# Метроид Фьюжн (Game Boy Advance)
++
++# Управление
++A — прыжок, B — выстрел, R — ракеты (удерживать),
++L — режим прицеливания по диагонали,
++Вниз дважды — морфобол.
++
++# Советы
++Сохраняйтесь в каждой комнате сохранения — враг SA-X
++появляется неожиданно, и бой с ним невозможен до конца игры.
++Сюжетные цели всегда отмечает навигационная комната (Navigation).
++Синие двери открываются любым выстрелом, зелёные — ракетами,
++жёлтые — супер-ракетами, красные — силовыми бомбами.
+diff --git a/skeleton/BASE/Guides/MD/Sonic the Hedgehog 2.txt b/skeleton/BASE/Guides/MD/Sonic the Hedgehog 2.txt
+new file mode 100644
+index 0000000..425cbb8
+--- /dev/null
++++ b/skeleton/BASE/Guides/MD/Sonic the Hedgehog 2.txt	
+@@ -0,0 +1,15 @@
++# Ёжик Соник 2 (Sega Mega Drive)
++
++# Выбор уровня
++В меню «Options» в «Sound Test» проиграйте по очереди:
++19, 65, 09, 17 (кнопкой C). Выйдите на заставку,
++зажмите A и нажмите START — появится выбор уровня.
++
++# Супер Соник (14 изумрудов не нужно)
++После кода выбора уровня в «Sound Test» проиграйте:
++04, 01, 02, 06. Соберите 50 колец и прыгните —
++Соник станет Супер Соником.
++
++# Управление
++Любая кнопка — прыжок.
++Вниз + прыжок — «спин-дэш» (разгон с места).
+diff --git a/skeleton/BASE/Guides/README.txt b/skeleton/BASE/Guides/README.txt
+new file mode 100644
+index 0000000..3d26d99
+--- /dev/null
++++ b/skeleton/BASE/Guides/README.txt
+@@ -0,0 +1,8 @@
++Шпаргалки к играм (NX Redux · Русское издание+)
++
++В игре: MENU → Параметры → Шпаргалка.
++Файл: Guides/<ТЕГ консоли>/<имя игры>.txt
++  ТЕГ — то, что в скобках в названии папки Roms, например FC, MD, SFC, GBA, PS.
++  Имя — как у файла игры, с регионом или без: "Contra (USA).txt" или "Contra.txt".
++Строка, которая начинается с #, — заголовок (выделяется цветом).
++Кодировка — UTF-8.
+diff --git a/skeleton/BASE/Guides/SFC/Super Mario World.txt b/skeleton/BASE/Guides/SFC/Super Mario World.txt
+new file mode 100644
+index 0000000..57b35e0
+--- /dev/null
++++ b/skeleton/BASE/Guides/SFC/Super Mario World.txt	
+@@ -0,0 +1,18 @@
++# Супер Марио Ворлд (SNES)
++
++# Звёздная дорога
++Синие замочные скважины ведут на Звёздную дорогу —
++короткий путь между мирами.
++
++# Особый мир
++Пройдите все 5 уровней Звёздной дороги — откроется
++Special World (8 сложных уровней). После него меняется
++вид карты и некоторых врагов.
++
++# Цветные «блоки-переключатели»
++Нажмите жёлтый, зелёный, красный и синий дворцы-переключатели —
++пунктирные блоки на уровнях станут сплошными.
++
++# Йоши
++Синий Йоши летает, жёлтый — топчет землю, красный — плюётся огнём
++(если держит во рту панцирь соответствующего цвета).
 diff --git a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json b/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
 index 2646ac9..8b77fd2 100644
 --- a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
@@ -3133,6 +3300,86 @@ AGynhq
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_reader.png b/skeleton/SYSTEM/res/menu/menu_icon_reader.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..3528a046da9dcd8262bacc75af4fd4a2317f6244
+GIT binary patch
+literal 3726
+zcmbW4=Reee<G??TGb3?`=x|vXIs5Fb<Lu&$?2}!(Gs-$6dpmp2h-BwTWR{F<p=>%O
+zWMzL}zo)-v-|vI>qxV1Xe#aOY=+M)0&;kHJkG!vG0ssL1|DdJ>0H8<N{tEywJVa`$
+zJ@B{L&ew?+HDrkj8O_5|GH>KbI$z@sThY#>rF^=ou4x{|E%wm*r#d6sinj6B1jJ?@
+zY@;TNyg%hh<^JYVo5PNWTwA_|GgQOZ_BRd}YEP#S4>$8(f57?rR*VD_$Ah6A<c|P_
+zS9ErpII`b)V)*<Ca2>V{@HJrT8X<vZ5&xyEl~~<}@r!K@T})+1=~V@t=$>8rCC=OA
+zxZ2`_DnF%{3tw)Bkiz{ER~2sk{JlV#SnPYx`8BvG{N(99!of8pH2HuXxtMVf7q8o%
+z-pVOIW_t}%E7$#mm-Hv~j{wO#HCUMRoa9^TcZ^~IpqySjBseLoQ|~mTY*hC&w(K7A
+zG^cFwRn)$}@W=4oUAF8zp(HMUQRFcJcO7}0aqtxBmx2qL5iivB#CZ8ZOu=^N3PKrg
+z&C^DpK=U(poHDQKHE8-l{vD>?l^FUa%#1y3o`0S=HVm|;m$mD@(A@I)(CJg5b8^)L
+zzhIsBgkWj#RO@O+4TaQmE*p<!QxAUPIs|DbW%r&VZIcfW$i>uyiG;R99@E=zIJTd@
+zbsF4(kv^t+Wl|;#TtaO<jlL!xuzM<fq4g3Y(=7SRqs(|cbdXq3;DvwPDMq@L`r$4q
+z?X$_b>&x2GNx}pXCy}3URk43Vt+yupiNc(VaR!qrLnD*6wOEOZHB~|%=G<UhmM>^8
+zqSny`cNR03EHv<bAhBtLvS2=Gx1tHsm7IQ4B0#kVeirng&63FQ3(~of$lPpV%Fq(O
+z&!rScQ#dFDHge!An)V44AtvwWp01M3Eb9~(_WUcnh2}>gB)xmlj)SG^RxIw!sxg9z
+z#Kgz1a+l=MVGY*ZL5#Vo5F$0l@p;nO>X6<aev(@1ZEjMiYsCjkQ{@a%>Y{0%tn5A?
+zMde4%kv9N!RYs_;nlOd;W2B)0v-I?jnvd*<DN{Lr>phGCJ~M|;KH{&5XrK3D7F1aH
+zTN>HK#=j49|JGYW$OzHh)>NSo)X9^D^QBCorWZXpnAPLA4kayjM8Qisgy9A&2R(#*
+z=H}6;!NGX2b7<!D8h?A-gb9#AEfJ_I>D*~4DW5Hox}ceHWTCjr?8*aZD_=iuA<+4I
+z<T$~RaUm+3exl1wm}jL5%4}l>{8ekne?bnnGX$;TSwVGUhmi!a;Fq{R?mGk~s8jp-
+zkizMAxqX{<?!d?4J|)oaifOhfbr1Ls^kdm-MM>b)+O*!fS;>2%fF8qz#`tl5{8h3^
+zUs+tjd|5o2G^Y^x*ifxXC<#s@QQS1pNvV9WXi`B~|5<`fEeG2TYF#|h4P{4hZe7{9
+z;0y0>&IFj2TARzWfuEDrL?nISYG9HnM29h%7U;R`)kI%1$^f4(RHUZRT@Izt3|9O{
+zkz0$Sn7wlie#XmG^)@F;`VIP4x?a`$8ShU#lgdn1*BU7omwgLe29d7J*1XuyeaF-%
+zjIF9+hS&90lp%p_j38j=i>oG-K(=xe9mXI~U`Uy~bG2p3WO|x{yV0tKegL~syWSo2
+z)K;B{9jbKP9bju-YV@|p$vAL@jeZJ@V$f+iHhd`&jTjHCS{MZ3carmV-iPXetrQDa
+z7-KaBS&LmFewmN>ENKk;yoWXOGYe=#rtT-97Gd!@DNfAhsCP7}yYNL=x5k20f}6H%
+zenNW5eknKh%aYKv8$=YmR8Ny9U{2-;h8dzdqeCvdW0%u@o;<tDy_X->S0tVu_k2K-
+zuS43R$fO$IT;i!LLOP+cWUc3E(r6CQ_L9cFKI#lh3juV*ro9gFGR*vHj<r2<&KXs`
+zp*eO*7Id%u;x+#8H)Jbz=TIcWMvjJku1#@(U<onoe?ZWSGTdrT>xT=mldDXA=8>WE
+z*$Au;7&?G%2Y8#CBMq^#l{fGf!0TWe7Uc-p_37pET8xi}K7dG^;xM3pWmz1}S0^+7
+z4Pi;gZGIvzOQhL=ST-4Zfvg+d*!AP0_SYoBWX2SHwCh-i&xeo_p<mU3f2g4iVZIKP
+zbQh&NZ<4TNxp5gc4usin0dQ+iVfKt>C@N)GR<F$sb6%3e3KBOx@<J9GxVy_WMgDNp
+z7Jodr+SnVEMnqFy{Cz=Elxrb5C1c2GMtVCu&f_sTqtrh{-t5N|-RP^1DUsgGP8>&Z
+zkD<P>1oCd<{*DcCuF=j~2Q0p!>ym#7Fg$E6Q$=Q7>l>?@Smph3wFUXr>G*m;2NGdU
+z^E<C3tLzT*ePgOBn*eR~fi<Z>W!MTi>L}hx<!xqgz4M8sJ{=p-f|z`A)_@-_9#g9+
+zq+Dx2hj_wi;vcnr3v@ym4=^HxGwH;oi_-ya*)WmmtB8Z94QR}&BVQ$fN8=}!WEzWf
+z+pEr)D`AM1rY8nn_9O2WTGB3|yZU9K`mx}ZjjuTlObz%UK9P2`yrJFNetYX1zw*z*
+z6&)3o;UmrrSQl*NTQ?5(a{e(BAjP_izcwXGCTbdz_H=Z!?2T>tXdLkGd!b&Y=S{d<
+zth`x!X=Rg|r7_2^dqVv7y(UiT#rH*J_8L5vrpos}yLcK$DUBkv{b<~oRTG(J;15vU
+zB6;l6len-^N~X@%Aj_DVhDt|TD@N6-U(r06Tsw~P%SEg{($HH4jWHg8SkiXUO7!D;
+z;S4NksPB>5uii<m>$OZ^njm<ez-siBH5q|p1|FIAn?}l#y3664uO*cht5w3GAx3cf
+zmsWoTqZmj#ZbBW1_rJZ%=NiI2raHYDp%i8CW0$4z@_m7*agOjV8UKjU9a;6tT<)9I
+zNqpAMrgUB8+@Rahs)GUJU{;|oqHhyDIrG2tj%p!mx!)a!j$_9^78I7Zw5?C4sVU#O
+zFK~tUowL^-5?HgilT+;5#b9!fuk2)CWn?mGPh?=|b~0330OTpoXlI$DF|+T1p}>^0
+zkN{npd9~!0Gl4{)CSvL^9P_2}Yl2P{1J~S|Mh!OWYfcG+0&S+tdi^7fG0=tq)M|3P
+zIg9+JREY}pv!7CLTd~tSm(Ok6EcD@@31PHWsR=?`pNt#HUyLO_A<~Nb7v+6Z#^tb?
+zf%ZQiiEmNFr#di+P|grAc@{}<Ev_2hS>~VbDyQ<4rz0|0foEj73u{9Cr;f#1UZ&0>
+z{PvVVR7gYp<_j695ZP6N-8Yk?xd&rC=a^_~<0zI|O|xeA%4Xmhq4yLa(Ako;R#=rB
+z(Fi)ZHC<J{8zNWLlUc)FuEnJx9i~4NK;zD+>LjTD+wmgn(6R3h>W(*8FQ*%P!ch6D
+z-<7V7>w&S=B)ktSI>G@KpVnQoF$uM@tDu)2b%PNg;`fMly_q#~X5YUd+&D1$1lBYZ
+z{j2ffnm+qxEiO|RAwY83v=OUujU}y%fX0i0t>V3MB~{}(XC45-D-(BNa^<TDh(9T%
+zQs#Anq9S;(!*5Q-RMp7|u0iVYpViqyqngNC{OW;=z=vlAMk7<hx^!e{ncel&AKA{6
+z6fSNCrxI!+(j1!=PPl=f8y@^TfkTN!xq7F?W$qqI>=f}%-NZZ+xkucJ!?EEu()NwD
+zjwoO0*{rclf$b|(18OIWm{VR6PqLwN?5A$*cUN0SgHv9O`+J)_Gxd`c6Q(AU_E8q~
+zzhc7SNXDr=@qTY9eY7Ru++b1KDWWu%mG*)AcIR|SR#`7WV?i2{)cD2tMfYq8wzwR;
+z^pTc38ZHn-MkTcG<seom#Luqh#bjnVxy+93o}Dc9jCBzL&a8+Iv{z=vyM2%&voU`P
+zcUL$~D5tf~Hbv?v()0EqO|ur4licU?`i|T(MlI25Mf;j^AifwsY*eFiY&JITz+^D%
+zpMeXWi|lw;M4>RXCYov!=oH|GG>)ooW9~QL!E^Gle}wnlc@O<$(`^j{!UKaB=50+U
+zmq#Us%DW9mEGZa2pZu6}NKJb6kP72uv<mWAc?nQ|s^eT0?&Ffy;)*j^+OT^A60B!3
+zGC?^^_D<`Ips%m6q&#HtLD}np1aI_xZSbV6zPFXtJq<Qmk*{dbT~uPLJ~qzB{J#Vz
+znvu2S&oe2DjyDAKWRxCVg5o3$9K^`#=%Q5h0wr(OKbf`E8m&SQB3oqmrIfR)Ky~}r
+zA6ebCoP(e0Jt9zs-UT~mLREsXt}b_LZlcYa6=SPFbt;$Sr1J))OON%EKS__I*tXZd
+zn(pP(mv1soED!v!Ko374yLow&Es!}Ev1+{AJN50r;`Euz?AD%m|7<L;8&r@{n$6AM
+z-0dV9ImCyT<Jp5wLPlBL#R3pg%JFF`vsj(6-r`J+x6L=DOdJNW_cAw76qNeCHQ}94
+zAboc>m{e<dR;Uh3v#CmWehd1C4{|3y*18rA@?J}f3Qfza-4>Kyf8UcF%UkW?&~ulZ
+zNBwM;oz@xQy#1R~kA_=kME4&(_qjs(#L+VsJBp`sGVQpFJ@F`mrAXo<odhABNlrI4
+zX>nMt{MEk}Lf*@~zOtEd696H+eB7<(aZ?*lWKg(W(eJaSTc?X2C(L)SLBI3mnE(ip
+zA}2H^IS4}_v?gk3WlisTpJ?LyKo;<d6k(G`=|a#ia}?rEe2Vpz2g$$eb^vc0v)eVQ
+z=orQ(P|Ks|(N<`_<i)<8zi}+Xuk}yRV)^;{v9Ow#dB38U<SRED%LUUUZ0=nrB<$O0
+z*tosC+Axat_lNznc#gBpT`QsHPQ`LH*JE?j!&L-!)xC|u$*>KWN0`gn^a5Lf5=~KB
+g@eKL@vTK`HWxfZ(NrdbE0000;Ed$M3b-S?t05NRuMF0Q*
+
+literal 0
+HcmV?d00001
+
 diff --git a/skeleton/SYSTEM/res/menu/menu_icon_rugames.png b/skeleton/SYSTEM/res/menu/menu_icon_rugames.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..e8d639264e4c4fe0bcd396cca1f4289a026ee983
@@ -4192,10 +4439,10 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-index 833c477..3b8f7c4 100755
+index 833c477..8b93ada 100755
 --- a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-@@ -98,6 +98,17 @@ syslogd -S
+@@ -98,6 +98,18 @@ syslogd -S
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
@@ -4205,9 +4452,10 @@ index 833c477..3b8f7c4 100755
 +	touch /tmp/nx_boot_anim
 +	BOOT_LOGO="$SYSTEM_PATH/res/logo.png"
 +	[ -f "$SDCARD_PATH/.media/splash_logo.png" ] && BOOT_LOGO="$SDCARD_PATH/.media/splash_logo.png"
++	BOOT_TEXT="Русское издание+"
 +	BOOT_HINT="Загрузка…"
-+	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_HINT="Loading…"
-+	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
++	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_TEXT="Russian Edition+" && BOOT_HINT="Loading…"
++	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_TEXT" --hint="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
 +fi
 +
  
@@ -4258,6 +4506,18 @@ index 0000000..4186171
 +cd "$(dirname "$0")"
 +export SDL_NOMOUSE=1
 +./cardtools.elf check > "$LOGS_PATH/game-check.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Reader.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Reader.pak/launch.sh
+new file mode 100755
+index 0000000..ad7217d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Reader.pak/launch.sh
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# Reader (NX Redux RU): FB2/EPUB/TXT books from the Books folder.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++mkdir -p /mnt/SDCARD/Books
++./reader.elf > "$LOGS_PATH/reader.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Themes.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Themes.pak/launch.sh
 new file mode 100755
 index 0000000..f4218b3
@@ -4306,7 +4566,7 @@ index 0000000..97a46ab
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..edd43f5
+index 0000000..63240d1
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -4314,8 +4574,8 @@ index 0000000..edd43f5
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
++version=2026-12-24b
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
@@ -4505,10 +4765,10 @@ index 0000000..deed417
 +fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
-index 0000000..b8b0492
+index 0000000..63f58ed
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
-@@ -0,0 +1,411 @@
+@@ -0,0 +1,958 @@
 +# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
 +# --- NES / Dendy ---
 +Super Mario Bros.	Супер Марио Брос.
@@ -4920,6 +5180,553 @@ index 0000000..b8b0492
 +Bloody Roar	Кровавый рёв
 +Bloody Roar II	Кровавый рёв 2
 +Die Hard Trilogy	Крепкий орешек: Трилогия
++# --- NES / Dendy (more) ---
++1942	1942
++1943 - The Battle of Midway	1943: Битва за Мидуэй
++10-Yard Fight	10 ярдов
++Abadox - The Deadly Inner War	Абадокс
++Adventures of Lolo	Приключения Лоло
++Adventures of Lolo 2	Приключения Лоло 2
++Adventures of Bayou Billy, The	Приключения Байу Билли
++Adventures of Rad Gravity, The	Приключения Рэда Грэвити
++Alien Syndrome	Синдром пришельцев
++Arch Rivals - A Basketbrawl!	Заклятые соперники: баскетбол
++Archon	Архон
++Astyanax	Астианакс
++Athena	Афина
++Baseball	Бейсбол
++Bad Dudes	Крутые парни
++Bart vs. the Space Mutants	Барт против космических мутантов
++Batman	Бэтмен
++Batman - The Video Game	Бэтмен
++Batman - Return of the Joker	Бэтмен: Возвращение Джокера
++Bee 52	Пчела 52
++Binary Land	Бинарная страна
++Bionic Commando	Бионический коммандос
++Blades of Steel	Стальные лезвия (хоккей)
++Bomberman III	Бомбермен 3
++Boulder Dash	Боулдер Дэш
++Bram Stoker's Dracula	Дракула Брэма Стокера
++Bubble Bobble	Бабл Бобл
++Bubble Bobble Part 2	Бабл Бобл 2
++Bugs Bunny Crazy Castle, The	Безумный замок Багза Банни
++Bugs Bunny Birthday Blowout, The	День рождения Багза Банни
++Burai Fighter	Бурай Файтер
++Captain America and the Avengers	Капитан Америка и Мстители
++Captain Skyhawk	Капитан Скайхок
++Chip 'n Dale Rescue Rangers	Чип и Дейл спешат на помощь
++Chip 'n Dale Rescue Rangers 2	Чип и Дейл спешат на помощь 2
++Choujin Sentai - Jetman	Джетмен
++Clu Clu Land	Клу Клу Ленд
++Cobra Triangle	Треугольник Кобры
++Code Name - Viper	Кодовое имя: Гадюка
++Conan	Конан
++Contra Force	Контра Форс
++Crisis Force	Кризис Форс
++Cross Fire	Перекрёстный огонь
++Darkman	Человек тьмы
++Defender of the Crown	Защитник короны
++Destiny of an Emperor	Судьба императора
++Dig Dug	Диг Даг
++Dig Dug II	Диг Даг 2
++Dizzy - The Ultimate Cartoon Adventure	Диззи: Мультяшное приключение
++Fantastic Adventures of Dizzy, The	Фантастические приключения Диззи
++Donkey Kong 3	Донки Конг 3
++Donkey Kong Classics	Донки Конг: Классика
++Double Dribble	Двойное ведение (баскетбол)
++Dragon Warrior	Воин дракона
++Dragon Warrior II	Воин дракона 2
++Dragon Warrior III	Воин дракона 3
++Dragon Warrior IV	Воин дракона 4
++Duck Hunt (World)	Охота на уток
++Elevator Action	Операция «Лифт»
++Exed Exes	Экзед Экзес
++F-1 Race	Гонка Формулы-1
++Faxanadu	Факсанаду
++Final Fantasy	Последняя фантазия
++Fire 'n Ice	Огонь и лёд
++Flintstones, The - The Surprise at Dinosaur Peak!	Флинтстоуны: Сюрприз на пике динозавров
++Formation Z	Формация Z
++Frankenstein - The Monster Returns	Франкенштейн: Чудовище возвращается
++Gauntlet	Гаунтлет
++Gimmick!	Гиммик!
++G.I. Joe	Солдат Джо
++G.I. Joe - The Atlantis Factor	Солдат Джо: Фактор Атлантиды
++Gradius	Градиус
++Gun.Smoke	Пороховой дым
++Gun-Nac	Ган-Нак
++Gyromite	Гиромит
++Hogan's Alley	Переулок Хогана
++Hudson's Adventure Island	Остров приключений
++Ikari Warriors	Воины Икари
++Ikari Warriors II - Victory Road	Воины Икари 2: Дорога победы
++Image Fight	Схватка образов
++Isolated Warrior	Одинокий воин
++Jackie Chan's Action Kung Fu	Кунг-фу Джеки Чана
++Joe & Mac	Джо и Мак
++Journey to the West	Путешествие на Запад
++Kabuki Quantum Fighter	Квантовый боец Кабуки
++Kick Master	Мастер пинка
++Kid Icarus	Малыш Икар
++Kirby's Adventure (USA)	Приключения Кирби
++Klax	Клакс
++Krion Conquest, The	Завоевание Криона
++Kung-Fu Heroes	Герои кунг-фу
++Legend of Kage, The	Легенда о Каге
++Lemmings	Лемминги
++Little Mermaid, The	Русалочка
++Little Samson	Малыш Самсон
++Low G Man	Человек низкой гравитации
++Lunar Pool	Лунный бильярд
++Magic of Scheherazade, The	Волшебство Шахерезады
++Maniac Mansion	Особняк маньяка
++Marble Madness	Мраморное безумие
++Mega Man (USA)	Мегамен
++Metal Gear	Метал Гир
++Metal Storm	Металлический шторм
++Mickey's Safari in Letterland	Сафари Микки в стране букв
++Micro Machines (USA)	Микромашинки
++Mike Tyson's Punch-Out!!	Панч-Аут!! Майка Тайсона
++Punch-Out!!	Панч-Аут!!
++Mighty Bomb Jack	Могучий Бомб Джек
++Monster Party	Вечеринка монстров
++Ms. Pac-Man	Мисс Пакман
++Ninja Gaiden II - The Dark Sword of Chaos	Ниндзя Гайден 2: Тёмный меч хаоса
++Ninja Gaiden III - The Ancient Ship of Doom	Ниндзя Гайден 3: Древний корабль судьбы
++Nuts & Milk	Орехи и молоко
++Operation Wolf	Операция «Волк»
++Paperboy	Разносчик газет
++Pinball Quest	Пинбол-квест
++Power Blade	Силовой клинок
++Power Blade 2	Силовой клинок 2
++Pro Wrestling	Профессиональный рестлинг
++Rad Racer	Безумный гонщик
++Rainbow Islands	Радужные острова
++Rampage	Ярость
++R.C. Pro-Am	Радиоуправляемые гонки
++River City Ransom	Выкуп Ривер-Сити
++Road Runner	Дорожный бегун
++Rockin' Kats	Рок-коты
++Rolling Thunder	Раскаты грома
++Rygar	Ригар
++Section-Z	Сектор Z
++Silver Surfer	Серебряный Сёрфер
++Skate or Die!	Катайся или умри!
++Sky Kid	Небесный малыш
++Slalom	Слалом
++Snake Rattle n Roll	Змеиный рок-н-ролл
++Solar Jetman - Hunt for the Golden Warpship	Солнечный реактивщик
++Solomon's Key	Ключ Соломона
++Spy Hunter	Охотник на шпионов
++Star Force	Звёздная сила
++Star Wars	Звёздные войны
++Super Mario Bros. + Duck Hunt	Супер Марио Брос. + Охота на уток
++Super Sprint	Супер спринт
++Super Spy Hunter	Супер охотник на шпионов
++Swords and Serpents	Мечи и змеи
++Teenage Mutant Hero Turtles	Черепашки-ниндзя
++Tetris 2	Тетрис 2
++Tiny Toon Adventures	Приключения мультяшек
++Tiny Toon Adventures 2 - Trouble in Wackyland	Приключения мультяшек 2
++Toki	Токи
++Totally Rad	Абсолютно круто
++Track & Field II	Лёгкая атлетика 2
++Twin Bee	Твин Би
++Twin Cobra	Кобры-близнецы
++Ufouria - The Saga	Уфурия
++Uninvited	Незваный гость
++Urban Champion	Городской чемпион
++Wario's Woods	Лес Варио
++Werewolf - The Last Warrior	Оборотень: Последний воин
++Wild Gunman	Дикий стрелок
++Wizards & Warriors	Волшебники и воины
++Xevious	Ксевиус
++Yie Ar Kung-Fu	Йе Ар Кунг-фу
++Zanac	Занак
++# --- Sega Mega Drive (more) ---
++Aladdin (USA)	Аладдин
++Alien 3	Чужой 3
++Alien Soldier	Солдат-пришелец
++Altered Beast	Изменённый зверь
++Animaniacs	Озорные анимашки
++Arrow Flash	Стрела-вспышка
++Asterix and the Great Rescue	Астерикс и великое спасение
++Atomic Runner	Атомный бегун
++Ballz 3D	Шары 3D
++Barkley Shut Up and Jam!	Баркли: Заткнись и играй!
++Bio-Hazard Battle	Биологическая битва
++Boogerman - A Pick and Flick Adventure	Бугермен
++Bubsy in Claws Encounters of the Furred Kind	Бабси
++Buster Douglas Knockout Boxing	Бокс Бастера Дугласа
++Chakan	Чакан
++Columns	Колонны
++Columns III	Колонны 3
++Crusader of Centy	Крестоносец Сенти
++Cyborg Justice	Киборг-правосудие
++Decap Attack	Атака обезглавленных
++Dragon - The Bruce Lee Story	Дракон: История Брюса Ли
++Dynamite Headdy	Динамит Хедди
++Ecco Jr.	Дельфин Экко-младший
++ESWAT - City Under Siege	ESWAT: Город в осаде
++Ex-Mutants	Экс-мутанты
++Fatal Fury	Смертельная ярость
++Fatal Fury 2	Смертельная ярость 2
++Flashback	Флэшбэк
++Flashback - The Quest for Identity	Флэшбэк: В поисках себя
++Gauntlet IV	Гаунтлет 4
++General Chaos	Генерал Хаос
++Ghouls'n Ghosts	Упыри и призраки
++Gods	Боги
++Granada	Гранада
++Herzog Zwei	Герцог Цвай
++Home Alone	Один дома
++Hook	Капитан Крюк
++Incredible Hulk, The	Невероятный Халк
++James Pond - Underwater Agent	Джеймс Понд: Подводный агент
++James Pond 2 - Codename RoboCod	Джеймс Понд 2: Робокод
++Jurassic Park - Rampage Edition	Парк юрского периода: Ярость
++Kid Chameleon	Малыш Хамелеон
++King of the Monsters	Король монстров
++Landstalker	Лендсталкер
++Lemmings 2 - The Tribes	Лемминги 2: Племена
++Light Crusader	Светлый крестоносец
++Lotus Turbo Challenge	Лотус: Турбо-вызов
++Marko's Magic Football	Волшебный мяч Марко
++Mega Bomberman	Мега Бомбермен
++Mega Turrican	Мега Турикан
++Mighty Morphin Power Rangers	Могучие рейнджеры
++Mighty Morphin Power Rangers - The Movie	Могучие рейнджеры: Фильм
++Mortal Kombat 3 (USA)	Мортал Комбат 3
++Mr. Nutz	Мистер Натц
++Mystic Defender	Мистический защитник
++Out Run	Аут Ран
++OutRun 2019	Аут Ран 2019
++Phantom 2040	Фантом 2040
++Pirates! Gold	Пираты! Золото
++Pitfall - The Mayan Adventure	Питфол: Приключение майя
++Power Rangers	Могучие рейнджеры
++Prince of Persia (USA)	Принц Персии
++Probotector	Проботектор
++Puggsy	Пагси
++Ristar	Ристар
++Rocket Knight Adventures	Приключения Ракетного рыцаря
++Sparkster	Спаркстер
++Shadow Dancer - The Secret of Shinobi	Танцующий в тени: Тайна Шиноби
++Shining in the Darkness	Сияние во тьме
++Skeleton Krew	Команда скелетов
++Splatterhouse 2	Дом крови 2
++Splatterhouse 3	Дом крови 3
++Strider	Страйдер
++Street Racer	Уличный гонщик
++Sunset Riders	Всадники заката
++Super Hang-On	Супер Ханг-Он
++Super Thunder Blade	Супер Громовой клинок
++Sword of Vermilion	Меч Вермилиона
++Teenage Mutant Ninja Turtles - Tournament Fighters (USA)	Черепашки-ниндзя: Турнир бойцов
++Terminator, The	Терминатор
++Terminator 2 - The Arcade Game	Терминатор 2: Аркадная игра
++Thunder Force II	Громовая сила 2
++Thunder Force III	Громовая сила 3
++Thunder Force IV	Громовая сила 4
++ToeJam & Earl	Тоджем и Эрл
++ToeJam & Earl in Panic on Funkotron	Тоджем и Эрл: Паника на Фанкотроне
++Truxton	Тракстон
++Turrican	Турикан
++Twinkle Tale	Мерцающая сказка
++Wardner	Уорднер
++Warlock	Чернокнижник
++Wonder Boy in Monster World	Чудо-мальчик в мире монстров
++Wonder Boy III - Monster Lair	Чудо-мальчик 3: Логово монстров
++World Heroes	Герои мира
++WWF Royal Rumble	WWF: Королевская битва
++X-Men 2 - Clone Wars (USA)	Люди Икс 2: Войны клонов
++Zero Tolerance	Нулевая терпимость
++Zero the Kamikaze Squirrel	Белка-камикадзе Зеро
++Aero the Acro-Bat	Акробат Аэро
++Aero the Acro-Bat 2	Акробат Аэро 2
++Ariel the Little Mermaid	Ариэль: Русалочка
++Beavis and Butt-Head	Бивис и Баттхед
++Bugs Bunny in Double Trouble	Багз Банни: Двойная неприятность
++Daffy Duck in Hollywood	Даффи Дак в Голливуде
++Dune - The Battle for Arrakis	Дюна: Битва за Арракис
++Earthworm Jim (USA)	Червяк Джим
++Garfield - Caught in the Act	Гарфилд: Пойман с поличным
++Goofy's Hysterical History Tour	Истерический исторический тур Гуфи
++Jungle Book, The (USA)	Книга джунглей
++Lion King, The (World)	Король Лев
++Maui Mallard in Cold Shadow	Мауи Маллард в Холодной Тени
++Mickey Mouse - Castle of Illusion	Замок иллюзий с Микки Маусом
++Pocahontas (USA)	Покахонтас
++Road Rash (USA, Europe)	Дорожная ярость
++Smurfs, The	Смурфики
++Sonic Compilation	Сборник Соника
++Sonic the Hedgehog (USA, Europe)	Ёжик Соник
++Spot Goes to Hollywood	Пятно едет в Голливуд
++Taz in Escape from Mars	Таз: Побег с Марса
++Tom and Jerry - Frantic Antics	Том и Джерри: Безумные выходки
++Tiny Toon Adventures - Buster's Hidden Treasure (USA)	Приключения мультяшек: Сокровища Бастера
++# --- SNES (more) ---
++Aladdin (USA)	Аладдин
++Axelay	Акселей
++Batman Returns (USA)	Бэтмен возвращается
++Battletoads in Battlemaniacs	Боевые жабы: Битвоманьяки
++Battletoads & Double Dragon (USA)	Боевые жабы и Двойной дракон
++Bomberman '93	Бомбермен 93
++Clay Fighter	Пластилиновый боец
++Cybernator	Кибернатор
++Darius Twin	Дариус Твин
++Daffy Duck - The Marvin Missions	Даффи Дак: Миссии Марвина
++Disney's Aladdin	Аладдин
++Donkey Kong Country (USA)	Страна Донки Конга
++Dragon View	Взгляд дракона
++E.V.O. - Search for Eden	Эволюция: В поисках Эдема
++Final Fight	Последний бой
++Final Fight 2	Последний бой 2
++Final Fight 3	Последний бой 3
++Gradius III	Градиус 3
++Hagane - The Final Conflict	Хагане: Последний конфликт
++Joe & Mac - Caveman Ninja	Джо и Мак: Пещерные ниндзя
++Kirby's Avalanche	Лавина Кирби
++Kirby's Dream Course	Площадка мечты Кирби
++Knights of the Round	Рыцари Круглого стола
++Legend of the Mystical Ninja, The	Легенда о мистическом ниндзя
++Lemmings (USA)	Лемминги
++Lufia & The Fortress of Doom	Луфия и крепость судьбы
++Lufia II - Rise of the Sinistrals	Луфия 2: Восстание Синистралов
++Magical Quest Starring Mickey Mouse, The	Волшебный квест с Микки Маусом
++Mario Paint	Марио Пейнт
++Mega Man 7	Мегамен 7
++Mega Man X (USA)	Мегамен Икс
++NBA Jam	NBA Джем
++Pocky & Rocky	Поки и Роки
++Pop'n TwinBee	Попн Твин Би
++Rock n' Roll Racing (USA)	Рок-н-ролл гонки
++R-Type III - The Third Lightning	R-Type 3: Третья молния
++Secret of Evermore	Тайна Эвермора
++Seiken Densetsu 3	Легенда о священном мече 3
++Shadowrun	Шэдоуран
++Sim City	Сим Сити
++SimCity	Сим Сити
++Space Megaforce	Космическая мегасила
++Star Fox (USA)	Звёздный лис
++Stunt Race FX	Каскадёрские гонки FX
++Super Adventure Island	Супер Остров приключений
++Super Double Dragon	Супер Двойной дракон
++Super Mario World (USA)	Супер Марио Ворлд
++Super Star Wars	Супер Звёздные войны
++Super Star Wars - The Empire Strikes Back	Супер Звёздные войны: Империя наносит ответный удар
++Super Star Wars - Return of the Jedi	Супер Звёздные войны: Возвращение джедая
++Super Tennis	Супер теннис
++Super Turrican	Супер Турикан
++Super R-Type	Супер R-Type
++Sparkster (USA)	Спаркстер
++Sunset Riders (USA)	Всадники заката
++Teenage Mutant Ninja Turtles - Tournament Fighters (SNES)	Черепашки-ниндзя: Турнир бойцов
++Tetris & Dr. Mario	Тетрис и Доктор Марио
++Uniracers	Юнирейсеры
++Wild Guns	Дикие стволы
++Yoshi's Safari	Сафари Йоши
++Zombies Ate My Neighbors (USA)	Зомби съели моих соседей
++# --- Game Boy / Color (more) ---
++Alleyway	Аллея
++Balloon Kid	Девочка с шариками
++Batman - The Video Game (GB)	Бэтмен
++Bionic Commando (GB)	Бионический коммандос
++Bubble Bobble (GB)	Бабл Бобл
++Castlevania Legends	Легенды Кастлвании
++Contra - The Alien Wars	Контра: Войны с пришельцами
++Donkey Kong (GB)	Донки Конг
++Donkey Kong Land 2	Земля Донки Конга 2
++Donkey Kong Land III	Земля Донки Конга 3
++Dr. Mario (GB)	Доктор Марио
++DuckTales (GB)	Утиные истории
++Final Fantasy Adventure	Последняя фантазия: Приключение
++Final Fantasy Legend, The	Последняя фантазия: Легенда
++Game & Watch Gallery	Галерея Game & Watch
++Kid Icarus - Of Myths and Monsters	Малыш Икар: О мифах и чудовищах
++Kirby's Pinball Land	Пинбол Кирби
++Mega Man II (GB)	Мегамен 2
++Operation C	Операция C
++Pokemon - Gold Version (GBC)	Покемон: Золотая версия
++Pokemon Puzzle Challenge	Покемон: Головоломка
++Pokemon Pinball (GBC)	Покемон Пинбол
++Pokemon Card GB	Покемон: Карточная игра
++Super Mario Bros. Deluxe	Супер Марио Брос. Делюкс
++Tetris DX	Тетрис DX
++Tetris Plus	Тетрис Плюс
++Tetris Attack (GB)	Тетрис Атака
++Yoshi's Cookie (GB)	Печеньки Йоши
++Mario Tennis (GBC)	Марио Теннис
++Mario Golf (GBC)	Марио Гольф
++Pokemon Trading Card Game (GBC)	Покемон: Коллекционная карточная игра
++Legend of Zelda, The - Link's Awakening DX (GBC)	Легенда о Зельде: Пробуждение Линка DX
++Metal Gear Solid (GBC)	Метал Гир Солид
++Kirby Tilt 'n' Tumble	Кирби: Наклони и кувыркнись
++Wario Land II (GBC)	Варио Ленд 2
++Toki Tori	Токи Тори
++Pokemon - Pikachu	Покемон: Пикачу
++# --- GBA (more) ---
++Banjo-Kazooie - Grunty's Revenge	Банджо-Казуи: Месть Грунти
++Boktai - The Sun Is in Your Hand	Боктай: Солнце в твоей руке
++Breath of Fire (GBA)	Дыхание огня
++Breath of Fire II (GBA)	Дыхание огня 2
++Crash Bandicoot - The Huge Adventure	Крэш Бандикут: Огромное приключение
++Crash Bandicoot 2 - N-Tranced	Крэш Бандикут 2: Транс
++Crash Nitro Kart	Крэш Нитро Карт
++Donkey Kong Country (GBA)	Страна Донки Конга
++Donkey Kong Country 2 (GBA)	Страна Донки Конга 2
++Donkey Kong Country 3 (GBA)	Страна Донки Конга 3
++Doom	Дум
++Doom II	Дум 2
++Dragon Ball Z - The Legacy of Goku	Драгонболл Z: Наследие Гоку
++Dragon Ball Z - The Legacy of Goku II	Драгонболл Z: Наследие Гоку 2
++Dragon Ball Z - Buu's Fury	Драгонболл Z: Ярость Буу
++F-Zero - Maximum Velocity	F-Zero: Максимальная скорость
++F-Zero - GP Legend	F-Zero: Легенда гран-при
++Final Fantasy I & II - Dawn of Souls	Последняя фантазия 1 и 2: Рассвет душ
++Final Fantasy IV Advance	Последняя фантазия 4
++Final Fantasy V Advance	Последняя фантазия 5
++Final Fantasy VI Advance	Последняя фантазия 6
++Fire Emblem (USA, Australia)	Огненная эмблема
++Harry Potter and the Sorcerer's Stone	Гарри Поттер и философский камень
++Harry Potter and the Chamber of Secrets	Гарри Поттер и Тайная комната
++Harry Potter and the Prisoner of Azkaban	Гарри Поттер и узник Азкабана
++Iridion 3D	Иридион 3D
++Kingdom Hearts - Chain of Memories	Королевство сердец: Цепь воспоминаний
++Klonoa - Empire of Dreams	Клоноа: Империя снов
++Lord of the Rings, The - The Two Towers	Властелин колец: Две крепости
++Lord of the Rings, The - The Return of the King	Властелин колец: Возвращение короля
++Mario Golf - Advance Tour	Марио Гольф: Турне
++Mario Tennis - Power Tour	Марио Теннис: Силовой тур
++Mario Party Advance	Марио Пати Эдванс
++Mario Pinball Land	Марио: Пинбол
++Mega Man Zero 2	Мегамен Зеро 2
++Mega Man Zero 3	Мегамен Зеро 3
++Mega Man Zero 4	Мегамен Зеро 4
++Mega Man & Bass	Мегамен и Басс
++Metal Slug Advance	Метал Слаг Эдванс
++Pokemon Mystery Dungeon - Red Rescue Team (USA)	Покемон: Таинственное подземелье
++Pokemon Pinball - Ruby & Sapphire	Покемон Пинбол: Рубин и Сапфир
++Prince of Persia - The Sands of Time	Принц Персии: Пески времени
++Rayman Advance	Рэйман Эдванс
++Rayman 3	Рэйман 3
++Ratchet & Clank	Рэтчет и Кланк
++Spider-Man (GBA)	Человек-паук
++Spider-Man 2	Человек-паук 2
++Spyro - Season of Ice	Спайро: Сезон льда
++Spyro 2 - Season of Flame	Спайро 2: Сезон пламени
++Spyro - Attack of the Rhynocs	Спайро: Атака Райноков
++Super Mario Advance 2 (USA)	Супер Марио Эдванс 2
++Sword of Mana	Меч Маны
++Tactics Ogre - The Knight of Lodis	Тактика огров: Рыцарь Лодиса
++Teenage Mutant Ninja Turtles (GBA)	Черепашки-ниндзя
++Tony Hawk's Underground	Тони Хоук: Андеграунд
++Top Gear Rally	Топ Гир Ралли
++Yoshi's Universal Gravitation	Всемирное тяготение Йоши
++Yoshi Topsy-Turvy	Йоши: Вверх тормашками
++Zelda II - The Adventure of Link (GBA)	Зельда 2: Приключения Линка
++Legend of Zelda, The (GBA)	Легенда о Зельде
++Pokemon - Firered Version	Покемон: Огненно-красная версия
++Pokemon - Leafgreen Version	Покемон: Листово-зелёная версия
++Pokemon Emerald	Покемон: Изумрудная версия
++Pokemon Ruby	Покемон: Рубиновая версия
++Pokemon Sapphire	Покемон: Сапфировая версия
++Pokemon FireRed	Покемон: Огненно-красная версия
++Pokemon LeafGreen	Покемон: Листово-зелёная версия
++WarioWare - Twisted!	ВариоВэр: Крутилки!
++Kirby - Nightmare in Dream Land (USA)	Кирби: Кошмар в Стране грёз
++# --- PlayStation (more) ---
++Abe's Oddysee	Одиссея Эйба
++Alundra	Алундра
++Army Men 3D	Солдатики 3D
++Battle Arena Toshinden	Арена Тосиндэн
++Blasto	Бласто
++Brave Fencer Musashi	Храбрый фехтовальщик Мусаси
++Bugs Bunny - Lost in Time	Багз Банни: Затерянный во времени
++Bust A Groove	Танцевальный батл
++Castlevania Chronicles	Хроники Кастлвании
++Colin McRae Rally	Колин Макрей Ралли
++Colin McRae Rally 2.0	Колин Макрей Ралли 2.0
++Command & Conquer	Командуй и завоёвывай
++Command & Conquer - Red Alert	Командуй и завоёвывай: Красная угроза
++Crash Bandicoot (USA)	Крэш Бандикут
++Destruction Derby	Дерби разрушения
++Destruction Derby 2	Дерби разрушения 2
++Diablo	Диабло
++Dino Crisis (USA)	Дино Кризис
++Disney's Tarzan	Тарзан
++Duke Nukem - Time to Kill	Дюк Нюкем: Время убивать
++Final Fantasy Anthology	Антология Последней фантазии
++Final Fantasy Origins	Последняя фантазия: Истоки
++Final Fantasy VII (USA)	Последняя фантазия 7
++G-Police	Полиция будущего
++Grand Theft Auto	Grand Theft Auto
++Grand Theft Auto 2	Grand Theft Auto 2
++Heart of Darkness	Сердце тьмы
++Hercules	Геракл
++Hogs of War	Свиньи войны
++In the Hunt	На охоте
++Jet Moto	Джет Мото
++Klonoa - Door to Phantomile	Клоноа: Дверь в Фантомайл
++Legend of Dragoon, The	Легенда о Драгуне
++Legend of Legaia	Легенда о Легайе
++Lilo & Stitch	Лило и Стич
++Looney Tunes Racing	Гонки Луни Тюнз
++Lunar - Silver Star Story Complete	Лунар: История серебряной звезды
++Mega Man 8	Мегамен 8
++Mega Man X4	Мегамен Икс 4
++Mega Man X5	Мегамен Икс 5
++Mega Man X6	Мегамен Икс 6
++Mega Man Legends	Легенды Мегамена
++Metal Slug X	Метал Слаг Икс
++Monster Rancher	Фермер монстров
++Moto Racer	Мото гонщик
++Moto Racer 2	Мото гонщик 2
++Need for Speed	Жажда скорости
++Need for Speed II	Жажда скорости 2
++Need for Speed - V-Rally	Жажда скорости: Ви-Ралли
++Nightmare Creatures	Твари из кошмаров
++Pac-Man World	Мир Пакмана
++Pandemonium!	Пандемониум!
++Pandemonium 2	Пандемониум 2
++Persona 2 - Eternal Punishment	Персона 2: Вечное наказание
++Point Blank	В упор
++Rayman 2 - The Great Escape	Рэйман 2: Великий побег
++Re-Volt	Ре-Вольт
++Resident Evil 2 (USA)	Обитель зла 2
++Road Rash (PS)	Дорожная ярость
++Rollcage	Роллкейдж
++Rugrats - Search for Reptar	Ох уж эти детки: В поисках Рептара
++Shadow Man	Человек-тень
++Silent Hill (USA)	Сайлент Хилл
++Spec Ops - Stealth Patrol	Спецназ: Скрытный патруль
++Star Wars - Episode I - The Phantom Menace	Звёздные войны: Скрытая угроза
++Street Fighter EX plus alpha	Уличный боец EX Плюс Альфа
++Street Fighter Collection	Сборник Уличного бойца
++Syphon Filter 3	Сифон Фильтр 3
++Tekken 3 (USA)	Теккен 3
++Tenchu - Stealth Assassins	Тэнчу: Убийцы-невидимки
++Tenchu 2 - Birth of the Stealth Assassins	Тэнчу 2: Рождение невидимок
++Test Drive 4	Тест-драйв 4
++Test Drive 5	Тест-драйв 5
++Thrasher - Skate and Destroy	Трэшер: Катайся и круши
++Time Crisis	Время кризиса
++Tomb Raider	Расхитительница гробниц
++Tomb Raider II	Расхитительница гробниц 2
++Tomb Raider III	Расхитительница гробниц 3
++Tomba!	Томба!
++Tomba! 2 - The Evil Swine Return	Томба! 2: Злые свиньи возвращаются
++Toy Story 2	История игрушек 2
++Twisted Metal	Скрученный металл
++Twisted Metal III	Скрученный металл 3
++V-Rally 2	Ви-Ралли 2
++Vigilante 8	Мститель 8
++Wild Arms	Дикие стволы
++Wild Arms 2	Дикие стволы 2
++WCW vs. nWo - Thunder	WCW против nWo: Гром
++X-Men - Mutant Academy	Люди Икс: Академия мутантов
++X-Men vs. Street Fighter	Люди Икс против Уличного бойца
++Xenogears	Ксеногирс
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
 index 0000000..cae1602
@@ -5882,10 +6689,10 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-index 29b3b21..2859f9e 100755
+index 29b3b21..d7c1079 100755
 --- a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-@@ -59,6 +59,17 @@ echo 0 > /sys/class/motor/level
+@@ -59,6 +59,18 @@ echo 0 > /sys/class/motor/level
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
@@ -5895,9 +6702,10 @@ index 29b3b21..2859f9e 100755
 +	touch /tmp/nx_boot_anim
 +	BOOT_LOGO="$SYSTEM_PATH/res/logo.png"
 +	[ -f "$SDCARD_PATH/.media/splash_logo.png" ] && BOOT_LOGO="$SDCARD_PATH/.media/splash_logo.png"
++	BOOT_TEXT="Русское издание+"
 +	BOOT_HINT="Загрузка…"
-+	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_HINT="Loading…"
-+	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
++	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_TEXT="Russian Edition+" && BOOT_HINT="Loading…"
++	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_TEXT" --hint="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
 +fi
 +
  
@@ -5948,6 +6756,18 @@ index 0000000..4186171
 +cd "$(dirname "$0")"
 +export SDL_NOMOUSE=1
 +./cardtools.elf check > "$LOGS_PATH/game-check.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Reader.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Reader.pak/launch.sh
+new file mode 100755
+index 0000000..ad7217d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Reader.pak/launch.sh
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# Reader (NX Redux RU): FB2/EPUB/TXT books from the Books folder.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++mkdir -p /mnt/SDCARD/Books
++./reader.elf > "$LOGS_PATH/reader.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Themes.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Themes.pak/launch.sh
 new file mode 100755
 index 0000000..f4218b3
@@ -5996,7 +6816,7 @@ index 0000000..97a46ab
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..edd43f5
+index 0000000..63240d1
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -6004,8 +6824,8 @@ index 0000000..edd43f5
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
++version=2026-12-24b
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
@@ -6195,10 +7015,10 @@ index 0000000..deed417
 +fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
-index 0000000..b8b0492
+index 0000000..63f58ed
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
-@@ -0,0 +1,411 @@
+@@ -0,0 +1,958 @@
 +# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
 +# --- NES / Dendy ---
 +Super Mario Bros.	Супер Марио Брос.
@@ -6610,6 +7430,553 @@ index 0000000..b8b0492
 +Bloody Roar	Кровавый рёв
 +Bloody Roar II	Кровавый рёв 2
 +Die Hard Trilogy	Крепкий орешек: Трилогия
++# --- NES / Dendy (more) ---
++1942	1942
++1943 - The Battle of Midway	1943: Битва за Мидуэй
++10-Yard Fight	10 ярдов
++Abadox - The Deadly Inner War	Абадокс
++Adventures of Lolo	Приключения Лоло
++Adventures of Lolo 2	Приключения Лоло 2
++Adventures of Bayou Billy, The	Приключения Байу Билли
++Adventures of Rad Gravity, The	Приключения Рэда Грэвити
++Alien Syndrome	Синдром пришельцев
++Arch Rivals - A Basketbrawl!	Заклятые соперники: баскетбол
++Archon	Архон
++Astyanax	Астианакс
++Athena	Афина
++Baseball	Бейсбол
++Bad Dudes	Крутые парни
++Bart vs. the Space Mutants	Барт против космических мутантов
++Batman	Бэтмен
++Batman - The Video Game	Бэтмен
++Batman - Return of the Joker	Бэтмен: Возвращение Джокера
++Bee 52	Пчела 52
++Binary Land	Бинарная страна
++Bionic Commando	Бионический коммандос
++Blades of Steel	Стальные лезвия (хоккей)
++Bomberman III	Бомбермен 3
++Boulder Dash	Боулдер Дэш
++Bram Stoker's Dracula	Дракула Брэма Стокера
++Bubble Bobble	Бабл Бобл
++Bubble Bobble Part 2	Бабл Бобл 2
++Bugs Bunny Crazy Castle, The	Безумный замок Багза Банни
++Bugs Bunny Birthday Blowout, The	День рождения Багза Банни
++Burai Fighter	Бурай Файтер
++Captain America and the Avengers	Капитан Америка и Мстители
++Captain Skyhawk	Капитан Скайхок
++Chip 'n Dale Rescue Rangers	Чип и Дейл спешат на помощь
++Chip 'n Dale Rescue Rangers 2	Чип и Дейл спешат на помощь 2
++Choujin Sentai - Jetman	Джетмен
++Clu Clu Land	Клу Клу Ленд
++Cobra Triangle	Треугольник Кобры
++Code Name - Viper	Кодовое имя: Гадюка
++Conan	Конан
++Contra Force	Контра Форс
++Crisis Force	Кризис Форс
++Cross Fire	Перекрёстный огонь
++Darkman	Человек тьмы
++Defender of the Crown	Защитник короны
++Destiny of an Emperor	Судьба императора
++Dig Dug	Диг Даг
++Dig Dug II	Диг Даг 2
++Dizzy - The Ultimate Cartoon Adventure	Диззи: Мультяшное приключение
++Fantastic Adventures of Dizzy, The	Фантастические приключения Диззи
++Donkey Kong 3	Донки Конг 3
++Donkey Kong Classics	Донки Конг: Классика
++Double Dribble	Двойное ведение (баскетбол)
++Dragon Warrior	Воин дракона
++Dragon Warrior II	Воин дракона 2
++Dragon Warrior III	Воин дракона 3
++Dragon Warrior IV	Воин дракона 4
++Duck Hunt (World)	Охота на уток
++Elevator Action	Операция «Лифт»
++Exed Exes	Экзед Экзес
++F-1 Race	Гонка Формулы-1
++Faxanadu	Факсанаду
++Final Fantasy	Последняя фантазия
++Fire 'n Ice	Огонь и лёд
++Flintstones, The - The Surprise at Dinosaur Peak!	Флинтстоуны: Сюрприз на пике динозавров
++Formation Z	Формация Z
++Frankenstein - The Monster Returns	Франкенштейн: Чудовище возвращается
++Gauntlet	Гаунтлет
++Gimmick!	Гиммик!
++G.I. Joe	Солдат Джо
++G.I. Joe - The Atlantis Factor	Солдат Джо: Фактор Атлантиды
++Gradius	Градиус
++Gun.Smoke	Пороховой дым
++Gun-Nac	Ган-Нак
++Gyromite	Гиромит
++Hogan's Alley	Переулок Хогана
++Hudson's Adventure Island	Остров приключений
++Ikari Warriors	Воины Икари
++Ikari Warriors II - Victory Road	Воины Икари 2: Дорога победы
++Image Fight	Схватка образов
++Isolated Warrior	Одинокий воин
++Jackie Chan's Action Kung Fu	Кунг-фу Джеки Чана
++Joe & Mac	Джо и Мак
++Journey to the West	Путешествие на Запад
++Kabuki Quantum Fighter	Квантовый боец Кабуки
++Kick Master	Мастер пинка
++Kid Icarus	Малыш Икар
++Kirby's Adventure (USA)	Приключения Кирби
++Klax	Клакс
++Krion Conquest, The	Завоевание Криона
++Kung-Fu Heroes	Герои кунг-фу
++Legend of Kage, The	Легенда о Каге
++Lemmings	Лемминги
++Little Mermaid, The	Русалочка
++Little Samson	Малыш Самсон
++Low G Man	Человек низкой гравитации
++Lunar Pool	Лунный бильярд
++Magic of Scheherazade, The	Волшебство Шахерезады
++Maniac Mansion	Особняк маньяка
++Marble Madness	Мраморное безумие
++Mega Man (USA)	Мегамен
++Metal Gear	Метал Гир
++Metal Storm	Металлический шторм
++Mickey's Safari in Letterland	Сафари Микки в стране букв
++Micro Machines (USA)	Микромашинки
++Mike Tyson's Punch-Out!!	Панч-Аут!! Майка Тайсона
++Punch-Out!!	Панч-Аут!!
++Mighty Bomb Jack	Могучий Бомб Джек
++Monster Party	Вечеринка монстров
++Ms. Pac-Man	Мисс Пакман
++Ninja Gaiden II - The Dark Sword of Chaos	Ниндзя Гайден 2: Тёмный меч хаоса
++Ninja Gaiden III - The Ancient Ship of Doom	Ниндзя Гайден 3: Древний корабль судьбы
++Nuts & Milk	Орехи и молоко
++Operation Wolf	Операция «Волк»
++Paperboy	Разносчик газет
++Pinball Quest	Пинбол-квест
++Power Blade	Силовой клинок
++Power Blade 2	Силовой клинок 2
++Pro Wrestling	Профессиональный рестлинг
++Rad Racer	Безумный гонщик
++Rainbow Islands	Радужные острова
++Rampage	Ярость
++R.C. Pro-Am	Радиоуправляемые гонки
++River City Ransom	Выкуп Ривер-Сити
++Road Runner	Дорожный бегун
++Rockin' Kats	Рок-коты
++Rolling Thunder	Раскаты грома
++Rygar	Ригар
++Section-Z	Сектор Z
++Silver Surfer	Серебряный Сёрфер
++Skate or Die!	Катайся или умри!
++Sky Kid	Небесный малыш
++Slalom	Слалом
++Snake Rattle n Roll	Змеиный рок-н-ролл
++Solar Jetman - Hunt for the Golden Warpship	Солнечный реактивщик
++Solomon's Key	Ключ Соломона
++Spy Hunter	Охотник на шпионов
++Star Force	Звёздная сила
++Star Wars	Звёздные войны
++Super Mario Bros. + Duck Hunt	Супер Марио Брос. + Охота на уток
++Super Sprint	Супер спринт
++Super Spy Hunter	Супер охотник на шпионов
++Swords and Serpents	Мечи и змеи
++Teenage Mutant Hero Turtles	Черепашки-ниндзя
++Tetris 2	Тетрис 2
++Tiny Toon Adventures	Приключения мультяшек
++Tiny Toon Adventures 2 - Trouble in Wackyland	Приключения мультяшек 2
++Toki	Токи
++Totally Rad	Абсолютно круто
++Track & Field II	Лёгкая атлетика 2
++Twin Bee	Твин Би
++Twin Cobra	Кобры-близнецы
++Ufouria - The Saga	Уфурия
++Uninvited	Незваный гость
++Urban Champion	Городской чемпион
++Wario's Woods	Лес Варио
++Werewolf - The Last Warrior	Оборотень: Последний воин
++Wild Gunman	Дикий стрелок
++Wizards & Warriors	Волшебники и воины
++Xevious	Ксевиус
++Yie Ar Kung-Fu	Йе Ар Кунг-фу
++Zanac	Занак
++# --- Sega Mega Drive (more) ---
++Aladdin (USA)	Аладдин
++Alien 3	Чужой 3
++Alien Soldier	Солдат-пришелец
++Altered Beast	Изменённый зверь
++Animaniacs	Озорные анимашки
++Arrow Flash	Стрела-вспышка
++Asterix and the Great Rescue	Астерикс и великое спасение
++Atomic Runner	Атомный бегун
++Ballz 3D	Шары 3D
++Barkley Shut Up and Jam!	Баркли: Заткнись и играй!
++Bio-Hazard Battle	Биологическая битва
++Boogerman - A Pick and Flick Adventure	Бугермен
++Bubsy in Claws Encounters of the Furred Kind	Бабси
++Buster Douglas Knockout Boxing	Бокс Бастера Дугласа
++Chakan	Чакан
++Columns	Колонны
++Columns III	Колонны 3
++Crusader of Centy	Крестоносец Сенти
++Cyborg Justice	Киборг-правосудие
++Decap Attack	Атака обезглавленных
++Dragon - The Bruce Lee Story	Дракон: История Брюса Ли
++Dynamite Headdy	Динамит Хедди
++Ecco Jr.	Дельфин Экко-младший
++ESWAT - City Under Siege	ESWAT: Город в осаде
++Ex-Mutants	Экс-мутанты
++Fatal Fury	Смертельная ярость
++Fatal Fury 2	Смертельная ярость 2
++Flashback	Флэшбэк
++Flashback - The Quest for Identity	Флэшбэк: В поисках себя
++Gauntlet IV	Гаунтлет 4
++General Chaos	Генерал Хаос
++Ghouls'n Ghosts	Упыри и призраки
++Gods	Боги
++Granada	Гранада
++Herzog Zwei	Герцог Цвай
++Home Alone	Один дома
++Hook	Капитан Крюк
++Incredible Hulk, The	Невероятный Халк
++James Pond - Underwater Agent	Джеймс Понд: Подводный агент
++James Pond 2 - Codename RoboCod	Джеймс Понд 2: Робокод
++Jurassic Park - Rampage Edition	Парк юрского периода: Ярость
++Kid Chameleon	Малыш Хамелеон
++King of the Monsters	Король монстров
++Landstalker	Лендсталкер
++Lemmings 2 - The Tribes	Лемминги 2: Племена
++Light Crusader	Светлый крестоносец
++Lotus Turbo Challenge	Лотус: Турбо-вызов
++Marko's Magic Football	Волшебный мяч Марко
++Mega Bomberman	Мега Бомбермен
++Mega Turrican	Мега Турикан
++Mighty Morphin Power Rangers	Могучие рейнджеры
++Mighty Morphin Power Rangers - The Movie	Могучие рейнджеры: Фильм
++Mortal Kombat 3 (USA)	Мортал Комбат 3
++Mr. Nutz	Мистер Натц
++Mystic Defender	Мистический защитник
++Out Run	Аут Ран
++OutRun 2019	Аут Ран 2019
++Phantom 2040	Фантом 2040
++Pirates! Gold	Пираты! Золото
++Pitfall - The Mayan Adventure	Питфол: Приключение майя
++Power Rangers	Могучие рейнджеры
++Prince of Persia (USA)	Принц Персии
++Probotector	Проботектор
++Puggsy	Пагси
++Ristar	Ристар
++Rocket Knight Adventures	Приключения Ракетного рыцаря
++Sparkster	Спаркстер
++Shadow Dancer - The Secret of Shinobi	Танцующий в тени: Тайна Шиноби
++Shining in the Darkness	Сияние во тьме
++Skeleton Krew	Команда скелетов
++Splatterhouse 2	Дом крови 2
++Splatterhouse 3	Дом крови 3
++Strider	Страйдер
++Street Racer	Уличный гонщик
++Sunset Riders	Всадники заката
++Super Hang-On	Супер Ханг-Он
++Super Thunder Blade	Супер Громовой клинок
++Sword of Vermilion	Меч Вермилиона
++Teenage Mutant Ninja Turtles - Tournament Fighters (USA)	Черепашки-ниндзя: Турнир бойцов
++Terminator, The	Терминатор
++Terminator 2 - The Arcade Game	Терминатор 2: Аркадная игра
++Thunder Force II	Громовая сила 2
++Thunder Force III	Громовая сила 3
++Thunder Force IV	Громовая сила 4
++ToeJam & Earl	Тоджем и Эрл
++ToeJam & Earl in Panic on Funkotron	Тоджем и Эрл: Паника на Фанкотроне
++Truxton	Тракстон
++Turrican	Турикан
++Twinkle Tale	Мерцающая сказка
++Wardner	Уорднер
++Warlock	Чернокнижник
++Wonder Boy in Monster World	Чудо-мальчик в мире монстров
++Wonder Boy III - Monster Lair	Чудо-мальчик 3: Логово монстров
++World Heroes	Герои мира
++WWF Royal Rumble	WWF: Королевская битва
++X-Men 2 - Clone Wars (USA)	Люди Икс 2: Войны клонов
++Zero Tolerance	Нулевая терпимость
++Zero the Kamikaze Squirrel	Белка-камикадзе Зеро
++Aero the Acro-Bat	Акробат Аэро
++Aero the Acro-Bat 2	Акробат Аэро 2
++Ariel the Little Mermaid	Ариэль: Русалочка
++Beavis and Butt-Head	Бивис и Баттхед
++Bugs Bunny in Double Trouble	Багз Банни: Двойная неприятность
++Daffy Duck in Hollywood	Даффи Дак в Голливуде
++Dune - The Battle for Arrakis	Дюна: Битва за Арракис
++Earthworm Jim (USA)	Червяк Джим
++Garfield - Caught in the Act	Гарфилд: Пойман с поличным
++Goofy's Hysterical History Tour	Истерический исторический тур Гуфи
++Jungle Book, The (USA)	Книга джунглей
++Lion King, The (World)	Король Лев
++Maui Mallard in Cold Shadow	Мауи Маллард в Холодной Тени
++Mickey Mouse - Castle of Illusion	Замок иллюзий с Микки Маусом
++Pocahontas (USA)	Покахонтас
++Road Rash (USA, Europe)	Дорожная ярость
++Smurfs, The	Смурфики
++Sonic Compilation	Сборник Соника
++Sonic the Hedgehog (USA, Europe)	Ёжик Соник
++Spot Goes to Hollywood	Пятно едет в Голливуд
++Taz in Escape from Mars	Таз: Побег с Марса
++Tom and Jerry - Frantic Antics	Том и Джерри: Безумные выходки
++Tiny Toon Adventures - Buster's Hidden Treasure (USA)	Приключения мультяшек: Сокровища Бастера
++# --- SNES (more) ---
++Aladdin (USA)	Аладдин
++Axelay	Акселей
++Batman Returns (USA)	Бэтмен возвращается
++Battletoads in Battlemaniacs	Боевые жабы: Битвоманьяки
++Battletoads & Double Dragon (USA)	Боевые жабы и Двойной дракон
++Bomberman '93	Бомбермен 93
++Clay Fighter	Пластилиновый боец
++Cybernator	Кибернатор
++Darius Twin	Дариус Твин
++Daffy Duck - The Marvin Missions	Даффи Дак: Миссии Марвина
++Disney's Aladdin	Аладдин
++Donkey Kong Country (USA)	Страна Донки Конга
++Dragon View	Взгляд дракона
++E.V.O. - Search for Eden	Эволюция: В поисках Эдема
++Final Fight	Последний бой
++Final Fight 2	Последний бой 2
++Final Fight 3	Последний бой 3
++Gradius III	Градиус 3
++Hagane - The Final Conflict	Хагане: Последний конфликт
++Joe & Mac - Caveman Ninja	Джо и Мак: Пещерные ниндзя
++Kirby's Avalanche	Лавина Кирби
++Kirby's Dream Course	Площадка мечты Кирби
++Knights of the Round	Рыцари Круглого стола
++Legend of the Mystical Ninja, The	Легенда о мистическом ниндзя
++Lemmings (USA)	Лемминги
++Lufia & The Fortress of Doom	Луфия и крепость судьбы
++Lufia II - Rise of the Sinistrals	Луфия 2: Восстание Синистралов
++Magical Quest Starring Mickey Mouse, The	Волшебный квест с Микки Маусом
++Mario Paint	Марио Пейнт
++Mega Man 7	Мегамен 7
++Mega Man X (USA)	Мегамен Икс
++NBA Jam	NBA Джем
++Pocky & Rocky	Поки и Роки
++Pop'n TwinBee	Попн Твин Би
++Rock n' Roll Racing (USA)	Рок-н-ролл гонки
++R-Type III - The Third Lightning	R-Type 3: Третья молния
++Secret of Evermore	Тайна Эвермора
++Seiken Densetsu 3	Легенда о священном мече 3
++Shadowrun	Шэдоуран
++Sim City	Сим Сити
++SimCity	Сим Сити
++Space Megaforce	Космическая мегасила
++Star Fox (USA)	Звёздный лис
++Stunt Race FX	Каскадёрские гонки FX
++Super Adventure Island	Супер Остров приключений
++Super Double Dragon	Супер Двойной дракон
++Super Mario World (USA)	Супер Марио Ворлд
++Super Star Wars	Супер Звёздные войны
++Super Star Wars - The Empire Strikes Back	Супер Звёздные войны: Империя наносит ответный удар
++Super Star Wars - Return of the Jedi	Супер Звёздные войны: Возвращение джедая
++Super Tennis	Супер теннис
++Super Turrican	Супер Турикан
++Super R-Type	Супер R-Type
++Sparkster (USA)	Спаркстер
++Sunset Riders (USA)	Всадники заката
++Teenage Mutant Ninja Turtles - Tournament Fighters (SNES)	Черепашки-ниндзя: Турнир бойцов
++Tetris & Dr. Mario	Тетрис и Доктор Марио
++Uniracers	Юнирейсеры
++Wild Guns	Дикие стволы
++Yoshi's Safari	Сафари Йоши
++Zombies Ate My Neighbors (USA)	Зомби съели моих соседей
++# --- Game Boy / Color (more) ---
++Alleyway	Аллея
++Balloon Kid	Девочка с шариками
++Batman - The Video Game (GB)	Бэтмен
++Bionic Commando (GB)	Бионический коммандос
++Bubble Bobble (GB)	Бабл Бобл
++Castlevania Legends	Легенды Кастлвании
++Contra - The Alien Wars	Контра: Войны с пришельцами
++Donkey Kong (GB)	Донки Конг
++Donkey Kong Land 2	Земля Донки Конга 2
++Donkey Kong Land III	Земля Донки Конга 3
++Dr. Mario (GB)	Доктор Марио
++DuckTales (GB)	Утиные истории
++Final Fantasy Adventure	Последняя фантазия: Приключение
++Final Fantasy Legend, The	Последняя фантазия: Легенда
++Game & Watch Gallery	Галерея Game & Watch
++Kid Icarus - Of Myths and Monsters	Малыш Икар: О мифах и чудовищах
++Kirby's Pinball Land	Пинбол Кирби
++Mega Man II (GB)	Мегамен 2
++Operation C	Операция C
++Pokemon - Gold Version (GBC)	Покемон: Золотая версия
++Pokemon Puzzle Challenge	Покемон: Головоломка
++Pokemon Pinball (GBC)	Покемон Пинбол
++Pokemon Card GB	Покемон: Карточная игра
++Super Mario Bros. Deluxe	Супер Марио Брос. Делюкс
++Tetris DX	Тетрис DX
++Tetris Plus	Тетрис Плюс
++Tetris Attack (GB)	Тетрис Атака
++Yoshi's Cookie (GB)	Печеньки Йоши
++Mario Tennis (GBC)	Марио Теннис
++Mario Golf (GBC)	Марио Гольф
++Pokemon Trading Card Game (GBC)	Покемон: Коллекционная карточная игра
++Legend of Zelda, The - Link's Awakening DX (GBC)	Легенда о Зельде: Пробуждение Линка DX
++Metal Gear Solid (GBC)	Метал Гир Солид
++Kirby Tilt 'n' Tumble	Кирби: Наклони и кувыркнись
++Wario Land II (GBC)	Варио Ленд 2
++Toki Tori	Токи Тори
++Pokemon - Pikachu	Покемон: Пикачу
++# --- GBA (more) ---
++Banjo-Kazooie - Grunty's Revenge	Банджо-Казуи: Месть Грунти
++Boktai - The Sun Is in Your Hand	Боктай: Солнце в твоей руке
++Breath of Fire (GBA)	Дыхание огня
++Breath of Fire II (GBA)	Дыхание огня 2
++Crash Bandicoot - The Huge Adventure	Крэш Бандикут: Огромное приключение
++Crash Bandicoot 2 - N-Tranced	Крэш Бандикут 2: Транс
++Crash Nitro Kart	Крэш Нитро Карт
++Donkey Kong Country (GBA)	Страна Донки Конга
++Donkey Kong Country 2 (GBA)	Страна Донки Конга 2
++Donkey Kong Country 3 (GBA)	Страна Донки Конга 3
++Doom	Дум
++Doom II	Дум 2
++Dragon Ball Z - The Legacy of Goku	Драгонболл Z: Наследие Гоку
++Dragon Ball Z - The Legacy of Goku II	Драгонболл Z: Наследие Гоку 2
++Dragon Ball Z - Buu's Fury	Драгонболл Z: Ярость Буу
++F-Zero - Maximum Velocity	F-Zero: Максимальная скорость
++F-Zero - GP Legend	F-Zero: Легенда гран-при
++Final Fantasy I & II - Dawn of Souls	Последняя фантазия 1 и 2: Рассвет душ
++Final Fantasy IV Advance	Последняя фантазия 4
++Final Fantasy V Advance	Последняя фантазия 5
++Final Fantasy VI Advance	Последняя фантазия 6
++Fire Emblem (USA, Australia)	Огненная эмблема
++Harry Potter and the Sorcerer's Stone	Гарри Поттер и философский камень
++Harry Potter and the Chamber of Secrets	Гарри Поттер и Тайная комната
++Harry Potter and the Prisoner of Azkaban	Гарри Поттер и узник Азкабана
++Iridion 3D	Иридион 3D
++Kingdom Hearts - Chain of Memories	Королевство сердец: Цепь воспоминаний
++Klonoa - Empire of Dreams	Клоноа: Империя снов
++Lord of the Rings, The - The Two Towers	Властелин колец: Две крепости
++Lord of the Rings, The - The Return of the King	Властелин колец: Возвращение короля
++Mario Golf - Advance Tour	Марио Гольф: Турне
++Mario Tennis - Power Tour	Марио Теннис: Силовой тур
++Mario Party Advance	Марио Пати Эдванс
++Mario Pinball Land	Марио: Пинбол
++Mega Man Zero 2	Мегамен Зеро 2
++Mega Man Zero 3	Мегамен Зеро 3
++Mega Man Zero 4	Мегамен Зеро 4
++Mega Man & Bass	Мегамен и Басс
++Metal Slug Advance	Метал Слаг Эдванс
++Pokemon Mystery Dungeon - Red Rescue Team (USA)	Покемон: Таинственное подземелье
++Pokemon Pinball - Ruby & Sapphire	Покемон Пинбол: Рубин и Сапфир
++Prince of Persia - The Sands of Time	Принц Персии: Пески времени
++Rayman Advance	Рэйман Эдванс
++Rayman 3	Рэйман 3
++Ratchet & Clank	Рэтчет и Кланк
++Spider-Man (GBA)	Человек-паук
++Spider-Man 2	Человек-паук 2
++Spyro - Season of Ice	Спайро: Сезон льда
++Spyro 2 - Season of Flame	Спайро 2: Сезон пламени
++Spyro - Attack of the Rhynocs	Спайро: Атака Райноков
++Super Mario Advance 2 (USA)	Супер Марио Эдванс 2
++Sword of Mana	Меч Маны
++Tactics Ogre - The Knight of Lodis	Тактика огров: Рыцарь Лодиса
++Teenage Mutant Ninja Turtles (GBA)	Черепашки-ниндзя
++Tony Hawk's Underground	Тони Хоук: Андеграунд
++Top Gear Rally	Топ Гир Ралли
++Yoshi's Universal Gravitation	Всемирное тяготение Йоши
++Yoshi Topsy-Turvy	Йоши: Вверх тормашками
++Zelda II - The Adventure of Link (GBA)	Зельда 2: Приключения Линка
++Legend of Zelda, The (GBA)	Легенда о Зельде
++Pokemon - Firered Version	Покемон: Огненно-красная версия
++Pokemon - Leafgreen Version	Покемон: Листово-зелёная версия
++Pokemon Emerald	Покемон: Изумрудная версия
++Pokemon Ruby	Покемон: Рубиновая версия
++Pokemon Sapphire	Покемон: Сапфировая версия
++Pokemon FireRed	Покемон: Огненно-красная версия
++Pokemon LeafGreen	Покемон: Листово-зелёная версия
++WarioWare - Twisted!	ВариоВэр: Крутилки!
++Kirby - Nightmare in Dream Land (USA)	Кирби: Кошмар в Стране грёз
++# --- PlayStation (more) ---
++Abe's Oddysee	Одиссея Эйба
++Alundra	Алундра
++Army Men 3D	Солдатики 3D
++Battle Arena Toshinden	Арена Тосиндэн
++Blasto	Бласто
++Brave Fencer Musashi	Храбрый фехтовальщик Мусаси
++Bugs Bunny - Lost in Time	Багз Банни: Затерянный во времени
++Bust A Groove	Танцевальный батл
++Castlevania Chronicles	Хроники Кастлвании
++Colin McRae Rally	Колин Макрей Ралли
++Colin McRae Rally 2.0	Колин Макрей Ралли 2.0
++Command & Conquer	Командуй и завоёвывай
++Command & Conquer - Red Alert	Командуй и завоёвывай: Красная угроза
++Crash Bandicoot (USA)	Крэш Бандикут
++Destruction Derby	Дерби разрушения
++Destruction Derby 2	Дерби разрушения 2
++Diablo	Диабло
++Dino Crisis (USA)	Дино Кризис
++Disney's Tarzan	Тарзан
++Duke Nukem - Time to Kill	Дюк Нюкем: Время убивать
++Final Fantasy Anthology	Антология Последней фантазии
++Final Fantasy Origins	Последняя фантазия: Истоки
++Final Fantasy VII (USA)	Последняя фантазия 7
++G-Police	Полиция будущего
++Grand Theft Auto	Grand Theft Auto
++Grand Theft Auto 2	Grand Theft Auto 2
++Heart of Darkness	Сердце тьмы
++Hercules	Геракл
++Hogs of War	Свиньи войны
++In the Hunt	На охоте
++Jet Moto	Джет Мото
++Klonoa - Door to Phantomile	Клоноа: Дверь в Фантомайл
++Legend of Dragoon, The	Легенда о Драгуне
++Legend of Legaia	Легенда о Легайе
++Lilo & Stitch	Лило и Стич
++Looney Tunes Racing	Гонки Луни Тюнз
++Lunar - Silver Star Story Complete	Лунар: История серебряной звезды
++Mega Man 8	Мегамен 8
++Mega Man X4	Мегамен Икс 4
++Mega Man X5	Мегамен Икс 5
++Mega Man X6	Мегамен Икс 6
++Mega Man Legends	Легенды Мегамена
++Metal Slug X	Метал Слаг Икс
++Monster Rancher	Фермер монстров
++Moto Racer	Мото гонщик
++Moto Racer 2	Мото гонщик 2
++Need for Speed	Жажда скорости
++Need for Speed II	Жажда скорости 2
++Need for Speed - V-Rally	Жажда скорости: Ви-Ралли
++Nightmare Creatures	Твари из кошмаров
++Pac-Man World	Мир Пакмана
++Pandemonium!	Пандемониум!
++Pandemonium 2	Пандемониум 2
++Persona 2 - Eternal Punishment	Персона 2: Вечное наказание
++Point Blank	В упор
++Rayman 2 - The Great Escape	Рэйман 2: Великий побег
++Re-Volt	Ре-Вольт
++Resident Evil 2 (USA)	Обитель зла 2
++Road Rash (PS)	Дорожная ярость
++Rollcage	Роллкейдж
++Rugrats - Search for Reptar	Ох уж эти детки: В поисках Рептара
++Shadow Man	Человек-тень
++Silent Hill (USA)	Сайлент Хилл
++Spec Ops - Stealth Patrol	Спецназ: Скрытный патруль
++Star Wars - Episode I - The Phantom Menace	Звёздные войны: Скрытая угроза
++Street Fighter EX plus alpha	Уличный боец EX Плюс Альфа
++Street Fighter Collection	Сборник Уличного бойца
++Syphon Filter 3	Сифон Фильтр 3
++Tekken 3 (USA)	Теккен 3
++Tenchu - Stealth Assassins	Тэнчу: Убийцы-невидимки
++Tenchu 2 - Birth of the Stealth Assassins	Тэнчу 2: Рождение невидимок
++Test Drive 4	Тест-драйв 4
++Test Drive 5	Тест-драйв 5
++Thrasher - Skate and Destroy	Трэшер: Катайся и круши
++Time Crisis	Время кризиса
++Tomb Raider	Расхитительница гробниц
++Tomb Raider II	Расхитительница гробниц 2
++Tomb Raider III	Расхитительница гробниц 3
++Tomba!	Томба!
++Tomba! 2 - The Evil Swine Return	Томба! 2: Злые свиньи возвращаются
++Toy Story 2	История игрушек 2
++Twisted Metal	Скрученный металл
++Twisted Metal III	Скрученный металл 3
++V-Rally 2	Ви-Ралли 2
++Vigilante 8	Мститель 8
++Wild Arms	Дикие стволы
++Wild Arms 2	Дикие стволы 2
++WCW vs. nWo - Thunder	WCW против nWo: Гром
++X-Men - Mutant Academy	Люди Икс: Академия мутантов
++X-Men vs. Street Fighter	Люди Икс против Уличного бойца
++Xenogears	Ксеногирс
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
 index 0000000..cae1602
@@ -6736,26 +8103,28 @@ index 0000000..44eff4c
 +echo "@100 Готово"
 +exit 0
 diff --git a/workspace/Makefile b/workspace/Makefile
-index a7d766c..6830322 100644
+index a7d766c..272c070 100644
 --- a/workspace/Makefile
 +++ b/workspace/Makefile
-@@ -56,6 +56,9 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+@@ -56,6 +56,10 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
  	cd ./all/emu-options/ && make
  	cd ./all/extras/ && make
  	cd ./all/cheatdb/ && make
 +	cd ./all/filedrop/ && make
 +	cd ./all/cardtools/ && make
 +	cd ./all/themes/ && make
++	cd ./all/reader/ && make
  	cd ./all/osdctl/ && make
  	cd ./all/osdmusic/ && make
  	cd ./all/osdwait/ && make
-@@ -115,6 +118,9 @@ endif
+@@ -115,6 +119,10 @@ endif
  	cd ./all/emu-options/ && make clean
  	cd ./all/extras/ && make clean
  	cd ./all/cheatdb/ && make clean
 +	cd ./all/filedrop/ && make clean
 +	cd ./all/cardtools/ && make clean
 +	cd ./all/themes/ && make clean
++	cd ./all/reader/ && make clean
  	cd ./all/osdctl/ && make clean
  	cd ./all/osdmusic/ && make clean
  	cd ./all/osdwait/ && make clean
@@ -6801,10 +8170,10 @@ index 0000000..cc7d7ac
 +	rm -rf build/
 diff --git a/workspace/all/cardtools/cardtools.c b/workspace/all/cardtools/cardtools.c
 new file mode 100644
-index 0000000..2f64339
+index 0000000..feaacf0
 --- /dev/null
 +++ b/workspace/all/cardtools/cardtools.c
-@@ -0,0 +1,365 @@
+@@ -0,0 +1,421 @@
 +// Card tools (NX Redux RU), one binary for three Apps entries:
 +//   cardtools.elf check  - BIOS and game check
 +//   cardtools.elf clean  - card cleanup
@@ -6813,6 +8182,7 @@ index 0000000..2f64339
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
++#include <strings.h>
 +#include <time.h>
 +#include <unistd.h>
 +
@@ -6827,6 +8197,7 @@ index 0000000..2f64339
 +#include "ui_menubar.h"
 +#include "ui_message.h"
 +#include "ct_core.h"
++#include "utils.h"
 +
 +#define L(en, ru) (ct_ru ? (ru) : (en))
 +
@@ -6834,7 +8205,24 @@ index 0000000..2f64339
 +static const char* root;
 +static const char* logs;
 +
++#include "ui_downloadprogress.h"
++// Progress during a long scan: what is being done, files seen so far, and a
++// bar that keeps moving (the total is not known up front).
++static const char* busy_title;
++static const char* busy_msg;
++static void busy_progress(int files) {
++	PAD_poll();
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, busy_title);
++	char detail[96];
++	snprintf(detail, sizeof(detail), L("Files looked at: %d", "Просмотрено файлов: %d"), files);
++	UI_renderDownloadProgress(screen, &(UIDownloadProgress){.status = busy_msg, .detail = detail,
++															 .progress = (files / 150 * 7) % 101, .show_bar = true});
++	GFX_flip(screen);
++}
 +static void busy(const char* title, const char* msg) {
++	busy_title = title;
++	busy_msg = msg;
 +	GFX_clear(screen);
 +	UI_renderMenuBar(screen, title);
 +	SDL_Surface* t = GFX_renderText(font.large, msg, COLOR_WHITE);
@@ -7048,6 +8436,36 @@ index 0000000..2f64339
 +	return hit;
 +}
 +
++// The game's picture the way the game lists find it: box art, then the mixed
++// image, then a screenshot; a disc inside a game folder uses the folder's.
++static SDL_Surface* load_art(const char* path) {
++	const char* variants[] = {"boxart", "", "screenshot"};
++	char folder[1024] = "";
++	const char* dot = strrchr(path, '.');
++	if (dot && (!strcasecmp(dot, ".cue") || !strcasecmp(dot, ".m3u"))) {
++		snprintf(folder, sizeof(folder), "%s", path);
++		char* sl = strrchr(folder, '/');
++		if (sl)
++			*sl = 0;
++	}
++	for (int pass = 0; pass < 2; pass++) {
++		const char* rp = pass == 0 ? path : folder;
++		if (!rp[0])
++			continue;
++		for (int v = 0; v < 3; v++) {
++			char ap[1200];
++			ROM_mediaArtVariantPath(rp, variants[v], ap, sizeof(ap));
++			if (ROM_artExists(ap, sizeof(ap))) {
++				SDL_Surface* s = IMG_Load(ap);
++				if (s)
++					return s;
++			}
++		}
++	}
++	char ap[1200];
++	return Ct_artPath(path, ap, sizeof(ap)) ? IMG_Load(ap) : NULL;
++}
++
 +static void draw_pick(const char* path, SDL_Surface* art) {
 +	GFX_clear(screen);
 +	UI_renderMenuBar(screen, "What to Play");
@@ -7108,10 +8526,7 @@ index 0000000..2f64339
 +			}
 +			if (art)
 +				SDL_FreeSurface(art);
-+			art = NULL;
-+			char ap[1200];
-+			if (Ct_artPath(games[cur], ap, sizeof(ap)))
-+				art = IMG_Load(ap);
++			art = load_art(games[cur]);
 +			next = false;
 +			dirty = true;
 +		}
@@ -7122,15 +8537,24 @@ index 0000000..2f64339
 +			dirty = true;
 +		if (PAD_justPressed(BTN_B))
 +			break;
-+		if (PAD_justPressed(BTN_X) || PAD_justPressed(BTN_RIGHT))
++		if (PAD_justPressed(BTN_X) || PAD_justPressed(BTN_Y) || PAD_justPressed(BTN_RIGHT) || PAD_justPressed(BTN_LEFT) ||
++			PAD_justPressed(BTN_UP) || PAD_justPressed(BTN_DOWN) || PAD_justPressed(BTN_R1) || PAD_justPressed(BTN_L1)) {
++			// a quick shuffle of names so the change is visible even between two similar games
++			for (int k = 0; k < 6 && n > 1; k++) {
++				draw_pick(games[rand() % n], NULL);
++				SDL_Delay(45);
++			}
 +			next = true;
++		}
 +		if (PAD_justPressed(BTN_A)) {
 +			// the launcher starts it as soon as this tool closes
 +			FILE* f = fopen(PENDING_LAUNCH_PATH, "w");
 +			if (f) {
 +				fprintf(f, "%s\n", games[cur]);
 +				fclose(f);
++				sync();
 +			}
++			busy("What to Play", L("Starting the game…", "Запускаю игру…"));
 +			break;
 +		}
 +		if (dirty) {
@@ -7147,6 +8571,7 @@ index 0000000..2f64339
 +int main(int argc, char* argv[]) {
 +	const char* mode = argc > 1 ? argv[1] : "check";
 +	root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
++	ct_progress = busy_progress;
 +	logs = getenv("LOGS_PATH");
 +	screen = GFX_init(MODE_MAIN);
 +	PWR_pinToCores(CPU_CORE_EFFICIENCY);
@@ -7172,10 +8597,10 @@ index 0000000..2f64339
 +}
 diff --git a/workspace/all/cardtools/ct_core.c b/workspace/all/cardtools/ct_core.c
 new file mode 100644
-index 0000000..eece165
+index 0000000..d9f0ac1
 --- /dev/null
 +++ b/workspace/all/cardtools/ct_core.c
-@@ -0,0 +1,749 @@
+@@ -0,0 +1,761 @@
 +// See ct_core.h.
 +#define _GNU_SOURCE
 +#include "ct_core.h"
@@ -7191,6 +8616,12 @@ index 0000000..eece165
 +#include <unistd.h>
 +
 +bool ct_ru = true;
++void (*ct_progress)(int files) = NULL;
++static int ct_seen;
++static void tick(void) {
++	if (ct_progress && (++ct_seen % 150) == 0)
++		ct_progress(ct_seen);
++}
 +#define T(en, ru) (ct_ru ? (ru) : (en))
 +
 +static CtRow* add(CtReport* r, int level, const char* label, const char* value, const char* desc, const char* path) {
@@ -7495,6 +8926,7 @@ index 0000000..eece165
 +		struct stat st;
 +		if (lstat(p, &st) != 0)
 +			continue;
++		tick();
 +		if (S_ISDIR(st.st_mode)) {
 +			if (depth < 3)
 +				walk_games(p, tag, console, depth + 1, r, problems, scanned);
@@ -7551,6 +8983,7 @@ index 0000000..eece165
 +}
 +
 +int Ct_checkGames(const char* root, CtReport* r, int* scanned) {
++	ct_seen = 0;
 +	int problems = 0;
 +	*scanned = 0;
 +	char roms[600];
@@ -7616,6 +9049,7 @@ index 0000000..eece165
 +		struct stat st;
 +		if (lstat(p, &st) != 0)
 +			continue;
++		tick();
 +		if (S_ISDIR(st.st_mode)) {
 +			if (depth < 12)
 +				walk_junk(p, depth + 1, out, act, only, removed);
@@ -7677,6 +9111,7 @@ index 0000000..eece165
 +	closedir(d);
 +}
 +void Ct_scanJunk(const char* root, const char* logs, CtJunk out[CT_JUNK_N]) {
++	ct_seen = 0;
 +	memset(out, 0, sizeof(CtJunk) * CT_JUNK_N);
 +	int dummy = 0;
 +	walk_junk(root, 0, out, 0, 0, &dummy);
@@ -7712,6 +9147,7 @@ index 0000000..eece165
 +		struct stat st;
 +		if (lstat(p, &st) != 0)
 +			continue;
++		tick();
 +		if (S_ISDIR(st.st_mode)) {
 +			if (depth < 10)
 +				walk_big(p, depth + 1, top, max, n);
@@ -7734,6 +9170,7 @@ index 0000000..eece165
 +	closedir(d);
 +}
 +void Ct_bigFiles(const char* root, CtReport* r, int max) {
++	ct_seen = 0;
 +	Big* top = calloc((size_t)max, sizeof(Big));
 +	int n = 0;
 +	if (!top)
@@ -7927,17 +9364,19 @@ index 0000000..eece165
 +}
 diff --git a/workspace/all/cardtools/ct_core.h b/workspace/all/cardtools/ct_core.h
 new file mode 100644
-index 0000000..99f2512
+index 0000000..771c1cb
 --- /dev/null
 +++ b/workspace/all/cardtools/ct_core.h
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,47 @@
 +#ifndef CT_CORE_H
 +#define CT_CORE_H
 +// Card tools (NX Redux RU): BIOS and game checks, card cleanup, a random game
 +// picker. No SDL here, so this part is tested on a PC.
 +#include <stdbool.h>
 +
-+extern bool ct_ru; // texts in Russian (set by the app from the language switch)
++extern bool ct_ru;
++// Called now and then during long scans with the number of files looked at (may be NULL).
++extern void (*ct_progress)(int files); // texts in Russian (set by the app from the language switch)
 +
 +enum { CT_OK = 0, CT_INFO, CT_WARN, CT_BAD };
 +typedef struct {
@@ -8842,10 +10281,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..70f62ad
+index 0000000..edaefc0
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1605 @@
+@@ -0,0 +1,1608 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -9338,6 +10777,7 @@ index 0000000..70f62ad
 +	{"Grid", "Сетка"},
 +	{"Grid selection ring", "Рамка выбора в сетке"},
 +	{"Grid simulates an LCD grid.\nLine simulates CRT scanlines.\nEffects usually look best at native scaling.", "Сетка имитирует пиксели LCD.\nЛинии имитируют строки ЭЛТ.\nЛучше всего смотрятся в нативном масштабе."},
++	{"Guide", "Шпаргалка"},
 +	{"HOME", "ГЛАВНАЯ"},
 +	{"HTTP error", "Ошибка HTTP"},
 +	{"Hand-made cheats are kept.", "Ваши собственные читы останутся."},
@@ -9538,7 +10978,7 @@ index 0000000..70f62ad
 +	{"NETPLAY", "СЕТЕВАЯ ИГРА"},
 +	{"NEW", "НОВЫЙ"},
 +	{"NO", "НЕТ"},
-+	{"NX Redux version", "Версия NX Redux"},
++	{"NX Redux version", "Версия (Русское издание+)"},
 +	{"Name already used", "Имя уже занято"},
 +	{"Native", "Нативный"},
 +	{"Native uses integer scaling.\nAspect uses core reported aspect ratio.\nAspect screen uses screen aspect ratio\nFullscreen has non-square pixels.", "Нативный — целочисленное масштабирование.\nПропорции — пропорции ядра.\nПропорции экрана — пропорции экрана.\nРастянуть — неквадратные пиксели."},
@@ -9753,6 +11193,7 @@ index 0000000..70f62ad
 +	{"R1 Button", "Кнопка R1"},
 +	{"R2 Button", "Кнопка R2"},
 +	{"R3 Button", "Кнопка R3"},
++	{"READ", "ЧИТАТЬ"},
 +	{"RECENT", "НЕДАВНИЕ"},
 +	{"RECENTS", "НЕДАВНИЕ"},
 +	{"REINSTALL", "ПЕРЕУСТАНОВИТЬ"},
@@ -9769,6 +11210,7 @@ index 0000000..70f62ad
 +	{"Radio Player", "Радио"},
 +	{"Rainbow", "Радуга"},
 +	{"Rate negotiation", "Выбор частоты"},
++	{"Reader", "Читалка"},
 +	{"Rebooting", "Перезагрузка"},
 +	{"Rebooting...", "Перезагрузка..."},
 +	{"Receiving BIOS", "Получение BIOS"},
@@ -12671,12 +14113,15 @@ index 26b8d8f..5a6621e 100644
  
  CC = $(CROSS_COMPILE)gcc
 diff --git a/workspace/all/minarch/Makefile b/workspace/all/minarch/Makefile
-index 717897d..7d23937 100644
+index 717897d..56ca84f 100644
 --- a/workspace/all/minarch/Makefile
 +++ b/workspace/all/minarch/Makefile
-@@ -27,7 +27,7 @@ include ../common/ui/ui.mk
+@@ -25,9 +25,9 @@ PRODUCT= build/$(PLATFORM)/$(TARGET).elf
+ INCDIR = -I. -I./libretro-common/include/ -I../common/ -I../../$(PLATFORM)/platform/ -I../netplay/ -I../usblink/ -I../cores/sio_lockstep/
+ include ../common/ui/ui.mk
  SOURCE = $(TARGET).c ma_hwrender.c ma_avinfo.c ma_emutime.c ma_game.c ma_cheats.c ma_cheat_parse.c ma_cheat_match.c ma_cheat_mem.c ma_saves.c ma_save_paths.c ma_state_read.c ma_archive_cache.c ma_rewind.c ma_rewind_ring.c ma_rewind_budget.c ma_config.c ma_config_value.c ma_file_list.c ma_shaders.c ma_options.c ma_option_list.c \
-          ma_png.c ma_input.c ma_turbo.c ma_bench.c ma_cpu_profile.c ma_cpu_affinity.c ma_environment.c ma_video.c ma_audio.c ma_core.c ma_menu.c ma_alias.c ma_frontend_opts.c ma_runframe.c ma_present.c ma_core_progress.c \
+-         ma_png.c ma_input.c ma_turbo.c ma_bench.c ma_cpu_profile.c ma_cpu_affinity.c ma_environment.c ma_video.c ma_audio.c ma_core.c ma_menu.c ma_alias.c ma_frontend_opts.c ma_runframe.c ma_present.c ma_core_progress.c \
++         ma_png.c ma_input.c ma_turbo.c ma_bench.c ma_cpu_profile.c ma_cpu_affinity.c ma_environment.c ma_video.c ma_audio.c ma_core.c ma_menu.c ma_alias.c ma_frontend_opts.c ma_guide.c ma_runframe.c ma_present.c ma_core_progress.c \
           ma_opts_schema.c ma_opts_dump.c ../common/cjson/cJSON.c \
 -         ../common/scaler.c ../common/utils.c ../common/config.c ../common/api.c ../common/text_shape.c ../common/audio_manager.c ../common/notification.c ../common/emu_shortcuts.c ../common/arcade_names.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c ../../$(PLATFORM)/platform/platform.c ../netplay/netplay.c ../netplay/gbalink.c ../netplay/gblink.c ../netplay/network_common.c ../netplay/netplay_helper.c ../netplay/core_netplay.c ../netplay/netplay_boot.c ../netplay/siolink.c ../netplay/siolink_proto.c ../netplay/gbalink_mode.c ../usblink/usblink_state.c
 +         ../common/scaler.c ../common/utils.c ../common/config.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c ../common/notification.c ../common/emu_shortcuts.c ../common/arcade_names.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c ../../$(PLATFORM)/platform/platform.c ../netplay/netplay.c ../netplay/gbalink.c ../netplay/gblink.c ../netplay/network_common.c ../netplay/netplay_helper.c ../netplay/core_netplay.c ../netplay/netplay_boot.c ../netplay/siolink.c ../netplay/siolink_proto.c ../netplay/gbalink_mode.c ../usblink/usblink_state.c
@@ -12730,11 +14175,250 @@ index ca3f366..6d54d14 100644
  		}
  		break;
  	}
+diff --git a/workspace/all/minarch/ma_guide.c b/workspace/all/minarch/ma_guide.c
+new file mode 100644
+index 0000000..32155db
+--- /dev/null
++++ b/workspace/all/minarch/ma_guide.c
+@@ -0,0 +1,214 @@
++// See ma_guide.h. A scrolling text page in the in-game menu.
++#include "ma_internal.h"
++#include "utils.h"
++#include "i18n.h"
++#include "ma_guide.h"
++#include "ma_menu.h"
++#include "ma_frontend_opts.h"
++#include "ma_present.h"
++#include "ui_buttonhintbar.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++
++static bool file_ok(const char* p) {
++	struct stat st;
++	return stat(p, &st) == 0 && S_ISREG(st.st_mode);
++}
++static void strip_tags(char* s) {
++	char* p;
++	while ((p = strchr(s, '(')) || (p = strchr(s, '['))) {
++		char* e = strchr(p, *p == '(' ? ')' : ']');
++		if (!e)
++			break;
++		memmove(p, e + 1, strlen(e + 1) + 1);
++	}
++	size_t l = strlen(s);
++	while (l && s[l - 1] == ' ')
++		s[--l] = 0;
++}
++static bool find_guide(char* out, size_t sz) {
++	char tag[256] = "";
++	getEmuName(game.path, tag);
++	const char* base = strrchr(game.path, '/');
++	base = base ? base + 1 : game.path;
++	char names[3][MAX_PATH];
++	snprintf(names[0], MAX_PATH, "%s", base);
++	snprintf(names[1], MAX_PATH, "%s", base);
++	char* dot = strrchr(names[1], '.');
++	if (dot)
++		*dot = 0;
++	snprintf(names[2], MAX_PATH, "%s", names[1]);
++	strip_tags(names[2]);
++	const char* dirs[2] = {tag, ""};
++	for (int d = 0; d < 2; d++)
++		for (int n = 0; n < 3; n++) {
++			snprintf(out, sz, "%s/Guides/%s%s%s.txt", SDCARD_PATH, dirs[d], dirs[d][0] ? "/" : "", names[n]);
++			if (file_ok(out))
++				return true;
++		}
++	return false;
++}
++
++typedef struct {
++	char** l;
++	int n, cap;
++} Lines;
++static void add_line(Lines* ls, const char* s, size_t n) {
++	if (ls->n == ls->cap) {
++		ls->cap = ls->cap ? ls->cap * 2 : 256;
++		ls->l = realloc(ls->l, (size_t)ls->cap * sizeof(char*));
++	}
++	ls->l[ls->n++] = strndup(s, n);
++}
++static int width_of(TTF_Font* f, const char* s, size_t n) {
++	char b[1024];
++	if (n >= sizeof(b))
++		n = sizeof(b) - 1;
++	memcpy(b, s, n);
++	b[n] = 0;
++	int w = 0;
++	TTF_SizeUTF8(f, b, &w, NULL);
++	return w;
++}
++static void wrap(TTF_Font* f, const char* text, int width, Lines* out) {
++	const char* p = text;
++	while (*p) {
++		const char* e = strchr(p, '\n');
++		size_t len = e ? (size_t)(e - p) : strlen(p);
++		if (len && p[len - 1] == '\r')
++			len--;
++		size_t start = 0;
++		if (!len)
++			add_line(out, "", 0);
++		while (start < len) {
++			size_t best = len - start, last_space = 0;
++			if (width_of(f, p + start, best) > width) {
++				best = 0;
++				for (size_t i = start; i <= len; i++) {
++					if (i == len || p[i] == ' ') {
++						if (width_of(f, p + start, i - start) > width)
++							break;
++						last_space = i - start;
++					}
++				}
++				best = last_space ? last_space : (len - start > 40 ? 40 : len - start);
++			}
++			add_line(out, p + start, best);
++			start += best;
++			while (start < len && p[start] == ' ')
++				start++;
++		}
++		p = e ? e + 1 : p + len;
++	}
++}
++
++int OptionGuide_openMenu(MenuList* list, int i) {
++	(void)list;
++	(void)i;
++	char path[MAX_PATH * 2];
++	bool ru = I18N_enabled() != 0;
++	if (!find_guide(path, sizeof(path))) {
++		char tag[256] = "", msg[1024];
++		getEmuName(game.path, tag);
++		char name[MAX_PATH];
++		snprintf(name, sizeof(name), "%s", game.name);
++		char* dot = strrchr(name, '.');
++		if (dot)
++			*dot = 0;
++		snprintf(msg, sizeof(msg),
++				 ru ? "Шпаргалки для этой игры нет.\nПоложите текст в файл\nGuides/%s/%s.txt"
++					: "No guide for this game.\nPut a text file at\nGuides/%s/%s.txt",
++				 tag, name);
++		I18N_pause();
++		Menu_message(msg, (char*[]){"B", "BACK", NULL});
++		I18N_resume();
++		return MENU_CALLBACK_NOP;
++	}
++	FILE* f = fopen(path, "rb");
++	if (!f)
++		return MENU_CALLBACK_NOP;
++	fseek(f, 0, SEEK_END);
++	long sz = ftell(f);
++	fseek(f, 0, SEEK_SET);
++	if (sz > 2 * 1024 * 1024)
++		sz = 2 * 1024 * 1024;
++	char* text = malloc((size_t)sz + 1);
++	size_t got = text ? fread(text, 1, (size_t)sz, f) : 0;
++	fclose(f);
++	if (!text)
++		return MENU_CALLBACK_NOP;
++	text[got] = 0;
++
++	Present_stop();
++	GFX_setMode(MODE_MAIN);
++	TTF_Font* tf = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", screen->h / 26);
++	if (!tf) {
++		free(text);
++		GFX_setMode(MODE_MENU);
++		return MENU_CALLBACK_NOP;
++	}
++	int margin = SCALE1(PADDING * 2);
++	int bottom = SCALE1(PILL_SIZE + PADDING * 2);
++	Lines ls = {0};
++	wrap(tf, text, screen->w - margin * 2, &ls);
++	free(text);
++	int lh = TTF_FontLineSkip(tf);
++	int per_page = (screen->h - margin - bottom) / lh;
++	if (per_page < 1)
++		per_page = 1;
++	int top = 0, max_top = ls.n > per_page ? ls.n - per_page : 0;
++	bool dirty = true;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		if (PAD_justPressed(BTN_B) || PAD_justPressed(BTN_A))
++			break;
++		if (PAD_justRepeated(BTN_DOWN) && top < max_top)
++			top++, dirty = true;
++		if (PAD_justRepeated(BTN_UP) && top > 0)
++			top--, dirty = true;
++		if ((PAD_justRepeated(BTN_RIGHT) || PAD_justRepeated(BTN_R1)) && top < max_top) {
++			top += per_page - 1;
++			if (top > max_top)
++				top = max_top;
++			dirty = true;
++		}
++		if ((PAD_justRepeated(BTN_LEFT) || PAD_justRepeated(BTN_L1)) && top > 0) {
++			top -= per_page - 1;
++			if (top < 0)
++				top = 0;
++			dirty = true;
++		}
++		PWR_update(&dirty, NULL, Menu_beforeSleep, Menu_afterSleep);
++		if (dirty) {
++			GFX_clear(screen);
++			I18N_pause();
++			for (int k = 0; k < per_page && top + k < ls.n; k++) {
++				const char* s = ls.l[top + k];
++				if (!s[0])
++					continue;
++				bool head = s[0] == '#';
++				SDL_Color c = head ? (SDL_Color){0xFF, 0xD2, 0x4A, 255} : (SDL_Color){0xE0, 0xE0, 0xE0, 255};
++				SDL_Surface* t = TTF_RenderUTF8_Blended(tf, head ? s + (s[1] == ' ' ? 2 : 1) : s, c);
++				if (t) {
++					SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){margin, margin / 2 + k * lh, 0, 0});
++					SDL_FreeSurface(t);
++				}
++			}
++			I18N_resume();
++			UI_renderButtonHintBar(screen, (char*[]){"UP/DOWN", "SCROLL", "B", "BACK", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_delay();
++		hdmimon();
++	}
++	for (int k = 0; k < ls.n; k++)
++		free(ls.l[k]);
++	free(ls.l);
++	TTF_CloseFont(tf);
++	GFX_setMode(MODE_MENU);
++	return MENU_CALLBACK_NOP;
++}
+diff --git a/workspace/all/minarch/ma_guide.h b/workspace/all/minarch/ma_guide.h
+new file mode 100644
+index 0000000..6db759f
+--- /dev/null
++++ b/workspace/all/minarch/ma_guide.h
+@@ -0,0 +1,8 @@
++#ifndef MA_GUIDE_H
++#define MA_GUIDE_H
++// Game cheat sheets (NX Redux RU): Options > Guide shows a text file for the
++// running game: Guides/<TAG>/<game>.txt (or Guides/<game>.txt), where <game>
++// is the ROM name with or without its extension and (region) tags.
++typedef struct MenuList MenuList;
++int OptionGuide_openMenu(MenuList* list, int i);
++#endif
 diff --git a/workspace/all/minarch/ma_menu.c b/workspace/all/minarch/ma_menu.c
-index ad38481..c0ac419 100644
+index ad38481..cdc349e 100644
 --- a/workspace/all/minarch/ma_menu.c
 +++ b/workspace/all/minarch/ma_menu.c
-@@ -446,7 +446,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
+@@ -1,3 +1,4 @@
++#include "ma_guide.h"
+ #include "ma_internal.h"
+ #include "ma_emutime.h"
+ #include "netplay.h"
+@@ -446,7 +447,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
  			if (ach->unlocked && ach->unlock_time > 0) {
  				struct tm* tm_info = localtime(&ach->unlock_time);
  				char time_buf[64];
@@ -12743,6 +14427,23 @@ index ad38481..c0ac419 100644
  				SDL_Surface* time_text = GFX_renderText(font.tiny, time_buf, COLOR_LIGHT_TEXT);
  				if (time_text) {
  					SDL_BlitSurface(time_text, NULL, detail_canvas, &(SDL_Rect){center_x - time_text->w / 2, content_y});
+@@ -937,7 +938,7 @@ static void initFrontendVersionDesc(void) {
+ 
+ // options_menu index of Achievements (Save Changes follows it, or takes its
+ // place while RA is off)
+-#define OPTIONS_RA_INDEX 6
++#define OPTIONS_RA_INDEX 7
+ static MenuList options_menu = {
+ 	.type = MENU_LIST,
+ 	.title = "Options",
+@@ -948,6 +949,7 @@ static MenuList options_menu = {
+ 		{"Core Options", (char*)core.version, .on_confirm = OptionEmulator_openMenu},
+ 		{"Shaders", .on_confirm = OptionShaders_openMenu},
+ 		{"Cheats", .on_confirm = OptionCheats_openMenu},
++		{"Guide", .on_confirm = OptionGuide_openMenu}, // NX Redux RU: Guides/<TAG>/<game>.txt
+ 		{"Controls", .on_confirm = OptionControls_openMenu},
+ 		{"Shortcuts", .on_confirm = OptionShortcuts_openMenu},
+ 		{"Achievements", .on_confirm = OptionAchievements_openMenu},
 diff --git a/workspace/all/minarch/ma_options.c b/workspace/all/minarch/ma_options.c
 index d656d3c..7adab65 100644
 --- a/workspace/all/minarch/ma_options.c
@@ -13729,7 +15430,7 @@ index 5125409..4f1aac2 100644
  
  AudioFormat MusicFormat_detect(const char* filepath);
 diff --git a/workspace/all/musicplayer/musicplayerd.c b/workspace/all/musicplayer/musicplayerd.c
-index fce4c9b..da3d0d5 100644
+index fce4c9b..359bec4 100644
 --- a/workspace/all/musicplayer/musicplayerd.c
 +++ b/workspace/all/musicplayer/musicplayerd.c
 @@ -8,6 +8,8 @@
@@ -13793,22 +15494,23 @@ index fce4c9b..da3d0d5 100644
  	active_source = MUSIC_SOURCE_LOCAL;
  	eof_advanced = false;
  	local_last_resume_ms = now_ms();
-@@ -1153,6 +1172,13 @@ static void service_tick(void) {
+@@ -1153,6 +1172,14 @@ static void service_tick(void) {
  	Podcast_update();
  	if (!sleeping)
  		Player_update();
 +	{
 +		// LED sync: only while local music or a podcast actually plays
 +		PlayerSnapshot ls_snap;
-+		bool ls_playing = !sleeping && (active_source == MUSIC_SOURCE_LOCAL || active_source == MUSIC_SOURCE_PODCAST) &&
-+						  Player_getSnapshot(&ls_snap) == 0 && ls_snap.state == PLAYER_STATE_PLAYING;
++		bool ls_playing = !sleeping && (((active_source == MUSIC_SOURCE_LOCAL || active_source == MUSIC_SOURCE_PODCAST) &&
++										 Player_getSnapshot(&ls_snap) == 0 && ls_snap.state == PLAYER_STATE_PLAYING) ||
++										(active_source == MUSIC_SOURCE_RADIO && !radio_paused && Radio_getState() == RADIO_STATE_PLAYING));
 +		LedSync_tick(ls_playing);
 +	}
  	int64_t now = now_ms();
  
  	if ((active_source == MUSIC_SOURCE_LOCAL || active_source == MUSIC_SOURCE_RADIO ||
 diff --git a/workspace/all/musicplayer/player.c b/workspace/all/musicplayer/player.c
-index f5ded6b..a6a3821 100644
+index f5ded6b..fe507c8 100644
 --- a/workspace/all/musicplayer/player.c
 +++ b/workspace/all/musicplayer/player.c
 @@ -1,4 +1,5 @@
@@ -13876,7 +15578,23 @@ index f5ded6b..a6a3821 100644
  	case AUDIO_FORMAT_MP3:
  		drmp3_bind_seek_table((drmp3*)sd->decoder, 0, NULL);
  		free(sd->mp3_seek_points);
-@@ -2359,7 +2391,7 @@ int Player_load(const char* filepath) {
+@@ -1562,6 +1594,15 @@ static void audio_callback(void* userdata, Uint8* stream, int len) {
+ 						out[i] = speaker_soft_limit(out[i], limiter_thresh);
+ 				}
+ 			}
++			// NX Redux RU: radio feeds the visualization buffer too (LED sync)
++			if (pthread_mutex_trylock(&ctx->vis_mutex) == 0) {
++				int vis_samples = samples_needed * AUDIO_CHANNELS;
++				if (vis_samples > 2048)
++					vis_samples = 2048;
++				memcpy(ctx->vis_buffer, out, vis_samples * sizeof(int16_t));
++				ctx->vis_buffer_pos = vis_samples;
++				pthread_mutex_unlock(&ctx->vis_mutex);
++			}
+ 		} else {
+ 			// CONNECTING or other states - output silence
+ 			memset(stream, 0, len);
+@@ -2359,7 +2400,7 @@ int Player_load(const char* filepath) {
  	if (format == AUDIO_FORMAT_MP3 || format == AUDIO_FORMAT_WAV ||
  		format == AUDIO_FORMAT_FLAC || format == AUDIO_FORMAT_OGG ||
  		format == AUDIO_FORMAT_M4A || format == AUDIO_FORMAT_AAC ||
@@ -14021,7 +15739,7 @@ index dad976c..2aa4602 100644
  
  	// Now safe to free surfaces after GPU threads are stopped
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..63afecb 100644
+index 3eed737..a4e4052 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -14050,7 +15768,7 @@ index 3eed737..63afecb 100644
  	if (camel_split && textWidth(f, buf) > max_w)
  		Tiles_camelSplit(buf, sizeof(buf));
  	GFX_wrapText(f, buf, max_w, max_lines);
-@@ -1119,12 +1120,30 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1120,31 @@ const char* Tiles_toolIcon(const char* pak_name) {
  		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
@@ -14060,6 +15778,7 @@ index 3eed737..63afecb 100644
 +		{"What to Play", "menu_icon_dice.png"},
 +		{"Themes", "menu_icon_themes.png"},
 +		{"Clock", "menu_icon_clock.png"},
++		{"Reader", "menu_icon_reader.png"},
 +	};
 +	// NX Redux RU tools have Cyrillic names, which looseMatch (ASCII letters
 +	// and digits only) cannot tell apart: match those exactly first.
@@ -14373,6 +16092,1152 @@ index 416421d..4830d49 100644
  					snprintf(info[n_info++], sizeof(info[0]), "Unlocked %s%s", tbuf, pending);
  				} else {
  					snprintf(info[n_info++], sizeof(info[0]), "Unlocked%s", pending);
+diff --git a/workspace/all/reader/Makefile b/workspace/all/reader/Makefile
+new file mode 100644
+index 0000000..0819b00
+--- /dev/null
++++ b/workspace/all/reader/Makefile
+@@ -0,0 +1,34 @@
++###########################################################
++ifeq (,$(PLATFORM))
++PLATFORM=$(UNION_PLATFORM)
++endif
++ifeq (,$(PLATFORM))
++	$(error please specify PLATFORM, eg. PLATFORM=trimui make)
++endif
++ifeq (,$(CROSS_COMPILE))
++	$(error missing CROSS_COMPILE for this toolchain)
++endif
++###########################################################
++include ../../$(PLATFORM)/platform/Makefile.env
++SDL?=SDL
++###########################################################
++TARGET = reader
++INCDIR = -I. -I../common/ -I../include -I../../$(PLATFORM)/platform/
++include ../common/ui/ui.mk
++SOURCE = reader.c rd_book.c rd_zip.c \
++         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
++         ../common/config.c ../common/scaler.c ../common/wifi.c \
++         ../common/wget_fetch.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
++         ../../$(PLATFORM)/platform/platform.c
++
++CC = $(CROSS_COMPILE)gcc
++CFLAGS  += $(OPT)
++CFLAGS  += $(INCDIR) -I../../$(PLATFORM)/libmsettings -DPLATFORM=\"$(PLATFORM)\" -std=gnu99
++LDFLAGS	 += -L../../$(PLATFORM)/libmsettings -lmsettings -lSDL2_image -lSDL2_ttf -lm -ldl -lz -lpthread
++PRODUCT= build/$(PLATFORM)/$(TARGET).elf
++
++all:
++	mkdir -p build/$(PLATFORM)
++	$(CC) $(SOURCE) -o $(PRODUCT) $(CFLAGS) $(LDFLAGS)
++clean:
++	rm -rf build/
+diff --git a/workspace/all/reader/rd_book.c b/workspace/all/reader/rd_book.c
+new file mode 100644
+index 0000000..78f98fd
+--- /dev/null
++++ b/workspace/all/reader/rd_book.c
+@@ -0,0 +1,437 @@
++// See rd_book.h.
++#include "rd_book.h"
++#include "rd_zip.h"
++#include <ctype.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++
++typedef struct {
++	char* s;
++	size_t n, cap;
++} Buf;
++static void put(Buf* b, const char* s, size_t n) {
++	if (b->n + n + 1 > b->cap) {
++		size_t cap = b->cap ? b->cap * 2 : 65536;
++		while (cap < b->n + n + 1)
++			cap *= 2;
++		char* ns = realloc(b->s, cap);
++		if (!ns)
++			return;
++		b->s = ns;
++		b->cap = cap;
++	}
++	memcpy(b->s + b->n, s, n);
++	b->n += n;
++	b->s[b->n] = 0;
++}
++static void putc_(Buf* b, char c) { put(b, &c, 1); }
++static void put_cp(Buf* b, unsigned cp) {
++	char u[4];
++	int n;
++	if (cp < 0x80)
++		u[0] = (char)cp, n = 1;
++	else if (cp < 0x800)
++		u[0] = (char)(0xC0 | cp >> 6), u[1] = (char)(0x80 | (cp & 63)), n = 2;
++	else if (cp < 0x10000)
++		u[0] = (char)(0xE0 | cp >> 12), u[1] = (char)(0x80 | ((cp >> 6) & 63)), u[2] = (char)(0x80 | (cp & 63)), n = 3;
++	else
++		u[0] = (char)(0xF0 | cp >> 18), u[1] = (char)(0x80 | ((cp >> 12) & 63)), u[2] = (char)(0x80 | ((cp >> 6) & 63)),
++		u[3] = (char)(0x80 | (cp & 63)), n = 4;
++	put(b, u, (size_t)n);
++}
++
++static int valid_utf8(const unsigned char* s, size_t n) {
++	size_t i = 0;
++	while (i < n) {
++		unsigned char c = s[i];
++		int k = c < 0x80 ? 0 : (c >> 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : -1;
++		if (k < 0 || i + (size_t)k >= n + (k ? 0 : 1))
++			return 0;
++		for (int j = 1; j <= k; j++)
++			if ((s[i + j] & 0xC0) != 0x80)
++				return 0;
++		i += (size_t)k + 1;
++	}
++	return 1;
++}
++// Windows-1251 upper half -> Unicode
++static const unsigned short CP1251[128] = {
++	0x0402, 0x0403, 0x201A, 0x0453, 0x201E, 0x2026, 0x2020, 0x2021, 0x20AC, 0x2030, 0x0409, 0x2039, 0x040A, 0x040C, 0x040B, 0x040F,
++	0x0452, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x0020, 0x2122, 0x0459, 0x203A, 0x045A, 0x045C, 0x045B, 0x045F,
++	0x00A0, 0x040E, 0x045E, 0x0408, 0x00A4, 0x0490, 0x00A6, 0x00A7, 0x0401, 0x00A9, 0x0404, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x0407,
++	0x00B0, 0x00B1, 0x0406, 0x0456, 0x0491, 0x00B5, 0x00B6, 0x00B7, 0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457};
++static char* to_utf8(const char* s, size_t n, size_t* out_n, int force1251) {
++	if (n >= 3 && (unsigned char)s[0] == 0xEF && (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF)
++		s += 3, n -= 3; // BOM
++	Buf b = {0};
++	if (!force1251 && valid_utf8((const unsigned char*)s, n)) {
++		put(&b, s, n);
++	} else {
++		for (size_t i = 0; i < n; i++) {
++			unsigned char c = (unsigned char)s[i];
++			if (c < 0x80)
++				putc_(&b, (char)c);
++			else if (c >= 0xC0)
++				put_cp(&b, 0x0410 + (c - 0xC0)); // А..я
++			else
++				put_cp(&b, CP1251[c - 0x80]);
++		}
++	}
++	if (!b.s)
++		put(&b, "", 0);
++	*out_n = b.n;
++	return b.s;
++}
++
++// ---- markup to text
++static int tag_is(const char* t, const char* name) {
++	size_t n = strlen(name);
++	return !strncasecmp(t, name, n) && (t[n] == 0 || t[n] == ' ' || t[n] == '>' || t[n] == '/' || t[n] == '\t' || t[n] == '\n');
++}
++static const char* local(const char* t) { // strip "ns:" prefix
++	const char* c = strchr(t, ':');
++	const char* sp = strpbrk(t, " >/\t\n");
++	return c && (!sp || c < sp) ? c + 1 : t;
++}
++static void entity(Buf* b, const char** pp) {
++	const char* p = *pp; // at '&'
++	const char* e = strchr(p, ';');
++	if (!e || e - p > 10) {
++		putc_(b, '&');
++		*pp = p + 1;
++		return;
++	}
++	char name[12];
++	snprintf(name, sizeof(name), "%.*s", (int)(e - p - 1), p + 1);
++	unsigned cp = 0;
++	if (name[0] == '#')
++		cp = (unsigned)(name[1] == 'x' || name[1] == 'X' ? strtoul(name + 2, NULL, 16) : strtoul(name + 1, NULL, 10));
++	else {
++		static const struct {
++			const char* n;
++			unsigned c;
++		} E[] = {{"amp", '&'}, {"lt", '<'}, {"gt", '>'}, {"quot", '"'}, {"apos", '\''}, {"nbsp", 0xA0}, {"mdash", 0x2014}, {"ndash", 0x2013},
++				 {"laquo", 0xAB}, {"raquo", 0xBB}, {"hellip", 0x2026}, {"ldquo", 0x201C}, {"rdquo", 0x201D}, {"lsquo", 0x2018},
++				 {"rsquo", 0x2019}, {"bdquo", 0x201E}, {"copy", 0xA9}, {"shy", 0}};
++		for (size_t i = 0; i < sizeof(E) / sizeof(E[0]); i++)
++			if (!strcmp(name, E[i].n)) {
++				cp = E[i].c;
++				if (!cp) {
++					*pp = e + 1;
++					return;
++				}
++			}
++	}
++	if (cp)
++		put_cp(b, cp == 0xA0 ? ' ' : cp);
++	*pp = e + 1;
++}
++// Appends the readable text of one (X)HTML or FB2 document.
++static void strip(Buf* b, const char* s) {
++	int skip = 0; // inside binary/script/style/head/description
++	int last_nl = 1, space = 0;
++	const char* p = s;
++	while (*p) {
++		if (*p == '<') {
++			if (!strncmp(p, "<!--", 4)) {
++				const char* e = strstr(p, "-->");
++				p = e ? e + 3 : p + strlen(p);
++				continue;
++			}
++			const char* e = strchr(p, '>');
++			if (!e)
++				break;
++			int close = p[1] == '/';
++			const char* t = local(p + 1 + close);
++			int self = e > p && e[-1] == '/';
++			if (tag_is(t, "binary") || tag_is(t, "script") || tag_is(t, "style") || tag_is(t, "head") || tag_is(t, "description")) {
++				if (!self)
++					skip += close ? -1 : 1;
++				if (skip < 0)
++					skip = 0;
++			} else if (!skip) {
++				int block = tag_is(t, "p") || tag_is(t, "div") || tag_is(t, "br") || tag_is(t, "li") || tag_is(t, "tr") ||
++							tag_is(t, "v") || tag_is(t, "stanza") || tag_is(t, "empty-line") || tag_is(t, "section") ||
++							tag_is(t, "epigraph") || tag_is(t, "text-author") || tag_is(t, "blockquote");
++				int head = tag_is(t, "title") || tag_is(t, "subtitle") || tag_is(t, "h1") || tag_is(t, "h2") || tag_is(t, "h3") ||
++						   tag_is(t, "h4");
++				if (block || head) {
++					if (!last_nl)
++						putc_(b, '\n');
++					last_nl = 1;
++					space = 0;
++					if (head && !close)
++						putc_(b, RD_HEAD);
++					if (tag_is(t, "empty-line"))
++						putc_(b, '\n');
++				}
++			}
++			p = e + 1;
++			continue;
++		}
++		if (skip) {
++			p++;
++			continue;
++		}
++		if (*p == '&') {
++			if (space && !last_nl)
++				putc_(b, ' ');
++			space = 0;
++			entity(b, &p);
++			last_nl = 0;
++			continue;
++		}
++		if (isspace((unsigned char)*p)) {
++			space = 1;
++			p++;
++			continue;
++		}
++		if (space && !last_nl)
++			putc_(b, ' ');
++		space = 0;
++		putc_(b, *p++);
++		last_nl = 0;
++	}
++	if (!last_nl)
++		putc_(b, '\n');
++}
++// text between <tag ...> and </tag> (first match, namespaces ignored), entities decoded
++static void field(const char* s, const char* tag, char* out, size_t sz) {
++	out[0] = 0;
++	const char* p = s;
++	while ((p = strchr(p, '<'))) {
++		if (p[1] != '/' && tag_is(local(p + 1), tag)) {
++			const char* gt = strchr(p, '>');
++			if (!gt)
++				return;
++			const char* end = strstr(gt, "</");
++			if (!end)
++				return;
++			Buf b = {0};
++			char* tmp = strndup(gt + 1, (size_t)(end - gt - 1));
++			strip(&b, tmp);
++			free(tmp);
++			if (b.s) {
++				size_t n = b.n;
++				while (n && (b.s[n - 1] == '\n' || b.s[n - 1] == ' '))
++					b.s[--n] = 0;
++				snprintf(out, sz, "%s", b.s[0] == RD_HEAD ? b.s + 1 : b.s);
++				free(b.s);
++			}
++			return;
++		}
++		p++;
++	}
++}
++
++static int ends(const char* s, const char* suf) {
++	size_t a = strlen(s), b = strlen(suf);
++	return a >= b && !strcasecmp(s + a - b, suf);
++}
++int RdBook_isBook(const char* n) {
++	return ends(n, ".txt") || ends(n, ".fb2") || ends(n, ".fb2.zip") || ends(n, ".epub");
++}
++
++static char* slurp(const char* path, size_t* n) {
++	FILE* f = fopen(path, "rb");
++	if (!f)
++		return NULL;
++	fseek(f, 0, SEEK_END);
++	long sz = ftell(f);
++	fseek(f, 0, SEEK_SET);
++	if (sz < 0 || sz > 64 * 1024 * 1024) {
++		fclose(f);
++		return NULL;
++	}
++	char* s = malloc((size_t)sz + 1);
++	if (s && fread(s, 1, (size_t)sz, f) != (size_t)sz) {
++		free(s);
++		s = NULL;
++	}
++	fclose(f);
++	if (s) {
++		s[sz] = 0;
++		*n = (size_t)sz;
++	}
++	return s;
++}
++
++static int load_fb2(const char* raw, size_t n, RdBook* b) {
++	int cp1251 = 0;
++	const char* decl = strstr(raw, "encoding=");
++	if (decl && decl < raw + 200 && strcasestr(decl, "1251") && strcasestr(decl, "1251") < decl + 30)
++		cp1251 = 1;
++	size_t un;
++	char* u = to_utf8(raw, n, &un, cp1251);
++	char first[128], last[128];
++	const char* ti = strstr(u, "title-info");
++	field(ti ? ti : u, "book-title", b->title, sizeof(b->title));
++	field(ti ? ti : u, "first-name", first, sizeof(first));
++	field(ti ? ti : u, "last-name", last, sizeof(last));
++	snprintf(b->author, sizeof(b->author), "%s%s%s", first, first[0] && last[0] ? " " : "", last);
++	Buf t = {0};
++	const char* body = strstr(u, "<body");
++	strip(&t, body ? body : u);
++	free(u);
++	b->text = t.s;
++	b->len = t.n;
++	return b->text ? 0 : -1;
++}
++
++static void url_decode(char* s) {
++	char* o = s;
++	for (; *s; s++) {
++		if (*s == '%' && isxdigit((unsigned char)s[1]) && isxdigit((unsigned char)s[2])) {
++			char h[3] = {s[1], s[2], 0};
++			*o++ = (char)strtol(h, NULL, 16);
++			s += 2;
++		} else
++			*o++ = *s;
++	}
++	*o = 0;
++}
++static int attr(const char* tag_start, const char* name, char* out, size_t sz) {
++	const char* gt = strchr(tag_start, '>');
++	char pat[40];
++	snprintf(pat, sizeof(pat), "%s=", name);
++	const char* p = tag_start;
++	while ((p = strstr(p, pat)) && (!gt || p < gt)) {
++		if (p == tag_start || isspace((unsigned char)p[-1])) {
++			char q = p[strlen(pat)];
++			if (q == '"' || q == '\'') {
++				const char* v = p + strlen(pat) + 1;
++				const char* e = strchr(v, q);
++				if (e) {
++					snprintf(out, sz, "%.*s", (int)(e - v), v);
++					return 1;
++				}
++			}
++		}
++		p++;
++	}
++	out[0] = 0;
++	return 0;
++}
++static int load_epub(RdZip* z, RdBook* b) {
++	char* cont = RdZip_read(z, "META-INF/container.xml", NULL);
++	char opf_path[512] = "";
++	if (cont) {
++		const char* r = cont;
++		while ((r = strstr(r, "<rootfile")) && r[9] != ' ' && r[9] != '\t' && r[9] != '\n')
++			r++; // skip <rootfiles>
++		if (r)
++			attr(r, "full-path", opf_path, sizeof(opf_path));
++		free(cont);
++	}
++	char* opf = opf_path[0] ? RdZip_read(z, opf_path, NULL) : NULL;
++	if (!opf)
++		return -1;
++	field(opf, "title", b->title, sizeof(b->title));
++	field(opf, "creator", b->author, sizeof(b->author));
++	char base[512];
++	snprintf(base, sizeof(base), "%s", opf_path);
++	char* sl = strrchr(base, '/');
++	if (sl)
++		sl[1] = 0;
++	else
++		base[0] = 0;
++	Buf t = {0};
++	const char* sp = strstr(opf, "<spine");
++	const char* p = sp;
++	while (p && (p = strstr(p, "<itemref"))) {
++		char idref[256];
++		attr(p, "idref", idref, sizeof(idref));
++		p++;
++		// find manifest item with this id
++		const char* m = opf;
++		while ((m = strstr(m, "<item"))) {
++			char id[256];
++			if (m[5] != ' ' && m[5] != '\t' && m[5] != '\n') {
++				m++;
++				continue;
++			}
++			attr(m, "id", id, sizeof(id));
++			if (!strcmp(id, idref)) {
++				char href[512], full[1100];
++				attr(m, "href", href, sizeof(href));
++				url_decode(href);
++				snprintf(full, sizeof(full), "%s%s", base, href);
++				char* doc = RdZip_read(z, full, NULL);
++				if (doc) {
++					size_t un;
++					char* u = to_utf8(doc, strlen(doc), &un, 0);
++					const char* body = strstr(u, "<body");
++					strip(&t, body ? body : u);
++					free(u);
++					free(doc);
++				}
++				break;
++			}
++			m++;
++		}
++	}
++	free(opf);
++	b->text = t.s;
++	b->len = t.n;
++	return b->text ? 0 : -1;
++}
++
++int RdBook_load(const char* path, RdBook* b) {
++	memset(b, 0, sizeof(*b));
++	int rc = -1;
++	if (ends(path, ".epub")) {
++		RdZip* z = RdZip_open(path);
++		rc = z ? load_epub(z, b) : -1;
++		RdZip_close(z);
++	} else if (ends(path, ".fb2.zip")) {
++		RdZip* z = RdZip_open(path);
++		for (int i = 0; z && i < RdZip_count(z); i++)
++			if (ends(RdZip_name(z, i), ".fb2")) {
++				size_t n;
++				char* raw = RdZip_readIndex(z, i, &n);
++				if (raw) {
++					rc = load_fb2(raw, n, b);
++					free(raw);
++				}
++				break;
++			}
++		RdZip_close(z);
++	} else {
++		size_t n;
++		char* raw = slurp(path, &n);
++		if (!raw)
++			return -1;
++		if (ends(path, ".fb2"))
++			rc = load_fb2(raw, n, b);
++		else {
++			size_t un;
++			char* u = to_utf8(raw, n, &un, 0);
++			// normalise line ends; keep blank-line paragraphs
++			Buf t = {0};
++			for (size_t i = 0; i < un; i++)
++				if (u[i] != '\r')
++					putc_(&t, u[i]);
++			free(u);
++			b->text = t.s;
++			b->len = t.n;
++			rc = b->text ? 0 : -1;
++		}
++		free(raw);
++	}
++	if (!b->title[0]) {
++		const char* base = strrchr(path, '/');
++		snprintf(b->title, sizeof(b->title), "%s", base ? base + 1 : path);
++		char* dot = strstr(b->title, ".fb2");
++		if (!dot)
++			dot = strrchr(b->title, '.');
++		if (dot)
++			*dot = 0;
++	}
++	return rc;
++}
++void RdBook_free(RdBook* b) {
++	free(b->text);
++	memset(b, 0, sizeof(*b));
++}
+diff --git a/workspace/all/reader/rd_book.h b/workspace/all/reader/rd_book.h
+new file mode 100644
+index 0000000..b7c0ce1
+--- /dev/null
++++ b/workspace/all/reader/rd_book.h
+@@ -0,0 +1,17 @@
++#ifndef RD_BOOK_H
++#define RD_BOOK_H
++// Book loading for the reader (NX Redux RU): TXT (UTF-8 or Windows-1251), FB2
++// (also inside .zip) and EPUB, all reduced to plain UTF-8 text. Paragraphs end
++// in '\n'; a heading line starts with RD_HEAD. Pure C (zlib only).
++#include <stddef.h>
++#define RD_HEAD '\x01'
++typedef struct {
++	char* text;
++	size_t len;
++	char title[256];
++	char author[256];
++} RdBook;
++int RdBook_load(const char* path, RdBook* b); // 0 on success
++void RdBook_free(RdBook* b);
++int RdBook_isBook(const char* name); // by extension
++#endif
+diff --git a/workspace/all/reader/rd_zip.c b/workspace/all/reader/rd_zip.c
+new file mode 100644
+index 0000000..79c730a
+--- /dev/null
++++ b/workspace/all/reader/rd_zip.c
+@@ -0,0 +1,150 @@
++// See rd_zip.h. Reads the central directory, then inflates on demand.
++#include "rd_zip.h"
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <zlib.h>
++
++typedef struct {
++	char* name;
++	uint32_t comp, size, offset;
++	uint16_t method;
++} Ent;
++struct RdZip {
++	FILE* f;
++	Ent* e;
++	int n;
++};
++static uint16_t u16(const unsigned char* p) { return (uint16_t)(p[0] | (p[1] << 8)); }
++static uint32_t u32(const unsigned char* p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24); }
++
++RdZip* RdZip_open(const char* path) {
++	FILE* f = fopen(path, "rb");
++	if (!f)
++		return NULL;
++	fseek(f, 0, SEEK_END);
++	long size = ftell(f);
++	long back = size < 66000 ? size : 66000;
++	unsigned char* tail = malloc((size_t)back);
++	if (!tail) {
++		fclose(f);
++		return NULL;
++	}
++	fseek(f, size - back, SEEK_SET);
++	if (fread(tail, 1, (size_t)back, f) != (size_t)back) {
++		free(tail);
++		fclose(f);
++		return NULL;
++	}
++	long eocd = -1;
++	for (long i = back - 22; i >= 0; i--)
++		if (u32(tail + i) == 0x06054b50) {
++			eocd = i;
++			break;
++		}
++	if (eocd < 0) {
++		free(tail);
++		fclose(f);
++		return NULL;
++	}
++	int n = u16(tail + eocd + 10);
++	uint32_t cd_size = u32(tail + eocd + 12), cd_off = u32(tail + eocd + 16);
++	free(tail);
++	unsigned char* cd = malloc(cd_size ? cd_size : 1);
++	RdZip* z = calloc(1, sizeof(RdZip));
++	if (!cd || !z || fseek(f, cd_off, SEEK_SET) || fread(cd, 1, cd_size, f) != cd_size) {
++		free(cd);
++		free(z);
++		fclose(f);
++		return NULL;
++	}
++	z->f = f;
++	z->e = calloc((size_t)(n ? n : 1), sizeof(Ent));
++	size_t p = 0;
++	for (int i = 0; i < n && p + 46 <= cd_size; i++) {
++		if (u32(cd + p) != 0x02014b50)
++			break;
++		Ent* e = &z->e[z->n];
++		e->method = u16(cd + p + 10);
++		e->comp = u32(cd + p + 20);
++		e->size = u32(cd + p + 24);
++		uint16_t nl = u16(cd + p + 28), xl = u16(cd + p + 30), cl = u16(cd + p + 32);
++		e->offset = u32(cd + p + 42);
++		if (p + 46 + nl > cd_size)
++			break;
++		e->name = malloc(nl + 1u);
++		memcpy(e->name, cd + p + 46, nl);
++		e->name[nl] = 0;
++		z->n++;
++		p += 46u + nl + xl + cl;
++	}
++	free(cd);
++	return z;
++}
++void RdZip_close(RdZip* z) {
++	if (!z)
++		return;
++	for (int i = 0; i < z->n; i++)
++		free(z->e[i].name);
++	free(z->e);
++	fclose(z->f);
++	free(z);
++}
++int RdZip_count(RdZip* z) { return z ? z->n : 0; }
++const char* RdZip_name(RdZip* z, int i) { return z && i >= 0 && i < z->n ? z->e[i].name : NULL; }
++
++char* RdZip_readIndex(RdZip* z, int i, size_t* len) {
++	if (!z || i < 0 || i >= z->n)
++		return NULL;
++	Ent* e = &z->e[i];
++	if (e->size > 64u * 1024 * 1024)
++		return NULL;
++	unsigned char lh[30];
++	if (fseek(z->f, e->offset, SEEK_SET) || fread(lh, 1, 30, z->f) != 30 || u32(lh) != 0x04034b50)
++		return NULL;
++	fseek(z->f, (long)e->offset + 30 + u16(lh + 26) + u16(lh + 28), SEEK_SET);
++	unsigned char* comp = malloc(e->comp ? e->comp : 1);
++	char* out = malloc(e->size + 1u);
++	if (!comp || !out || fread(comp, 1, e->comp, z->f) != e->comp) {
++		free(comp);
++		free(out);
++		return NULL;
++	}
++	int ok = 0;
++	if (e->method == 0 && e->comp == e->size) {
++		memcpy(out, comp, e->size);
++		ok = 1;
++	} else if (e->method == 8) {
++		z_stream s;
++		memset(&s, 0, sizeof(s));
++		if (inflateInit2(&s, -MAX_WBITS) == Z_OK) {
++			s.next_in = comp;
++			s.avail_in = e->comp;
++			s.next_out = (Bytef*)out;
++			s.avail_out = e->size;
++			int r = inflate(&s, Z_FINISH);
++			ok = (r == Z_STREAM_END || r == Z_OK) && s.total_out == e->size;
++			inflateEnd(&s);
++		}
++	}
++	free(comp);
++	if (!ok) {
++		free(out);
++		return NULL;
++	}
++	out[e->size] = 0;
++	if (len)
++		*len = e->size;
++	return out;
++}
++char* RdZip_read(RdZip* z, const char* name, size_t* len) {
++	for (int i = 0; z && i < z->n; i++)
++		if (!strcmp(z->e[i].name, name))
++			return RdZip_readIndex(z, i, len);
++	for (int i = 0; z && i < z->n; i++) // EPUB paths are case-sensitive, but some books are sloppy
++		if (!strcasecmp(z->e[i].name, name))
++			return RdZip_readIndex(z, i, len);
++	return NULL;
++}
+diff --git a/workspace/all/reader/rd_zip.h b/workspace/all/reader/rd_zip.h
+new file mode 100644
+index 0000000..5e60464
+--- /dev/null
++++ b/workspace/all/reader/rd_zip.h
+@@ -0,0 +1,13 @@
++#ifndef RD_ZIP_H
++#define RD_ZIP_H
++// Minimal zip reader (stored and deflate entries) for EPUB and FB2.ZIP books.
++#include <stddef.h>
++typedef struct RdZip RdZip;
++RdZip* RdZip_open(const char* path);
++void RdZip_close(RdZip* z);
++int RdZip_count(RdZip* z);
++const char* RdZip_name(RdZip* z, int i);
++// Whole entry, NUL-terminated (malloc'd), NULL on failure. *len gets the size.
++char* RdZip_read(RdZip* z, const char* name, size_t* len);
++char* RdZip_readIndex(RdZip* z, int i, size_t* len);
++#endif
+diff --git a/workspace/all/reader/reader.c b/workspace/all/reader/reader.c
+new file mode 100644
+index 0000000..e98272e
+--- /dev/null
++++ b/workspace/all/reader/reader.c
+@@ -0,0 +1,459 @@
++// Reader (NX Redux RU): FB2, FB2.ZIP, EPUB and TXT books from the Books folder.
++// Remembers the page of every book; three colour schemes and four text sizes.
++#include <dirent.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <msettings.h>
++
++#include "defines.h"
++#include "api.h"
++#include "i18n.h"
++#include "ui_buttonhintbar.h"
++#include "ui_list.h"
++#include "ui_menubar.h"
++#include "ui_message.h"
++#include "rd_book.h"
++
++#define BOOKS_DIR SDCARD_PATH "/Books"
++#define STATE_DIR SHARED_USERDATA_PATH "/reader"
++#define POS_FILE STATE_DIR "/positions.txt"
++#define CFG_FILE STATE_DIR "/settings.txt"
++
++static SDL_Surface* screen;
++static bool ru;
++#define L(en, r) (ru ? (r) : (en))
++
++static int font_step = 1, scheme = 0; // sizes S/M/L/XL; night, sepia, day
++static const int SIZES[] = {22, 27, 33, 40};
++static const struct {
++	Uint8 bg[3], fg[3], dim[3];
++} SCHEMES[] = {{{0, 0, 0}, {0xD8, 0xD8, 0xD8}, {0x70, 0x70, 0x70}},
++			   {{0xF4, 0xEC, 0xD8}, {0x3B, 0x2F, 0x22}, {0x9A, 0x8A, 0x74}},
++			   {{0xFF, 0xFF, 0xFF}, {0x10, 0x10, 0x10}, {0x88, 0x88, 0x88}}};
++
++static void load_cfg(void) {
++	FILE* f = fopen(CFG_FILE, "r");
++	if (f) {
++		if (fscanf(f, "%d %d", &font_step, &scheme) != 2)
++			font_step = 1, scheme = 0;
++		fclose(f);
++	}
++	font_step = font_step < 0 || font_step > 3 ? 1 : font_step;
++	scheme = scheme < 0 || scheme > 2 ? 0 : scheme;
++}
++static void save_cfg(void) {
++	mkdir(STATE_DIR, 0755);
++	FILE* f = fopen(CFG_FILE, "w");
++	if (f) {
++		fprintf(f, "%d %d\n", font_step, scheme);
++		fclose(f);
++	}
++}
++// positions: "<offset> <percent>\t<path>"
++static long pos_get(const char* path, int* pct) {
++	FILE* f = fopen(POS_FILE, "r");
++	long off = 0;
++	if (pct)
++		*pct = -1;
++	if (!f)
++		return 0;
++	char line[1200];
++	while (fgets(line, sizeof(line), f)) {
++		line[strcspn(line, "\r\n")] = 0;
++		char* tab = strchr(line, '\t');
++		if (tab && !strcmp(tab + 1, path)) {
++			int p = 0;
++			sscanf(line, "%ld %d", &off, &p);
++			if (pct)
++				*pct = p;
++			break;
++		}
++	}
++	fclose(f);
++	return off;
++}
++static void pos_set(const char* path, long off, int pct) {
++	mkdir(STATE_DIR, 0755);
++	char** keep = calloc(500, sizeof(char*));
++	int n = 0;
++	FILE* f = fopen(POS_FILE, "r");
++	if (f && keep) {
++		char line[1200];
++		while (fgets(line, sizeof(line), f) && n < 499) {
++			line[strcspn(line, "\r\n")] = 0;
++			char* tab = strchr(line, '\t');
++			if (tab && strcmp(tab + 1, path))
++				keep[n++] = strdup(line);
++		}
++	}
++	if (f)
++		fclose(f);
++	f = fopen(POS_FILE ".tmp", "w");
++	if (f) {
++		fprintf(f, "%ld %d\t%s\n", off, pct, path);
++		for (int i = 0; i < n; i++)
++			fprintf(f, "%s\n", keep[i]);
++		fclose(f);
++		rename(POS_FILE ".tmp", POS_FILE);
++	}
++	for (int i = 0; i < n; i++)
++		free(keep[i]);
++	free(keep);
++}
++
++// ------------------------------------------------------------------ layout
++typedef struct {
++	uint32_t off, len;
++	uint8_t head, para_end;
++} Line;
++typedef struct {
++	Line* l;
++	int n, cap;
++} Lines;
++static void line_add(Lines* ls, uint32_t off, uint32_t len, int head, int pe) {
++	if (ls->n == ls->cap) {
++		ls->cap = ls->cap ? ls->cap * 2 : 4096;
++		ls->l = realloc(ls->l, (size_t)ls->cap * sizeof(Line));
++	}
++	ls->l[ls->n++] = (Line){off, len, (uint8_t)head, (uint8_t)pe};
++}
++static int text_w(TTF_Font* f, const char* s, size_t n) {
++	char buf[1024];
++	if (n >= sizeof(buf))
++		n = sizeof(buf) - 1;
++	memcpy(buf, s, n);
++	buf[n] = 0;
++	int w = 0;
++	TTF_SizeUTF8(f, buf, &w, NULL);
++	return w;
++}
++static size_t utf8_back(const char* s, size_t i) { // start of the code point before i
++	while (i > 0 && ((unsigned char)s[i - 1] & 0xC0) == 0x80)
++		i--;
++	return i > 0 ? i - 1 : 0;
++}
++// Greedy word wrap of every paragraph; progress() is called now and then.
++static void layout(const char* t, size_t len, TTF_Font* f, TTF_Font* fh, int width, Lines* out, void (*progress)(int)) {
++	out->n = 0;
++	size_t p = 0;
++	int space_w = text_w(f, " ", 1);
++	while (p < len) {
++		size_t e = p;
++		while (e < len && t[e] != '\n')
++			e++;
++		int head = t[p] == RD_HEAD;
++		size_t s = p + (head ? 1 : 0);
++		TTF_Font* font = head ? fh : f;
++		if (s >= e) { // empty line = paragraph gap
++			line_add(out, (uint32_t)s, 0, 0, 1);
++		} else {
++			size_t ls = s;
++			int lw = 0;
++			size_t i = s;
++			while (i < e) {
++				size_t ws = i;
++				while (i < e && t[i] != ' ')
++					i++;
++				int ww = text_w(font, t + ws, i - ws);
++				int add = (lw ? space_w : 0) + ww;
++				if (lw && lw + add > width) {
++					line_add(out, (uint32_t)ls, (uint32_t)(ws - 1 - ls), head, 0);
++					ls = ws;
++					lw = ww;
++				} else
++					lw += add;
++				// a single word wider than the line: cut it
++				while (lw > width && i - ls > 1) {
++					size_t cut = i;
++					while (cut > ls + 1 && text_w(font, t + ls, cut - ls) > width)
++						cut = utf8_back(t, cut);
++					line_add(out, (uint32_t)ls, (uint32_t)(cut - ls), head, 0);
++					ls = cut;
++					lw = text_w(font, t + ls, i - ls);
++				}
++				if (i < e)
++					i++; // the space
++			}
++			line_add(out, (uint32_t)ls, (uint32_t)(e - ls), head, 1);
++		}
++		p = e + 1;
++		if (progress && (out->n & 511) == 0)
++			progress((int)(p * 100 / (len ? len : 1)));
++	}
++}
++
++static const char* g_title;
++static void progress_screen(int pct) {
++	PAD_poll();
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, "Reader");
++	char m[300];
++	snprintf(m, sizeof(m), "%s — %d%%", g_title ? g_title : "", pct);
++	SDL_Surface* s = GFX_renderText(font.large, m, COLOR_WHITE);
++	if (s) {
++		SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){(screen->w - s->w) / 2, screen->h / 2, 0, 0});
++		SDL_FreeSurface(s);
++	}
++	GFX_flip(screen);
++}
++
++// ------------------------------------------------------------------ reading
++static void read_book(const char* path) {
++	RdBook b;
++	g_title = strrchr(path, '/') ? strrchr(path, '/') + 1 : path;
++	progress_screen(0);
++	if (RdBook_load(path, &b) != 0 || !b.text || !b.len) {
++		RdBook_free(&b);
++		UI_showMessage(screen, L("Could not open this book", "Не удалось открыть книгу"), 2000);
++		return;
++	}
++	int pct0;
++	long saved = pos_get(path, &pct0);
++	Lines ls = {0};
++	TTF_Font *f = NULL, *fh = NULL;
++	int page_lines = 0, top = 0, line_h = 0, margin = 0, footer = 0;
++	bool relayout = true, dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	long anchor = saved;
++	while (1) {
++		if (relayout) {
++			if (f)
++				TTF_CloseFont(f);
++			if (fh)
++				TTF_CloseFont(fh);
++			int px = SIZES[font_step] * screen->h / 768;
++			f = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", px);
++			fh = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", px * 5 / 4);
++			if (!f || !fh)
++				break;
++			margin = screen->w / 22;
++			footer = TTF_FontLineSkip(f) + margin / 2;
++			line_h = TTF_FontLineSkip(f) * 112 / 100;
++			g_title = b.title;
++			layout(b.text, b.len, f, fh, screen->w - margin * 2, &ls, progress_screen);
++			page_lines = (screen->h - margin - footer) / line_h;
++			if (page_lines < 1)
++				page_lines = 1;
++			top = 0;
++			for (int i = 0; i < ls.n; i++)
++				if ((long)ls.l[i].off <= anchor)
++					top = i;
++			top -= top % page_lines;
++			relayout = false;
++			dirty = true;
++		}
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		int pages = (ls.n + page_lines - 1) / page_lines;
++		int page = top / page_lines;
++		if (PAD_justRepeated(BTN_RIGHT) || PAD_justPressed(BTN_A) || PAD_justRepeated(BTN_R1) || PAD_justRepeated(BTN_DOWN)) {
++			if (page + 1 < pages)
++				top += page_lines, dirty = true;
++		} else if (PAD_justRepeated(BTN_LEFT) || PAD_justRepeated(BTN_L1) || PAD_justRepeated(BTN_UP)) {
++			if (page > 0)
++				top -= page_lines, dirty = true;
++		} else if (PAD_justPressed(BTN_R2)) {
++			top = (page + 10 < pages ? page + 10 : pages - 1) * page_lines, dirty = true;
++		} else if (PAD_justPressed(BTN_L2)) {
++			top = (page >= 10 ? page - 10 : 0) * page_lines, dirty = true;
++		} else if (PAD_justPressed(BTN_Y)) {
++			anchor = ls.n ? ls.l[top].off : 0;
++			font_step = (font_step + 1) % 4;
++			save_cfg();
++			relayout = true;
++			continue;
++		} else if (PAD_justPressed(BTN_X)) {
++			scheme = (scheme + 1) % 3;
++			save_cfg();
++			dirty = true;
++		} else if (PAD_justPressed(BTN_B))
++			break;
++		if (dirty) {
++			const Uint8* bg = SCHEMES[scheme].bg;
++			const Uint8* fg = SCHEMES[scheme].fg;
++			const Uint8* dm = SCHEMES[scheme].dim;
++			SDL_FillRect(screen, NULL, SDL_MapRGB(screen->format, bg[0], bg[1], bg[2]));
++			int y = margin / 2;
++			I18N_pause(); // book text is never looked up in the interface table
++			for (int i = top; i < top + page_lines && i < ls.n; i++) {
++				Line* ln = &ls.l[i];
++				if (ln->len) {
++					char buf[1024];
++					size_t n = ln->len < sizeof(buf) - 1 ? ln->len : sizeof(buf) - 1;
++					memcpy(buf, b.text + ln->off, n);
++					buf[n] = 0;
++					SDL_Surface* s = TTF_RenderUTF8_Blended(ln->head ? fh : f, buf, (SDL_Color){fg[0], fg[1], fg[2], 255});
++					if (s) {
++						int x = ln->head ? (screen->w - s->w) / 2 : margin;
++						SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){x, y, 0, 0});
++						SDL_FreeSurface(s);
++					}
++				}
++				y += line_h;
++			}
++			char foot[200];
++			int pct = pages > 1 ? page * 100 / (pages - 1) : 100;
++			snprintf(foot, sizeof(foot), "%d / %d  ·  %d%%", page + 1, pages, pct);
++			SDL_Surface* s = TTF_RenderUTF8_Blended(f, foot, (SDL_Color){dm[0], dm[1], dm[2], 255});
++			I18N_resume();
++			if (s) {
++				SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){(screen->w - s->w) / 2, screen->h - footer + margin / 4, 0, 0});
++				SDL_FreeSurface(s);
++			}
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	if (ls.n) {
++		int pages = (ls.n + page_lines - 1) / page_lines;
++		int page = top / page_lines;
++		pos_set(path, (long)ls.l[top].off, pages > 1 ? page * 100 / (pages - 1) : 100);
++	}
++	free(ls.l);
++	if (f)
++		TTF_CloseFont(f);
++	if (fh)
++		TTF_CloseFont(fh);
++	RdBook_free(&b);
++}
++
++// ------------------------------------------------------------------ library
++typedef struct {
++	char path[1024];
++	char name[256];
++	char value[32];
++} Item;
++static Item* items;
++static int nitems;
++static void scan(const char* dir, int depth) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue;
++		char p[1024];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (stat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			if (depth < 2)
++				scan(p, depth + 1);
++		} else if (RdBook_isBook(e->d_name)) {
++			Item* ni = realloc(items, (size_t)(nitems + 1) * sizeof(Item));
++			if (!ni)
++				break;
++			items = ni;
++			Item* it = &items[nitems++];
++			snprintf(it->path, sizeof(it->path), "%s", p);
++			snprintf(it->name, sizeof(it->name), "%s", e->d_name);
++			char* dot = strstr(it->name, ".fb2");
++			if (!dot)
++				dot = strrchr(it->name, '.');
++			if (dot)
++				*dot = 0;
++		}
++	}
++	closedir(d);
++}
++static int cmp_item(const void* a, const void* b) {
++	return strcasecmp(((const Item*)a)->name, ((const Item*)b)->name);
++}
++static void refresh_values(void) {
++	for (int i = 0; i < nitems; i++) {
++		int pct;
++		pos_get(items[i].path, &pct);
++		if (pct < 0)
++			snprintf(items[i].value, sizeof(items[i].value), "%s", L("New", "Новая"));
++		else
++			snprintf(items[i].value, sizeof(items[i].value), "%d%%", pct);
++	}
++}
++
++int main(int argc, char* argv[]) {
++	(void)argc;
++	(void)argv;
++	screen = GFX_init(MODE_MAIN);
++	PWR_pinToCores(CPU_CORE_PERFORMANCE);
++	InitSettings();
++	PAD_init();
++	PWR_init();
++	ru = I18N_enabled() != 0;
++	mkdir(BOOKS_DIR, 0755);
++	load_cfg();
++	scan(BOOKS_DIR, 0);
++	if (nitems > 1)
++		qsort(items, (size_t)nitems, sizeof(Item), cmp_item);
++	refresh_values();
++	int sel = 0, scroll = 0;
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (UI_statusBarChanged())
++			dirty = true;
++		if (nitems && PAD_navigateMenu(&sel, nitems))
++			dirty = true;
++		else if (PAD_justPressed(BTN_B))
++			break;
++		else if (PAD_justPressed(BTN_A) && nitems) {
++			read_book(items[sel].path);
++			refresh_values();
++			dirty = true;
++		}
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, "Reader");
++			if (!nitems) {
++				const char* m1 = L("No books yet", "Книг пока нет");
++				const char* m2 = L("Put FB2, EPUB or TXT files into the Books folder (File Transfer helps).",
++								   "Положите файлы FB2, EPUB или TXT в папку Books (удобно через «Передачу файлов»).");
++				SDL_Surface* s = GFX_renderText(font.large, m1, COLOR_WHITE);
++				if (s) {
++					SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){(screen->w - s->w) / 2, screen->h / 3, 0, 0});
++					SDL_FreeSurface(s);
++				}
++				s = GFX_renderTextWrapped(font.small, m2, COLOR_GRAY, (uint32_t)(screen->w * 8 / 10));
++				if (s) {
++					SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){(screen->w - s->w) / 2, screen->h / 3 + SCALE1(PILL_SIZE + 10), 0, 0});
++					SDL_FreeSurface(s);
++				}
++				UI_renderButtonHintBar(screen, (char*[]){"B", "EXIT", NULL});
++			} else {
++				ListLayout layout = UI_calcListLayout(screen);
++				UISettingsItem* li = calloc((size_t)nitems, sizeof(UISettingsItem));
++				for (int i = 0; i < nitems; i++) {
++					li[i].label = items[i].name;
++					li[i].value = items[i].value;
++					li[i].swatch = -1;
++					li[i].desc = L("In a book: LEFT/RIGHT turn pages, L2/R2 jump 10, Y text size, X colours, B back.",
++								   "В книге: ВЛЕВО/ВПРАВО — листать, L2/R2 — на 10 страниц, Y — размер, X — цвета, B — назад.");
++				}
++				UI_renderSettingsPage(screen, &layout, li, nitems, sel, &scroll, NULL);
++				free(li);
++				UI_renderButtonHintBar(screen, (char*[]){"A", "READ", "B", "EXIT", NULL});
++			}
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	free(items);
++	QuitSettings();
++	PWR_quit();
++	PAD_quit();
++	GFX_quit();
++	return 0;
++}
 diff --git a/workspace/all/scraper/Makefile b/workspace/all/scraper/Makefile
 index 1e15844..586711e 100644
 --- a/workspace/all/scraper/Makefile
@@ -15019,13 +17884,14 @@ index 0000000..be2c5fa
 +#endif
 diff --git a/workspace/all/themes/themes.c b/workspace/all/themes/themes.c
 new file mode 100644
-index 0000000..7f57ed3
+index 0000000..2126c00
 --- /dev/null
 +++ b/workspace/all/themes/themes.c
-@@ -0,0 +1,545 @@
+@@ -0,0 +1,799 @@
 +// Themes (NX Redux RU): ready-made looks - interface colours, a wallpaper and
 +// the light colour in one press - plus quick light colour/effect/brightness.
 +// The look you had before the first change is kept and can be brought back.
++#include <math.h>
 +#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
@@ -15046,6 +17912,9 @@ index 0000000..7f57ed3
 +#include "ui_menubar.h"
 +#include "ui_message.h"
 +#include "theme_data.h"
++#include "menustyle_model.h"
++#include <dirent.h>
++#include <strings.h>
 +
 +static bool ru;
 +#define L(en, r) (ru ? (r) : (en))
@@ -15056,6 +17925,7 @@ index 0000000..7f57ed3
 +#define BACKUP_NOBG BACKUP_DIR "/backup-nobg"
 +#define BACKUP_LEDS BACKUP_DIR "/backup-leds.txt"
 +#define CURRENT_FILE BACKUP_DIR "/current.txt"
++#define BACKUP_STYLES BACKUP_DIR "/backup-styles.txt"
 +
 +static SDL_Surface* screen;
 +
@@ -15157,7 +18027,59 @@ index 0000000..7f57ed3
 +	char lp[300];
 +	copy_file(led_file(lp, sizeof(lp)), BACKUP_LEDS);
 +}
++// The main menu's layouts: Grid and Carousel draw on black with only the accent colour, so a theme's
++// wallpaper and full colours show in List.
++static bool menu_is_list(void) {
++	if (CFG_getHomeStyle() != HOME_STYLE_LIST)
++		return false;
++	for (int c = 0; c < MENU_CAT_COUNT; c++)
++		if (CFG_getMenuStyle(c) != MENU_STYLE_LIST)
++			return false;
++	return true;
++}
++static void menu_to_list(void) {
++	mkdir(BACKUP_DIR, 0755);
++	if (!exists(BACKUP_STYLES)) {
++		FILE* f = fopen(BACKUP_STYLES, "w");
++		if (f) {
++			fprintf(f, "%d", CFG_getHomeStyle());
++			for (int c = 0; c < MENU_CAT_COUNT; c++)
++				fprintf(f, " %d", CFG_getMenuStyle(c));
++			fprintf(f, "\n");
++			fclose(f);
++		}
++	}
++	CFG_setHomeStyle(HOME_STYLE_LIST);
++	for (int c = 0; c < MENU_CAT_COUNT; c++)
++		CFG_setMenuStyle(c, MENU_STYLE_LIST);
++}
++static void restore_styles(void) {
++	FILE* f = fopen(BACKUP_STYLES, "r");
++	if (!f)
++		return;
++	int v;
++	if (fscanf(f, "%d", &v) == 1)
++		CFG_setHomeStyle(v);
++	for (int c = 0; c < MENU_CAT_COUNT; c++)
++		if (fscanf(f, "%d", &v) == 1)
++			CFG_setMenuStyle(c, v);
++	fclose(f);
++	unlink(BACKUP_STYLES);
++}
++
++// Back to tiles: the layouts from before, or the stock ones when none were saved.
++static void menu_to_tiles(void) {
++	if (exists(BACKUP_STYLES)) {
++		restore_styles();
++		return;
++	}
++	CFG_setHomeStyle(HOMESTYLE_DEFAULT);
++	for (int c = 0; c < MENU_CAT_COUNT; c++)
++		CFG_setMenuStyle(c, CFG_DEFAULT_MENUSTYLE_FOR(c));
++}
++
 +static bool restore_backup(void) {
++	restore_styles();
 +	FILE* f = fopen(BACKUP_COLORS, "r");
 +	if (!f)
 +		return false;
@@ -15210,6 +18132,79 @@ index 0000000..7f57ed3
 +	free(rgb);
 +	return s;
 +}
++// The user's photos for a wallpaper: Images (and one folder deep).
++static char** photos;
++static int nphotos;
++static void scan_photos_in(const char* dir, int depth) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue;
++		char p[1024];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (stat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			if (depth < 1)
++				scan_photos_in(p, depth + 1);
++			continue;
++		}
++		const char* dot = strrchr(e->d_name, '.');
++		if (!dot || (strcasecmp(dot, ".png") && strcasecmp(dot, ".jpg") && strcasecmp(dot, ".jpeg") && strcasecmp(dot, ".webp") &&
++					 strcasecmp(dot, ".bmp")))
++			continue;
++		char** np = realloc(photos, (size_t)(nphotos + 1) * sizeof(char*));
++		if (!np)
++			break;
++		photos = np;
++		photos[nphotos++] = strdup(p);
++	}
++	closedir(d);
++}
++static int cmp_str(const void* a, const void* b) {
++	return strcasecmp(*(char* const*)a, *(char* const*)b);
++}
++static void scan_photos(void) {
++	scan_photos_in(SDCARD_PATH "/Images", 0);
++	if (nphotos > 1)
++		qsort(photos, (size_t)nphotos, sizeof(char*), cmp_str);
++}
++// Fill the screen with the photo (cropped, centred), a little darker for the text. Saves bg.png.
++static bool set_photo_wallpaper(const char* path) {
++	SDL_Surface* src = IMG_Load(path);
++	if (!src)
++		return false;
++	SDL_Surface* rgb = SDL_ConvertSurfaceFormat(src, SDL_PIXELFORMAT_RGB24, 0);
++	SDL_FreeSurface(src);
++	if (!rgb)
++		return false;
++	int W = screen->w, H = screen->h;
++	SDL_Surface* out = SDL_CreateRGBSurfaceWithFormat(0, W, H, 24, SDL_PIXELFORMAT_RGB24);
++	if (!out) {
++		SDL_FreeSurface(rgb);
++		return false;
++	}
++	double k = fmax((double)W / rgb->w, (double)H / rgb->h);
++	int cw = (int)(W / k), ch = (int)(H / k);
++	SDL_Rect crop = {(rgb->w - cw) / 2, (rgb->h - ch) / 2, cw, ch};
++	SDL_BlitScaled(rgb, &crop, out, NULL);
++	SDL_FreeSurface(rgb);
++	for (int y = 0; y < H; y++) {
++		uint8_t* row = (uint8_t*)out->pixels + (size_t)y * out->pitch;
++		for (int x = 0; x < W * 3; x++)
++			row[x] = (uint8_t)(row[x] * 0.78f);
++	}
++	backup_once();
++	bool ok = IMG_SavePNG(out, BG_PATH) == 0;
++	SDL_FreeSurface(out);
++	sync();
++	return ok;
++}
++
 +static bool apply_theme(int idx) {
 +	const Theme* t = &THEMES[idx];
 +	backup_once();
@@ -15311,29 +18306,88 @@ index 0000000..7f57ed3
 +
 +
 +// ------------------------------------------------------------------ stand clock
-+// Big clock for a stand or a desk: wallpaper behind (dimmed), date below,
-+// moves a little every minute against burn-in. X dims the screen.
++// Flip clock for a stand or a desk: two dark cards with big digits and a split
++// line, 24-hour, the cards flip when they change. Date underneath. The picture
++// moves a little each minute against burn-in. X dims the screen.
++static SDL_Surface* make_card(TTF_Font* f, const char* txt, int w, int h) {
++	SDL_Surface* c = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_RGBA8888);
++	if (!c)
++		return NULL;
++	int rad = w / 14;
++	SDL_LockSurface(c);
++	for (int y = 0; y < h; y++) {
++		Uint32* row = (Uint32*)((uint8_t*)c->pixels + (size_t)y * c->pitch);
++		// top half a touch lighter than the bottom, like a real flap
++		int base = y < h / 2 ? 0x2C - y * 6 / h : 0x22 - (y - h / 2) * 6 / h;
++		for (int x = 0; x < w; x++) {
++			float a = 1.f;
++			int cx = x < rad ? rad - x : x >= w - rad ? x - (w - rad - 1) : 0;
++			int cy = y < rad ? rad - y : y >= h - rad ? y - (h - rad - 1) : 0;
++			if (cx && cy) {
++				float d = sqrtf((float)(cx * cx + cy * cy)) - rad;
++				a = d >= 1.f ? 0.f : d <= 0.f ? 1.f : 1.f - d;
++			}
++			row[x] = SDL_MapRGBA(c->format, base, base, base, (Uint8)(a * 255));
++		}
++	}
++	SDL_UnlockSurface(c);
++	I18N_pause();
++	SDL_Surface* t = TTF_RenderUTF8_Blended(f, txt, (SDL_Color){0xEE, 0xEE, 0xEE, 255});
++	I18N_resume();
++	if (t) {
++		SDL_SetSurfaceBlendMode(t, SDL_BLENDMODE_BLEND);
++		SDL_BlitSurface(t, NULL, c, &(SDL_Rect){(w - t->w) / 2, (h - t->h) / 2, 0, 0});
++		SDL_FreeSurface(t);
++	}
++	// the split between the flaps, with a hinge notch on each side
++	int lh = h / 90 + 2;
++	SDL_FillRect(c, &(SDL_Rect){0, h / 2 - lh / 2, w, lh}, SDL_MapRGBA(c->format, 0x08, 0x08, 0x08, 255));
++	SDL_FillRect(c, &(SDL_Rect){0, h / 2 - lh * 2, lh * 2, lh * 4}, SDL_MapRGBA(c->format, 0, 0, 0, 255));
++	SDL_FillRect(c, &(SDL_Rect){w - lh * 2, h / 2 - lh * 2, lh * 2, lh * 4}, SDL_MapRGBA(c->format, 0, 0, 0, 255));
++	SDL_SetSurfaceBlendMode(c, SDL_BLENDMODE_BLEND);
++	return c;
++}
++// One card mid-flip: t 0..1. First the old top flap folds down to the split,
++// then the new bottom flap unfolds from it.
++static void draw_flip(SDL_Surface* oldc, SDL_Surface* newc, int x, int y, float t) {
++	int w = newc->w, h = newc->h, half = h / 2;
++	SDL_Rect top = {0, 0, w, half}, bot = {0, half, w, h - half};
++	if (t >= 1.f || !oldc) {
++		SDL_BlitSurface(newc, NULL, screen, &(SDL_Rect){x, y, 0, 0});
++		return;
++	}
++	SDL_BlitSurface(newc, &top, screen, &(SDL_Rect){x, y, 0, 0}); // new top behind the falling flap
++	SDL_BlitSurface(oldc, &bot, screen, &(SDL_Rect){x, y + half, 0, 0}); // old bottom until covered
++	if (t < 0.5f) {
++		int fh = (int)(half * (1.f - t * 2.f));
++		if (fh > 0)
++			SDL_BlitScaled(oldc, &top, screen, &(SDL_Rect){x, y + half - fh, w, fh});
++	} else {
++		int fh = (int)(half * ((t - 0.5f) * 2.f));
++		if (fh > 0)
++			SDL_BlitScaled(newc, &bot, screen, &(SDL_Rect){x, y + half, w, fh});
++	}
++}
 +static void clock_mode(void) {
 +	static const char* WD_RU[] = {"Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"};
 +	static const char* MON_RU[] = {"января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"};
 +	int H = screen->h, W = screen->w;
-+	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1.ttf", H / 3);
-+	TTF_Font* mid = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H / 14);
++	int gap = W / 30, cw = (W - gap * 5) / 2, ch = H * 62 / 100;
++	if (ch > cw * 13 / 10)
++		ch = cw * 13 / 10;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1.ttf", ch * 72 / 100);
++	TTF_Font* mid = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H / 18);
 +	if (!big)
 +		big = font.large;
 +	if (!mid)
 +		mid = font.large;
-+	SDL_Surface* bg = IMG_Load(BG_PATH);
-+	SDL_Surface* shade = SDL_CreateRGBSurfaceWithFormat(0, W, H, 32, SDL_PIXELFORMAT_RGBA8888);
-+	if (shade) {
-+		SDL_FillRect(shade, NULL, SDL_MapRGBA(shade->format, 0, 0, 0, 150));
-+		SDL_SetSurfaceBlendMode(shade, SDL_BLENDMODE_BLEND);
-+	}
 +	int saved_bright = GetBrightness();
 +	bool dim = false, dirty = true;
-+	int last_min = -1;
++	char shown_h[4] = "", shown_m[4] = "";
++	SDL_Surface *ch_old = NULL, *ch_new = NULL, *cm_old = NULL, *cm_new = NULL;
++	uint32_t flip_h = 0, flip_m = 0;
++	const uint32_t FLIP_MS = 420;
 +	IndicatorType ind = INDICATOR_NONE;
-+	uint32_t tc = CFG_getColor(4), ac = CFG_getColor(6);
 +	while (1) {
 +		GFX_startFrame();
 +		PAD_poll();
@@ -15343,58 +18397,73 @@ index 0000000..7f57ed3
 +		if (PAD_justPressed(BTN_X)) {
 +			dim = !dim;
 +			SetBrightness(dim ? 1 : saved_bright);
++			dirty = true;
 +		}
 +		time_t now = time(NULL);
 +		struct tm tmv;
 +		localtime_r(&now, &tmv);
-+		if (tmv.tm_min != last_min) {
-+			last_min = tmv.tm_min;
++		char hh[4], mm[4];
++		snprintf(hh, sizeof(hh), "%02d", tmv.tm_hour);
++		snprintf(mm, sizeof(mm), "%02d", tmv.tm_min);
++		uint32_t ticks = SDL_GetTicks();
++		if (strcmp(hh, shown_h)) {
++			if (ch_old)
++				SDL_FreeSurface(ch_old);
++			ch_old = ch_new;
++			ch_new = make_card(big, hh, cw, ch);
++			flip_h = shown_h[0] ? ticks : 0;
++			snprintf(shown_h, sizeof(shown_h), "%s", hh);
 +			dirty = true;
 +		}
-+		if (dirty) {
++		if (strcmp(mm, shown_m)) {
++			if (cm_old)
++				SDL_FreeSurface(cm_old);
++			cm_old = cm_new;
++			cm_new = make_card(big, mm, cw, ch);
++			flip_m = shown_m[0] ? ticks : 0;
++			snprintf(shown_m, sizeof(shown_m), "%s", mm);
++			dirty = true;
++		}
++		bool animating = (flip_h && ticks - flip_h < FLIP_MS) || (flip_m && ticks - flip_m < FLIP_MS);
++		if (dirty || animating) {
 +			GFX_clear(screen);
-+			if (bg) {
-+				SDL_BlitScaled(bg, NULL, screen, NULL);
-+				if (shade)
-+					SDL_BlitSurface(shade, NULL, screen, NULL);
-+			}
-+			// drift up to ~3% across the hour against burn-in
-+			int dx = (int)((tmv.tm_min % 7) - 3) * W / 200, dy = (int)((tmv.tm_min % 5) - 2) * H / 150;
-+			char hm[16], date[96];
-+			strftime(hm, sizeof(hm), "%H:%M", &tmv);
++			// drift a few pixels each minute against burn-in
++			int dx = ((tmv.tm_min % 7) - 3) * W / 300, dy = ((tmv.tm_min % 5) - 2) * H / 250;
++			int date_h = mid ? TTF_FontHeight(mid) : 0;
++			int y = (H - ch - date_h - gap) / 2 + dy;
++			int x1 = (W - cw * 2 - gap) / 2 + dx, x2 = x1 + cw + gap;
++			float th = flip_h ? fminf(1.f, (ticks - flip_h) / (float)FLIP_MS) : 1.f;
++			float tm = flip_m ? fminf(1.f, (ticks - flip_m) / (float)FLIP_MS) : 1.f;
++			if (ch_new)
++				draw_flip(ch_old, ch_new, x1, y, th);
++			if (cm_new)
++				draw_flip(cm_old, cm_new, x2, y, tm);
++			char date[96];
 +			if (ru)
 +				snprintf(date, sizeof(date), "%s, %d %s", WD_RU[tmv.tm_wday], tmv.tm_mday, MON_RU[tmv.tm_mon]);
 +			else
 +				strftime(date, sizeof(date), "%A, %B %d", &tmv);
 +			I18N_pause();
-+			SDL_Surface* t = TTF_RenderUTF8_Blended(big, hm, col(tc));
-+			SDL_Surface* d = TTF_RenderUTF8_Blended(mid, date, col(ac));
++			SDL_Surface* d = TTF_RenderUTF8_Blended(mid, date, (SDL_Color){0x9A, 0x9A, 0x9A, 255});
 +			I18N_resume();
-+			int total = (t ? t->h : 0) + (d ? d->h : 0);
-+			int y = (H - total) / 2 + dy;
-+			if (t) {
-+				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2 + dx, y, 0, 0});
-+				y += t->h;
-+				SDL_FreeSurface(t);
-+			}
 +			if (d) {
-+				SDL_BlitSurface(d, NULL, screen, &(SDL_Rect){(W - d->w) / 2 + dx, y, 0, 0});
++				SDL_BlitSurface(d, NULL, screen, &(SDL_Rect){(W - d->w) / 2 + dx, y + ch + gap, 0, 0});
 +				SDL_FreeSurface(d);
 +			}
-+			GFX_blitHardwareGroup(screen, ind);
-+			UI_renderButtonHintBar(screen, (char*[]){"X", dim ? "BRIGHT" : "DIM", "B", "EXIT", NULL});
++			if (!animating)
++				UI_renderButtonHintBar(screen, (char*[]){"X", dim ? "BRIGHT" : "DIM", "B", "EXIT", NULL});
 +			GFX_flip(screen);
 +			dirty = false;
 +		} else {
 +			GFX_sync();
-+			SDL_Delay(30);
++			SDL_Delay(40);
 +		}
 +	}
 +	SetBrightness(saved_bright);
-+	if (bg)
-+		SDL_FreeSurface(bg);
-+	if (shade)
-+		SDL_FreeSurface(shade);
++	SDL_Surface* all[] = {ch_old, ch_new, cm_old, cm_new};
++	for (int i = 0; i < 4; i++)
++		if (all[i])
++			SDL_FreeSurface(all[i]);
 +	if (big != font.large)
 +		TTF_CloseFont(big);
 +	if (mid != font.large)
@@ -15432,9 +18501,12 @@ index 0000000..7f57ed3
 +	}
 +
 +	// rows: themes..., light colour, light effect, light brightness, restore
-+	int R_COLOR = THEME_COUNT, R_EFFECT = THEME_COUNT + 1, R_BRIGHT = THEME_COUNT + 2, R_SOUND = THEME_COUNT + 3,
-+		R_BOOT = THEME_COUNT + 4, R_RESTORE = THEME_COUNT + 5;
-+	int count = THEME_COUNT + 6;
++	int R_WALL = THEME_COUNT, R_LIST = THEME_COUNT + 1, R_COLOR = THEME_COUNT + 2, R_EFFECT = THEME_COUNT + 3,
++		R_BRIGHT = THEME_COUNT + 4, R_SOUND = THEME_COUNT + 5, R_BOOT = THEME_COUNT + 6, R_RESTORE = THEME_COUNT + 7;
++	int count = THEME_COUNT + 8;
++	scan_photos();
++	int photo = 0;
++	char photo_name[256] = "";
 +	int sound = 0;
 +	{
 +		FILE* f = fopen(SHARED_USERDATA_PATH "/ui-sounds", "r");
@@ -15463,13 +18535,20 @@ index 0000000..7f57ed3
 +			break;
 +		else if (PAD_justPressed(BTN_LEFT) || PAD_justPressed(BTN_RIGHT)) {
 +			int d = PAD_justPressed(BTN_RIGHT) ? 1 : -1;
-+			if (sel == R_COLOR) {
++			if (sel == R_WALL && nphotos > 0) {
++				photo = (photo + d + nphotos) % nphotos;
++			} else if (sel == R_COLOR) {
 +				led_col = (led_col + d + NCOL) % NCOL;
 +				leds_set(LED_COLORS[led_col].rgb, -1, -1);
 +				bright = leds_brightness();
 +			} else if (sel == R_EFFECT) {
 +				effect = effect == LED_BREATHE ? LED_STATIC : LED_BREATHE;
 +				leds_set(-1, effect, -1);
++			} else if (sel == R_LIST) {
++				if (menu_is_list())
++					menu_to_tiles();
++				else
++					menu_to_list();
 +			} else if (sel == R_SOUND) {
 +				sound = (sound + d + 4) % 4;
 +				FILE* f = fopen(SHARED_USERDATA_PATH "/ui-sounds", "w");
@@ -15498,12 +18577,36 @@ index 0000000..7f57ed3
 +					GFX_flip(screen);
 +					if (apply_theme(sel)) {
 +						changed = true;
++						if (sel != 0 && !menu_is_list() &&
++							UI_confirmModal(screen, L("Show the menu as a list?", "Показывать меню списком?"),
++											L("Tiles show only the accent colour on black. The list shows the wallpaper and all the theme's colours.",
++											  "В плитках видно только акцентный цвет на чёрном. В списке видны обои и все цвета темы."),
++											NULL, true, true))
++							menu_to_list();
 +						effect = THEMES[sel].led_effect;
 +						bright = leds_brightness();
 +						UI_showMessage(screen, L("Theme applied. It shows when you leave.", "Тема применена — увидите после выхода."), 1800);
 +					} else
 +						UI_showMessage(screen, L("Could not save the wallpaper", "Не удалось сохранить обои"), 2000);
 +				}
++			} else if (sel == R_WALL) {
++				if (nphotos == 0)
++					UI_showMessage(screen, L("Put photos in the Images folder first", "Сначала положите фото в папку Images"), 2200);
++				else if (set_photo_wallpaper(photos[photo])) {
++					if (!menu_is_list() &&
++						UI_confirmModal(screen, L("Show the menu as a list?", "Показывать меню списком?"),
++										L("The wallpaper shows behind the List layout; tiles stay on black.",
++										  "Обои видны в виде «Список»; плитки остаются на чёрном фоне."),
++										NULL, true, true))
++						menu_to_list();
++					UI_showMessage(screen, L("Wallpaper set. It shows when you leave.", "Обои установлены — увидите после выхода."), 1800);
++				} else
++					UI_showMessage(screen, L("Could not open this picture", "Не удалось открыть картинку"), 2000);
++			} else if (sel == R_LIST) {
++				if (menu_is_list())
++					menu_to_tiles();
++				else
++					menu_to_list();
 +			} else if (sel == R_RESTORE) {
 +				if (UI_confirmModal(screen, L("Bring back your own look?", "Вернуть ваше прежнее оформление?"),
 +									L("Colours, wallpaper and lights as before the first theme.", "Цвета, обои и подсветка — как до первой темы."), NULL, true, true)) {
@@ -15530,6 +18633,20 @@ index 0000000..7f57ed3
 +				items[i].swatch = (int)(THEMES[i].c[0] >> 8);
 +				items[i].desc = ru ? THEMES[i].desc_ru : THEMES[i].desc_en;
 +			}
++			if (nphotos) {
++				const char* base = strrchr(photos[photo], '/');
++				snprintf(photo_name, sizeof(photo_name), "%s", base ? base + 1 : photos[photo]);
++			} else
++				snprintf(photo_name, sizeof(photo_name), "%s", L("No photos", "Нет фото"));
++			items[R_WALL] = (UISettingsItem){L("Wallpaper from a photo", "Обои из фото"), photo_name, -1, nphotos > 1,
++											 L("LEFT/RIGHT picks a photo from the Images folder, A sets it.",
++											   "ВЛЕВО/ВПРАВО — выбрать фото из папки Images, A — поставить."),
++											 NULL, NULL};
++			items[R_LIST] = (UISettingsItem){L("Menu layout", "Вид главного меню"),
++											 menu_is_list() ? L("List", "Список") : L("Tiles", "Плитки"), -1, 1,
++											 L("List shows the wallpaper and every theme colour; tiles show the accent only.",
++											   "В списке видны обои и все цвета темы; в плитках — только акцентный цвет."),
++											 NULL, NULL};
 +			items[R_COLOR] = (UISettingsItem){L("Light colour", "Цвет подсветки"), ru ? LED_COLORS[led_col].ru : LED_COLORS[led_col].en,
 +											  LED_COLORS[led_col].rgb, 1, L("LEFT/RIGHT to try colours on the device's lights.", "ВЛЕВО/ВПРАВО — примерить цвет прямо на подсветке."), NULL, NULL};
 +			items[R_EFFECT] = (UISettingsItem){L("Light effect", "Эффект подсветки"),
@@ -15552,7 +18669,9 @@ index 0000000..7f57ed3
 +												NULL, NULL};
 +			UI_renderSettingsPage(screen, &layout, items, count, sel, &scroll, NULL);
 +			free(items);
-+			if (sel == R_COLOR || sel == R_EFFECT || sel == R_BRIGHT || sel == R_SOUND || sel == R_BOOT)
++			if (sel == R_WALL)
++				UI_renderButtonHintBar(screen, (char*[]){"LEFT/RIGHT", "CHANGE", "A", "OK", "B", "BACK", NULL});
++			else if (sel == R_COLOR || sel == R_EFFECT || sel == R_BRIGHT || sel == R_SOUND || sel == R_BOOT || sel == R_LIST)
 +				UI_renderButtonHintBar(screen, (char*[]){"LEFT/RIGHT", "CHANGE", "B", "BACK", NULL});
 +			else
 +				UI_renderButtonHintBar(screen, (char*[]){"A", sel < THEME_COUNT ? "PREVIEW" : "OK", "B", "BACK", NULL});
