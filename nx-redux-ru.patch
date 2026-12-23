@@ -2777,6 +2777,70 @@ y64xR8Hj_2b1O{42Ox+2=FYo6W`n61<zf6I-xE-Y4m972Hy(@zs{%d<z_WuAn8oQwY
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_rugames.png b/skeleton/SYSTEM/res/menu/menu_icon_rugames.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e8d639264e4c4fe0bcd396cca1f4289a026ee983
+GIT binary patch
+literal 2825
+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
+YD~9gydEs_7sR00hjg`G+g}FEGKeh!s=l}o!
+
+literal 0
+HcmV?d00001
+
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
 index 913a58d..35a1e84 100755
 --- a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
@@ -3615,7 +3679,7 @@ index e50e590..1d4af93 100755
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..295a3a5
+index 0000000..97a46ab
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 @@ -0,0 +1,18 @@
@@ -3633,13 +3697,13 @@ index 0000000..295a3a5
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
 +r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
-+n=${r%% *}; total=${r##* }
++set -- $r; n=${1:-0}; total=${2:-0}
 +echo "@100 Готово"
 +echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..a49bf22
+index 0000000..edd43f5
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -3647,16 +3711,16 @@ index 0000000..a49bf22
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-23
++version=2026-12-24
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..3211d83
+index 0000000..cb54bbf
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,77 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -3686,27 +3750,28 @@ index 0000000..3211d83
 +	}
 +	return r
 +}
-+BEGIN {
-+	FS = "\t"
-+	nd = 0
-+	while ((getline line < dict) > 0) {
-+		if (line == "") continue
-+		if (substr(line, 1, 1) == "#") continue
-+		t = index(line, "\t")
-+		if (t < 2) continue
-+		k = norm(substr(line, 1, t - 1))
-+		if (k == "") continue
-+		if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
-+	}
-+	close(dict)
-+	while ((getline line < map) > 0) {
-+		t = index(line, "\t")
-+		if (t > 1) have[substr(line, 1, t - 1)] = 1
-+	}
-+	close(map)
-+	scanned = 0
++# Files: names.tsv, then map.txt (or /dev/null), then "-" (the entry list).
++# Read as files, not with getline on a path, so odd paths cannot break it.
++BEGIN { fileno = 0; nd = 0; scanned = 0 }
++FNR == 1 { fileno++ }
++fileno == 1 {
++	line = $0
++	sub(/\r$/, "", line)
++	if (line == "") next
++	if (substr(line, 1, 1) == "#") next
++	t = index(line, "\t")
++	if (t < 2) next
++	k = norm(substr(line, 1, t - 1))
++	if (k == "") next
++	if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
++	next
 +}
-+{
++fileno == 2 {
++	t = index($0, "\t")
++	if (t > 1) have[substr($0, 1, t - 1)] = 1
++	next
++}
++fileno >= 3 {
 +	name = $0
 +	sub(/\r$/, "", name)
 +	isdir = 0
@@ -3735,10 +3800,10 @@ index 0000000..3211d83
 +END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..92b25b6
+index 0000000..4d40560
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,71 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -3782,17 +3847,22 @@ index 0000000..92b25b6
 +fi
 +
 +added=0
++DICT="/tmp/ru-names-dict.tsv"
++cp -f "$HERE/names.tsv" "$DICT" 2>/dev/null || DICT="$HERE/names.tsv"
++# awk counts files by their first line, so an absent map.txt still needs a line
++EMPTY="/tmp/ru-names-nomap.txt"; echo "#" > "$EMPTY"
 +LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
 +: > "$LOG"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
 +	m="$dir/map.txt"
++	MAPIN="$EMPTY"; [ -s "$m" ] && MAPIN="$m"
 +	new="$(for f in "$dir"/*; do
 +		[ -e "$f" ] || continue
 +		f="${f%/}"; b="${f##*/}"
 +		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
-+	done | sort -u | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk" 2>>"$LOG")"
++	done | sort -u | awk -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
 +	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
@@ -3803,13 +3873,14 @@ index 0000000..92b25b6
 +scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
 +bust_caches
 +sync
-+echo "$added $scanned"
++dictn=$(sed -n 's/.*dict \([0-9]*\).*/\1/p' "$LOG" | head -1)
++echo "$added $scanned ${dictn:-0}"
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..3f73010
+index 0000000..deed417
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,19 @@
 +#!/bin/sh
 +# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
 +# newly copied games. Existing names (including your own) are kept.
@@ -3818,12 +3889,16 @@ index 0000000..3f73010
 +SHOW="show2.elf"
 +command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
 +[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
-+r=$(sh ./apply.sh apply)
-+n=${r%% *}; total=${r##* }
++# Always run the copy shipped with the firmware, so firmware updates fix the tool
++# without a reinstall; fall back to the copy next to this script.
++SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak"
++[ -f "$SYS/apply.sh" ] || SYS="."
++r=$(sh "$SYS/apply.sh" apply)
++set -- $r; n=${1:-0}; total=${2:-0}; dictn=${3:-0}
 +killall -9 show2.elf >/dev/null 2>&1
 +if [ -n "$SHOW" ]; then
 +	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Проверено игр: ${total:-0}. Свои названия не меняются" --timeout=3
++		--hint="Проверено игр: $total, в словаре: $dictn" --timeout=3
 +fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
@@ -5205,7 +5280,7 @@ index e50e590..1d4af93 100755
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..295a3a5
+index 0000000..97a46ab
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 @@ -0,0 +1,18 @@
@@ -5223,13 +5298,13 @@ index 0000000..295a3a5
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
 +r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
-+n=${r%% *}; total=${r##* }
++set -- $r; n=${1:-0}; total=${2:-0}
 +echo "@100 Готово"
 +echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..a49bf22
+index 0000000..edd43f5
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -5237,16 +5312,16 @@ index 0000000..a49bf22
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-23
++version=2026-12-24
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..3211d83
+index 0000000..cb54bbf
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,77 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -5276,27 +5351,28 @@ index 0000000..3211d83
 +	}
 +	return r
 +}
-+BEGIN {
-+	FS = "\t"
-+	nd = 0
-+	while ((getline line < dict) > 0) {
-+		if (line == "") continue
-+		if (substr(line, 1, 1) == "#") continue
-+		t = index(line, "\t")
-+		if (t < 2) continue
-+		k = norm(substr(line, 1, t - 1))
-+		if (k == "") continue
-+		if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
-+	}
-+	close(dict)
-+	while ((getline line < map) > 0) {
-+		t = index(line, "\t")
-+		if (t > 1) have[substr(line, 1, t - 1)] = 1
-+	}
-+	close(map)
-+	scanned = 0
++# Files: names.tsv, then map.txt (or /dev/null), then "-" (the entry list).
++# Read as files, not with getline on a path, so odd paths cannot break it.
++BEGIN { fileno = 0; nd = 0; scanned = 0 }
++FNR == 1 { fileno++ }
++fileno == 1 {
++	line = $0
++	sub(/\r$/, "", line)
++	if (line == "") next
++	if (substr(line, 1, 1) == "#") next
++	t = index(line, "\t")
++	if (t < 2) next
++	k = norm(substr(line, 1, t - 1))
++	if (k == "") next
++	if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
++	next
 +}
-+{
++fileno == 2 {
++	t = index($0, "\t")
++	if (t > 1) have[substr($0, 1, t - 1)] = 1
++	next
++}
++fileno >= 3 {
 +	name = $0
 +	sub(/\r$/, "", name)
 +	isdir = 0
@@ -5325,10 +5401,10 @@ index 0000000..3211d83
 +END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..92b25b6
+index 0000000..4d40560
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,71 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -5372,17 +5448,22 @@ index 0000000..92b25b6
 +fi
 +
 +added=0
++DICT="/tmp/ru-names-dict.tsv"
++cp -f "$HERE/names.tsv" "$DICT" 2>/dev/null || DICT="$HERE/names.tsv"
++# awk counts files by their first line, so an absent map.txt still needs a line
++EMPTY="/tmp/ru-names-nomap.txt"; echo "#" > "$EMPTY"
 +LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
 +: > "$LOG"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
 +	m="$dir/map.txt"
++	MAPIN="$EMPTY"; [ -s "$m" ] && MAPIN="$m"
 +	new="$(for f in "$dir"/*; do
 +		[ -e "$f" ] || continue
 +		f="${f%/}"; b="${f##*/}"
 +		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
-+	done | sort -u | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk" 2>>"$LOG")"
++	done | sort -u | awk -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
 +	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
@@ -5393,13 +5474,14 @@ index 0000000..92b25b6
 +scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
 +bust_caches
 +sync
-+echo "$added $scanned"
++dictn=$(sed -n 's/.*dict \([0-9]*\).*/\1/p' "$LOG" | head -1)
++echo "$added $scanned ${dictn:-0}"
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..3f73010
+index 0000000..deed417
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,19 @@
 +#!/bin/sh
 +# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
 +# newly copied games. Existing names (including your own) are kept.
@@ -5408,12 +5490,16 @@ index 0000000..3f73010
 +SHOW="show2.elf"
 +command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
 +[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
-+r=$(sh ./apply.sh apply)
-+n=${r%% *}; total=${r##* }
++# Always run the copy shipped with the firmware, so firmware updates fix the tool
++# without a reinstall; fall back to the copy next to this script.
++SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak"
++[ -f "$SYS/apply.sh" ] || SYS="."
++r=$(sh "$SYS/apply.sh" apply)
++set -- $r; n=${1:-0}; total=${2:-0}; dictn=${3:-0}
 +killall -9 show2.elf >/dev/null 2>&1
 +if [ -n "$SHOW" ]; then
 +	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Проверено игр: ${total:-0}. Свои названия не меняются" --timeout=3
++		--hint="Проверено игр: $total, в словаре: $dictn" --timeout=3
 +fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
@@ -9096,7 +9182,7 @@ index a1ec2a3..f0d72ad 100644
  			label_layout.ws[i] = w;
  			x += w + (i + 1 < tab_count ? TAB_LABEL_GAP : 0);
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..cb2845c 100644
+index 3eed737..be66e29 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -9125,6 +9211,30 @@ index 3eed737..cb2845c 100644
  	if (camel_split && textWidth(f, buf) > max_w)
  		Tiles_camelSplit(buf, sizeof(buf));
  	GFX_wrapText(f, buf, max_w, max_lines);
+@@ -1120,11 +1121,23 @@ const char* Tiles_toolIcon(const char* pak_name) {
+ 		{"Cheat Database", "menu_icon_cheats.png"},
+ 		{"Splore", "menu_icon_splore.png"},
+ 	};
++	// NX Redux RU tools have Cyrillic names, which looseMatch (ASCII letters
++	// and digits only) cannot tell apart: match those exactly first.
++	static const struct {
++		const char* name;
++		const char* icon;
++	} ru_map[] = {
++		{"Русские названия игр", "menu_icon_rugames.png"},
++	};
+ 	if (!pak_name)
+ 		return NULL;
+ 	size_t len = strlen(pak_name);
+ 	if (len >= 4 && strcasecmp(pak_name + len - 4, ".pak") == 0)
+ 		len -= 4;
++	for (size_t i = 0; i < sizeof(ru_map) / sizeof(ru_map[0]); i++) {
++		if (strlen(ru_map[i].name) == len && strncmp(pak_name, ru_map[i].name, len) == 0)
++			return ru_map[i].icon;
++	}
+ 	for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++) {
+ 		if (looseMatch(pak_name, len, map[i].name))
+ 			return map[i].icon;
 diff --git a/workspace/all/osdmusic/Makefile b/workspace/all/osdmusic/Makefile
 index 81bac18..d20c998 100644
 --- a/workspace/all/osdmusic/Makefile
