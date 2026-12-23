@@ -215,10 +215,10 @@ index 0000000..e9b5c99
 +    main()
 diff --git a/scripts/i18n/ru-tmpl.tsv b/scripts/i18n/ru-tmpl.tsv
 new file mode 100644
-index 0000000..3e62025
+index 0000000..e6736e8
 --- /dev/null
 +++ b/scripts/i18n/ru-tmpl.tsv
-@@ -0,0 +1,171 @@
+@@ -0,0 +1,173 @@
 +# Templates: English printf format<TAB>Russian with {N} = N-th captured value, {N:one|few|many} = plural by value N.
 +# ===== Settings =====
 +LED Control | %s	Подсветка | {1}
@@ -390,12 +390,14 @@ index 0000000..3e62025
 +Unlocked %s	Открыто {1}
 +%dx%d · %s	{1}x{2} · {3}
 +%d ms (~%d fps)	{1} мс (~{2} кадр/с)
++# Last resort: "<emulator> | <category>" titles (the category part translated when it is a known phrase)
++%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..4953890
+index 0000000..e743e54
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1449 @@
+@@ -0,0 +1,1456 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1845,6 +1847,13 @@ index 0000000..4953890
 +300 ms	300 мс
 +450 ms	450 мс
 +600 ms	600 мс
++# ===== Common core-option labels (cores without their own Russian translation) =====
++Enabled	Вкл
++Disabled	Выкл
++enabled	вкл
++disabled	выкл
++true	да
++false	нет
 diff --git a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json b/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
 index 2646ac9..8b77fd2 100644
 --- a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
@@ -2746,6 +2755,1678 @@ y64xR8Hj_2b1O{42Ox+2=FYo6W`n61<zf6I-xE-Y4m972Hy(@zs{%d<z_WuAn8oQwY
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
+index 913a58d..35a1e84 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/A2600.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/A2600.pak/options.sh
+index 30a418d..d4c9346 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/A2600.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/A2600.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/A5200.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/A5200.pak/options.sh
+index 8e44d0b..e298ec9 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/A5200.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/A5200.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/A7800.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/A7800.pak/options.sh
+index 7ac3d02..5fdfe13 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/A7800.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/A7800.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/C128.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/C128.pak/options.sh
+index 7c21f6c..769fb26 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/C128.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/C128.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/C64.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/C64.pak/options.sh
+index aa3dc15..310b46a 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/C64.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/C64.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/COLECO.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/COLECO.pak/options.sh
+index 7a76f3c..97a669d 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/COLECO.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/COLECO.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPC.pak/options.sh
+index c5d1a5d..9ac353d 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/CPC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh
+index c40fc4b..59afd1e 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/DCX.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/DCX.pak/options.sh
+index a95e8e0..927ba16 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/DCX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/DCX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/FBN.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/FBN.pak/options.sh
+index 0fef3e5..c709392 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/FBN.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/FBN.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/FC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/FC.pak/options.sh
+index 1636bcd..bfe36f2 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/FC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/FC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/FDS.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/FDS.pak/options.sh
+index b25a73e..0e73a57 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/FDS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/FDS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/GB.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/GB.pak/options.sh
+index 30c5114..b8c27ee 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/GB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/GB.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/GBA.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/GBA.pak/options.sh
+index 0aa108c..a58b512 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/GBA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/GBA.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/GBC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/GBC.pak/options.sh
+index 6796b88..5fc31de 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/GBC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/GBC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/GG.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/GG.pak/options.sh
+index 4eba9eb..8e81efe 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/GG.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/GG.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/GPGX.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/GPGX.pak/options.sh
+index 374fa45..ca0b743 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/GPGX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/GPGX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/LYNX.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/LYNX.pak/options.sh
+index ba12072..d53daf4 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/LYNX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/LYNX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh
+index cc58131..0e1af1b 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MGBA.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MGBA.pak/options.sh
+index 8263ecf..a321248 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/MGBA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MGBA.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MSX.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MSX.pak/options.sh
+index c31945b..3a68034 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/MSX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MSX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/N64.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/N64.pak/options.sh
+index f2dc299..3247f4d 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/N64.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/N64.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh
+index e4ac44c..ff925a6 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NGPC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NGPC.pak/options.sh
+index 577e67f..4c2d358 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/NGPC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NGPC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/P8.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/P8.pak/options.sh
+index 53dd07a..a568964 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/P8.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/P8.pak/options.sh
+@@ -31,8 +31,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PCE.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PCE.pak/options.sh
+index 35cee95..cb749dc 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PCE.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PCE.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PET.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PET.pak/options.sh
+index e5888b4..d0d0c5e 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PET.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PET.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PKM.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PKM.pak/options.sh
+index a839b63..c999933 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PKM.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PKM.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PLUS4.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PLUS4.pak/options.sh
+index 4600d9b..488ce37 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PLUS4.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PLUS4.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PRBOOM.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PRBOOM.pak/options.sh
+index 10982f0..c4587f3 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PRBOOM.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PRBOOM.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PS.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PS.pak/options.sh
+index b43491c..bfbf280 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PSP.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PSP.pak/options.sh
+index eca8490..029c01d 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PSP.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PSP.pak/options.sh
+@@ -29,8 +29,12 @@ export NX_PPSSPP_ASSETS="$PAK_DIR/PPSSPP"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PSX.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PSX.pak/options.sh
+index 0a5a821..c15936a 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PSX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PSX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/PUAE.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/PUAE.pak/options.sh
+index 2566d25..5e21db0 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/PUAE.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/PUAE.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SEGACD.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SEGACD.pak/options.sh
+index 2072b9a..9293a29 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SEGACD.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SEGACD.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SFC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SFC.pak/options.sh
+index e048aae..2efe0c0 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SFC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SFC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SG1000.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SG1000.pak/options.sh
+index 6d6520a..0049de2 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SG1000.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SG1000.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SGB.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SGB.pak/options.sh
+index defbe0f..1bfb492 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SGB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SGB.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SMS.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SMS.pak/options.sh
+index 8c43818..63783c5 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SMS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SMS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/SUPA.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/SUPA.pak/options.sh
+index dbeb2bb..0cb090f 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/SUPA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/SUPA.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/VB.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/VB.pak/options.sh
+index a4854a4..bc9045c 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/VB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/VB.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/VIC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/VIC.pak/options.sh
+index 8a3b40e..004c507 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/VIC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/VIC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/WSC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/WSC.pak/options.sh
+index e50e590..1d4af93 100755
+--- a/skeleton/SYSTEM/tg5040/paks/Emus/WSC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/WSC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh
+index b7db62b..6b2d4e2 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/A2600.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/A2600.pak/options.sh
+index 361a716..9727aac 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/A2600.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/A2600.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/A5200.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/A5200.pak/options.sh
+index 921cc34..6d44ab1 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/A5200.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/A5200.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/A7800.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/A7800.pak/options.sh
+index 5ce79f1..e20a48a 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/A7800.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/A7800.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/C128.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/C128.pak/options.sh
+index 5328e51..c0bdee3 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/C128.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/C128.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/C64.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/C64.pak/options.sh
+index 4f88a1f..df7a698 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/C64.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/C64.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/COLECO.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/COLECO.pak/options.sh
+index ca5371f..6a102b1 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/COLECO.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/COLECO.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPC.pak/options.sh
+index c5d1a5d..9ac353d 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/CPC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh
+index c40fc4b..59afd1e 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/DCX.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/DCX.pak/options.sh
+index a95e8e0..927ba16 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/DCX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/DCX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/FBN.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/FBN.pak/options.sh
+index 0fef3e5..c709392 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/FBN.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/FBN.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/FC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/FC.pak/options.sh
+index 1636bcd..bfe36f2 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/FC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/FC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/FDS.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/FDS.pak/options.sh
+index b25a73e..0e73a57 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/FDS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/FDS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/GB.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/GB.pak/options.sh
+index 30c5114..b8c27ee 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/GB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/GB.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/GBA.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/GBA.pak/options.sh
+index 0aa108c..a58b512 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/GBA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/GBA.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/GBC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/GBC.pak/options.sh
+index 6796b88..5fc31de 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/GBC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/GBC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/GG.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/GG.pak/options.sh
+index 4eba9eb..8e81efe 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/GG.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/GG.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/GPGX.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/GPGX.pak/options.sh
+index 374fa45..ca0b743 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/GPGX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/GPGX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/LYNX.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/LYNX.pak/options.sh
+index ba12072..d53daf4 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/LYNX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/LYNX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh
+index cc58131..0e1af1b 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MGBA.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MGBA.pak/options.sh
+index 8263ecf..a321248 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/MGBA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MGBA.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MSX.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MSX.pak/options.sh
+index c31945b..3a68034 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/MSX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MSX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/N64.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/N64.pak/options.sh
+index f2dc299..3247f4d 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/N64.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/N64.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh
+index e4ac44c..ff925a6 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NGPC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NGPC.pak/options.sh
+index 577e67f..4c2d358 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/NGPC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NGPC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/P8.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/P8.pak/options.sh
+index 53dd07a..a568964 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/P8.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/P8.pak/options.sh
+@@ -31,8 +31,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PCE.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PCE.pak/options.sh
+index 35cee95..cb749dc 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PCE.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PCE.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PET.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PET.pak/options.sh
+index e5888b4..d0d0c5e 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PET.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PET.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PKM.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PKM.pak/options.sh
+index a839b63..c999933 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PKM.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PKM.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PLUS4.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PLUS4.pak/options.sh
+index 4600d9b..488ce37 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PLUS4.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PLUS4.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PRBOOM.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PRBOOM.pak/options.sh
+index 10982f0..c4587f3 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PRBOOM.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PRBOOM.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PS.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PS.pak/options.sh
+index b43491c..bfbf280 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PSP.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PSP.pak/options.sh
+index eca8490..029c01d 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PSP.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PSP.pak/options.sh
+@@ -29,8 +29,12 @@ export NX_PPSSPP_ASSETS="$PAK_DIR/PPSSPP"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PSX.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PSX.pak/options.sh
+index 0a5a821..c15936a 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PSX.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PSX.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/PUAE.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/PUAE.pak/options.sh
+index 2566d25..5e21db0 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/PUAE.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/PUAE.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SEGACD.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SEGACD.pak/options.sh
+index 2072b9a..9293a29 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SEGACD.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SEGACD.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SFC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SFC.pak/options.sh
+index e048aae..2efe0c0 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SFC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SFC.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SG1000.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SG1000.pak/options.sh
+index 6d6520a..0049de2 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SG1000.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SG1000.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SGB.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SGB.pak/options.sh
+index defbe0f..1bfb492 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SGB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SGB.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SMS.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SMS.pak/options.sh
+index 8c43818..63783c5 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SMS.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SMS.pak/options.sh
+@@ -26,8 +26,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/SUPA.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/SUPA.pak/options.sh
+index dbeb2bb..0cb090f 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/SUPA.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/SUPA.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/VB.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/VB.pak/options.sh
+index a4854a4..bc9045c 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/VB.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/VB.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/VIC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/VIC.pak/options.sh
+index 8a3b40e..004c507 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/VIC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/VIC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/WSC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/WSC.pak/options.sh
+index e50e590..1d4af93 100755
+--- a/skeleton/SYSTEM/tg5050/paks/Emus/WSC.pak/options.sh
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/WSC.pak/options.sh
+@@ -27,8 +27,12 @@ mkdir -p "$CONFIG_DIR"
+ # real dir instead of /tmp. A failed dump leaves any existing (stale) cache
+ # usable; with no cache at all options.elf shows its "Settings unavailable"
+ # message.
+-if [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
+-    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
+ fi
+ 
+ # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
 index e5913f0..0539aa2 100644
 --- a/workspace/all/cheatdb/Makefile
@@ -3499,10 +5180,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..945bf7a
+index 0000000..d9df8c5
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1586 @@
+@@ -0,0 +1,1593 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -3800,6 +5481,7 @@ index 0000000..945bf7a
 +	{"Device Sync", "Синхронизация"},
 +	{"Device default", "Как в устройстве"},
 +	{"Disable sleep", "Запретить сон"},
++	{"Disabled", "Выкл"},
 +	{"Disabling Bluetooth...", "Выключение Bluetooth..."},
 +	{"Disabling WiFi...", "Выключение Wi-Fi..."},
 +	{"Disconnect", "Отключить"},
@@ -3866,6 +5548,7 @@ index 0000000..945bf7a
 +	{"Enable or disable haptic feedback on certain actions in the OS", "Вибрация при некоторых действиях в меню"},
 +	{"Enable or disable menu animations", "Включить или выключить анимации меню"},
 +	{"Enable simplified menu for children or casual users.", "Упрощённое меню для детей и новичков."},
++	{"Enabled", "Вкл"},
 +	{"Enabling Bluetooth...", "Включение Bluetooth..."},
 +	{"Enabling WiFi...", "Включение Wi-Fi..."},
 +	{"Encrypted stream not supported", "Зашифрованный поток не поддерживается"},
@@ -4926,13 +6609,17 @@ index 0000000..945bf7a
 +	{"[Progression]", "[Прохождение]"},
 +	{"[Win Condition]", "[Условие победы]"},
 +	{"curl not found", "curl не найден"},
++	{"disabled", "выкл"},
 +	{"empty", "пусто"},
++	{"enabled", "вкл"},
++	{"false", "нет"},
 +	{"file", "файл"},
 +	{"files", "файлов"},
 +	{"image", "картинка"},
 +	{"images", "картинок"},
 +	{"rsync daemon started, waiting for client...", "rsync запущен, ожидание клиента..."},
 +	{"to the other device's bottom port", "с нижним портом другого"},
++	{"true", "да"},
 +};
 +
 +static const I18N_Pair ru_tmpl[] = {
@@ -5088,6 +6775,7 @@ index 0000000..945bf7a
 +	{"Unlocked %s", "Открыто {1}"},
 +	{"%dx%d · %s", "{1}x{2} · {3}"},
 +	{"%d ms (~%d fps)", "{1} мс (~{2} кадр/с)"},
++	{"%s | %s", "{1} | {2}"},
 +};
 diff --git a/workspace/all/common/ui/ui_font.c b/workspace/all/common/ui/ui_font.c
 index a9e1735..d78bdaa 100644
@@ -5279,6 +6967,53 @@ index 717897d..7d23937 100644
  
  # RA support
  ifneq (,$(filter $(PLATFORM),tg5040 tg5050 my355))
+diff --git a/workspace/all/minarch/ma_environment.c b/workspace/all/minarch/ma_environment.c
+index ca3f366..6d54d14 100644
+--- a/workspace/all/minarch/ma_environment.c
++++ b/workspace/all/minarch/ma_environment.c
+@@ -250,7 +250,7 @@ bool environment_callback(unsigned cmd, void* data) { // copied from picoarch in
+ 	}
+ 	case RETRO_ENVIRONMENT_GET_LANGUAGE: { /* 39 */
+ 		if (data)
+-			*(int*)data = RETRO_LANGUAGE_ENGLISH;
++			*(int*)data = (int)CoreIntl_language(); // Russian UI: cores hand over translated options
+ 		break;
+ 	}
+ 	case RETRO_ENVIRONMENT_GET_CURRENT_SOFTWARE_FRAMEBUFFER: { /* (40 | RETRO_ENVIRONMENT_EXPERIMENTAL) */
+@@ -299,10 +299,14 @@ bool environment_callback(unsigned cmd, void* data) { // copied from picoarch in
+ 	case RETRO_ENVIRONMENT_SET_CORE_OPTIONS_INTL: { /* 54 */
+ 		const struct retro_core_options_intl* options = (const struct retro_core_options_intl*)data;
+ 		if (options && options->us) {
+-			OptsCache_refreshV1(options->us);
++			// translated labels where the core has them (keys and values stay English)
++			struct retro_core_option_definition* merged = CoreIntl_mergeV1(options);
++			const struct retro_core_option_definition* defs = merged ? merged : options->us;
++			OptsCache_refreshV1(defs);
+ 			OptionList_reset();
+-			OptionList_init(options->us);
++			OptionList_init(defs);
+ 			Config_reapplyOptions();
++			free(merged);
+ 		}
+ 		break;
+ 	}
+@@ -348,10 +352,14 @@ bool environment_callback(unsigned cmd, void* data) { // copied from picoarch in
+ 	case RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2_INTL: { /* 68 */
+ 		if (data) {
+ 			const struct retro_core_options_v2_intl* intl = (const struct retro_core_options_v2_intl*)data;
+-			OptsCache_refreshV2(intl->us);
++			// translated labels where the core has them (keys and values stay English)
++			struct retro_core_options_v2* merged = CoreIntl_mergeV2(intl);
++			const struct retro_core_options_v2* defs = merged ? merged : intl->us;
++			OptsCache_refreshV2(defs);
+ 			OptionList_reset();
+-			OptionList_v2_init(intl->us);
++			OptionList_v2_init(defs);
+ 			Config_reapplyOptions();
++			CoreIntl_freeV2(merged);
+ 		}
+ 		break;
+ 	}
 diff --git a/workspace/all/minarch/ma_menu.c b/workspace/all/minarch/ma_menu.c
 index ad38481..c0ac419 100644
 --- a/workspace/all/minarch/ma_menu.c
@@ -5331,6 +7066,183 @@ index d656d3c..7adab65 100644
  	}
  }
  
+diff --git a/workspace/all/minarch/ma_opts_dump.c b/workspace/all/minarch/ma_opts_dump.c
+index 6aa253e..e3348e0 100644
+--- a/workspace/all/minarch/ma_opts_dump.c
++++ b/workspace/all/minarch/ma_opts_dump.c
+@@ -8,6 +8,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "i18n.h"
++
+ static void cache_write(char* json) {
+ 	if (!json)
+ 		return;
+@@ -26,6 +28,106 @@ void OptsCache_refreshVars(const struct retro_variable* vars) {
+ 	cache_write(OptsSchema_fromVars(vars, (const char*)core.name));
+ }
+ 
++// ---- translated core options (Russian UI) ----
++
++unsigned CoreIntl_language(void) {
++	return I18N_enabled() ? RETRO_LANGUAGE_RUSSIAN : RETRO_LANGUAGE_ENGLISH;
++}
++
++static const char* intl_pick(const char* local, const char* us) {
++	return local && local[0] ? local : us;
++}
++
++// Value labels: matched by value string, the local label used when it has one.
++static void intl_values(struct retro_core_option_value* dst, const struct retro_core_option_value* local) {
++	for (int j = 0; j < RETRO_NUM_CORE_OPTION_VALUES_MAX && dst[j].value; j++) {
++		for (int k = 0; k < RETRO_NUM_CORE_OPTION_VALUES_MAX && local[k].value; k++) {
++			if (strcmp(dst[j].value, local[k].value) == 0) {
++				if (local[k].label && local[k].label[0])
++					dst[j].label = local[k].label;
++				break;
++			}
++		}
++	}
++}
++
++struct retro_core_options_v2* CoreIntl_mergeV2(const struct retro_core_options_v2_intl* intl) {
++	if (!intl || !intl->us || !intl->local || intl->local == intl->us || !I18N_enabled())
++		return NULL;
++	const struct retro_core_options_v2* us = intl->us;
++	const struct retro_core_options_v2* lo = intl->local;
++	size_t ncat = 0, ndef = 0;
++	if (us->categories)
++		while (us->categories[ncat].key)
++			ncat++;
++	if (us->definitions)
++		while (us->definitions[ndef].key)
++			ndef++;
++	// one block: the struct, the categories (+ terminator), the definitions (+ terminator)
++	size_t sz = sizeof(struct retro_core_options_v2) + (ncat + 1) * sizeof(struct retro_core_option_v2_category) +
++				(ndef + 1) * sizeof(struct retro_core_option_v2_definition);
++	char* block = calloc(1, sz);
++	if (!block)
++		return NULL;
++	struct retro_core_options_v2* m = (struct retro_core_options_v2*)block;
++	struct retro_core_option_v2_category* cats = (struct retro_core_option_v2_category*)(m + 1);
++	struct retro_core_option_v2_definition* defs = (struct retro_core_option_v2_definition*)(cats + ncat + 1);
++	m->categories = us->categories ? cats : NULL;
++	m->definitions = defs;
++	for (size_t i = 0; i < ncat; i++) {
++		cats[i] = us->categories[i];
++		for (size_t k = 0; lo->categories && lo->categories[k].key; k++)
++			if (strcmp(lo->categories[k].key, cats[i].key) == 0) {
++				cats[i].desc = intl_pick(lo->categories[k].desc, cats[i].desc);
++				cats[i].info = intl_pick(lo->categories[k].info, cats[i].info);
++				break;
++			}
++	}
++	for (size_t i = 0; i < ndef; i++) {
++		defs[i] = us->definitions[i];
++		for (size_t k = 0; lo->definitions && lo->definitions[k].key; k++) {
++			const struct retro_core_option_v2_definition* l = &lo->definitions[k];
++			if (strcmp(l->key, defs[i].key) != 0)
++				continue;
++			defs[i].desc = intl_pick(l->desc, defs[i].desc);
++			defs[i].desc_categorized = intl_pick(l->desc_categorized, defs[i].desc_categorized);
++			defs[i].info = intl_pick(l->info, defs[i].info);
++			defs[i].info_categorized = intl_pick(l->info_categorized, defs[i].info_categorized);
++			intl_values(defs[i].values, l->values);
++			break;
++		}
++	}
++	return m;
++}
++
++void CoreIntl_freeV2(struct retro_core_options_v2* merged) {
++	free(merged);
++}
++
++struct retro_core_option_definition* CoreIntl_mergeV1(const struct retro_core_options_intl* intl) {
++	if (!intl || !intl->us || !intl->local || intl->local == intl->us || !I18N_enabled())
++		return NULL;
++	size_t n = 0;
++	while (intl->us[n].key)
++		n++;
++	struct retro_core_option_definition* defs = calloc(n + 1, sizeof(*defs));
++	if (!defs)
++		return NULL;
++	for (size_t i = 0; i < n; i++) {
++		defs[i] = intl->us[i];
++		for (size_t k = 0; intl->local[k].key; k++) {
++			const struct retro_core_option_definition* l = &intl->local[k];
++			if (strcmp(l->key, defs[i].key) != 0)
++				continue;
++			defs[i].desc = intl_pick(l->desc, defs[i].desc);
++			defs[i].info = intl_pick(l->info, defs[i].info);
++			intl_values(defs[i].values, l->values);
++			break;
++		}
++	}
++	return defs;
++}
++
+ // ---- dump mode ----
+ // Deliberately NOT the real environment_callback: that one reaches into
+ // input/rumble/RA/video state that does not exist in dump mode. This one
+@@ -67,8 +169,11 @@ static bool dump_env(unsigned cmd, void* data) {
+ 		return true;
+ 	case RETRO_ENVIRONMENT_SET_CORE_OPTIONS_INTL: {
+ 		const struct retro_core_options_intl* intl = (const struct retro_core_options_intl*)data;
+-		if (intl && intl->us)
+-			dump_write(OptsSchema_fromV1(intl->us, dump_emu));
++		if (intl && intl->us) {
++			struct retro_core_option_definition* merged = CoreIntl_mergeV1(intl);
++			dump_write(OptsSchema_fromV1(merged ? merged : intl->us, dump_emu));
++			free(merged);
++		}
+ 		return true;
+ 	}
+ 	case RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2:
+@@ -77,8 +182,11 @@ static bool dump_env(unsigned cmd, void* data) {
+ 		return true;
+ 	case RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2_INTL: {
+ 		const struct retro_core_options_v2_intl* intl = (const struct retro_core_options_v2_intl*)data;
+-		if (intl && intl->us)
+-			dump_write(OptsSchema_fromV2(intl->us, dump_emu));
++		if (intl && intl->us) {
++			struct retro_core_options_v2* merged = CoreIntl_mergeV2(intl);
++			dump_write(OptsSchema_fromV2(merged ? merged : intl->us, dump_emu));
++			CoreIntl_freeV2(merged);
++		}
+ 		return true;
+ 	}
+ 	case RETRO_ENVIRONMENT_SET_VARIABLES:
+@@ -101,7 +209,7 @@ static bool dump_env(unsigned cmd, void* data) {
+ 		return true;
+ 	case RETRO_ENVIRONMENT_GET_LANGUAGE:
+ 		if (data)
+-			*(unsigned*)data = RETRO_LANGUAGE_ENGLISH;
++			*(unsigned*)data = CoreIntl_language();
+ 		return true;
+ 	default:
+ 		return false;
+diff --git a/workspace/all/minarch/ma_opts_dump.h b/workspace/all/minarch/ma_opts_dump.h
+index 36b0575..e8fe25c 100644
+--- a/workspace/all/minarch/ma_opts_dump.h
++++ b/workspace/all/minarch/ma_opts_dump.h
+@@ -19,4 +19,15 @@ void OptsCache_refreshVars(const struct retro_variable* vars);
+ // (options.sh treats non-zero as "keep whatever cache already exists").
+ int OptsDump_run(const char* core_path, const char* out_json_path, const char* system_dir);
+ 
++// Russian UI: the language reported to cores (GET_LANGUAGE), so cores that ship translated core options
++// (libretro_core_options_intl.h) hand them over in the *_INTL calls.
++unsigned CoreIntl_language(void);
++
++// A copy of intl->us with the descriptions, infos, category names and value LABELS taken from intl->local
++// where it has them (keys, values and defaults stay the core's English ones, so saved configs keep working).
++// NULL when there is nothing to merge: use intl->us. Free with free() (the strings stay the core's).
++struct retro_core_options_v2* CoreIntl_mergeV2(const struct retro_core_options_v2_intl* intl);
++void CoreIntl_freeV2(struct retro_core_options_v2* merged);
++struct retro_core_option_definition* CoreIntl_mergeV1(const struct retro_core_options_intl* intl);
++
+ #endif
 diff --git a/workspace/all/musicplayer/Makefile b/workspace/all/musicplayer/Makefile
 index 299d2ea..8b5ff72 100644
 --- a/workspace/all/musicplayer/Makefile
