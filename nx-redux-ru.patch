@@ -3615,10 +3615,10 @@ index e50e590..1d4af93 100755
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..fb2b516
+index 0000000..295a3a5
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,18 @@
 +#!/bin/sh
 +# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
 +# runs it once. No network.
@@ -3632,13 +3632,14 @@ index 0000000..fb2b516
 +done
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
-+n=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++n=${r%% *}; total=${r##* }
 +echo "@100 Готово"
-+echo "Добавлено русских названий: ${n:-0}"
++echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..6066924
+index 0000000..a49bf22
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -3647,66 +3648,97 @@ index 0000000..6066924
 +platforms=tg5040 tg5050
 +version_source=internal
 +version=2026-12-23
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте инструмент «Русские названия игр», чтобы досчитать их.
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
-+done_msg=Готово. Названия игр теперь на русском. Для новых игр откройте «Русские названия игр» в Инструментах.
++done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..3a2ce4a
+index 0000000..3211d83
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,45 @@
-+# NX Redux RU: Russian game titles for map.txt.
-+# Input (stdin): one directory entry per line, from `ls -1p` (dirs end in /).
+@@ -0,0 +1,76 @@
++# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
++# no multibyte regex, no `in` inside compound conditions.
++# stdin: one entry per line, directories end in "/".
 +# -v dict=<names.tsv> -v map=<dir>/map.txt
-+# Output: "<entry>\t<Russian name>" for each entry that the dictionary knows
-+# and that map.txt does not name yet (the user's own aliases are never touched).
-+function norm(s) {
++# stdout: "<entry>\t<Russian name>" for known games map.txt does not name yet.
++# stderr: "scanned N" so the log shows what was looked at.
++function norm(s,    r, i, c) {
 +	s = tolower(s)
-+	gsub(/&/, " and ", s)
-+	gsub(/['`’]/, "", s)
-+	gsub(/\([^)]*\)/, " ", s)
-+	gsub(/\[[^]]*\]/, " ", s)
-+	gsub(/[^a-z0-9]+/, " ", s)
-+	s = " " s " "
-+	while (sub(/ the /, " ", s)) ;
-+	gsub(/^ +| +$/, "", s)
-+	return s
++	r = ""
++	# keep a-z 0-9, & -> " and ", apostrophes vanish, brackets cut, rest -> space
++	depth = 0
++	for (i = 1; i <= length(s); i++) {
++		c = substr(s, i, 1)
++		if (c == "(" || c == "[") { depth++; r = r " "; continue }
++		if (c == ")" || c == "]") { if (depth > 0) depth--; r = r " "; continue }
++		if (depth > 0) continue
++		if (c == "'" || c == "`") continue
++		if (c == "&") { r = r " and "; continue }
++		if ((c >= "a" && c <= "z") || (c >= "0" && c <= "9")) r = r c
++		else r = r " "
++	}
++	n = split(r, w, " ")
++	r = ""
++	for (i = 1; i <= n; i++) {
++		if (w[i] == "the") continue
++		if (r == "") r = w[i]; else r = r " " w[i]
++	}
++	return r
 +}
 +BEGIN {
 +	FS = "\t"
++	nd = 0
 +	while ((getline line < dict) > 0) {
-+		if (line == "" || substr(line, 1, 1) == "#") continue
-+		n = split(line, f, "\t")
-+		if (n < 2) continue
-+		k = norm(f[1])
-+		if (k != "" && !(k in ru)) ru[k] = f[2]
++		if (line == "") continue
++		if (substr(line, 1, 1) == "#") continue
++		t = index(line, "\t")
++		if (t < 2) continue
++		k = norm(substr(line, 1, t - 1))
++		if (k == "") continue
++		if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
 +	}
 +	close(dict)
 +	while ((getline line < map) > 0) {
-+		split(line, f, "\t")
-+		have[f[1]] = 1
++		t = index(line, "\t")
++		if (t > 1) have[substr(line, 1, t - 1)] = 1
 +	}
 +	close(map)
++	scanned = 0
 +}
 +{
 +	name = $0
++	sub(/\r$/, "", name)
 +	isdir = 0
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
-+	if (name == "" || substr(name, 1, 1) == "." || name in have) next
++	if (name == "") next
++	if (substr(name, 1, 1) == ".") next
++	if (have[name] == 1) next
 +	low = tolower(name)
-+	if (!isdir && low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|m3u8|dat)$/) next
++	if (isdir == 0) {
++		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat)$/) next
++	}
++	scanned++
 +	base = name
-+	if (!isdir && match(base, /\.[A-Za-z0-9]+$/) && RLENGTH <= 6) base = substr(base, 1, RSTART - 1)
++	if (isdir == 0) {
++		d = 0
++		for (i = length(base); i > 0; i--) if (substr(base, i, 1) == ".") { d = i; break }
++		if (d > 1) {
++			ext = substr(base, d + 1)
++			if (length(ext) >= 1 && length(ext) <= 5 && ext !~ /[^A-Za-z0-9]/) base = substr(base, 1, d - 1)
++		}
++	}
 +	k = norm(base)
-+	if (k in ru) print name "\t" ru[k]
++	v = ru[k]
++	if (v != "") print name "\t" v
 +}
++END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..1d6360d
+index 0000000..92b25b6
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,65 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -3750,26 +3782,34 @@ index 0000000..1d6360d
 +fi
 +
 +added=0
++LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
++: > "$LOG"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
 +	m="$dir/map.txt"
-+	new="$(ls -1p "$dir" 2>/dev/null | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk")"
++	new="$(for f in "$dir"/*; do
++		[ -e "$f" ] || continue
++		f="${f%/}"; b="${f##*/}"
++		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
++	done | sort -u | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk" 2>>"$LOG")"
++	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
 +	printf '%s\n' "$new" >> "$m"
 +	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
 +	added=$((added + $(printf '%s\n' "$new" | wc -l)))
 +done
++scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
 +bust_caches
 +sync
-+echo "$added"
++echo "$added $scanned"
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..33fee60
+index 0000000..3f73010
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,15 @@
 +#!/bin/sh
 +# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
 +# newly copied games. Existing names (including your own) are kept.
@@ -3778,11 +3818,12 @@ index 0000000..33fee60
 +SHOW="show2.elf"
 +command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
 +[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
-+n=$(sh ./apply.sh apply)
++r=$(sh ./apply.sh apply)
++n=${r%% *}; total=${r##* }
 +killall -9 show2.elf >/dev/null 2>&1
 +if [ -n "$SHOW" ]; then
 +	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Свои названия не меняются" --timeout=3
++		--hint="Проверено игр: ${total:-0}. Свои названия не меняются" --timeout=3
 +fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
@@ -5164,10 +5205,10 @@ index e50e590..1d4af93 100755
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..fb2b516
+index 0000000..295a3a5
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,18 @@
 +#!/bin/sh
 +# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
 +# runs it once. No network.
@@ -5181,13 +5222,14 @@ index 0000000..fb2b516
 +done
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
-+n=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++n=${r%% *}; total=${r##* }
 +echo "@100 Готово"
-+echo "Добавлено русских названий: ${n:-0}"
++echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..6066924
+index 0000000..a49bf22
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -5196,66 +5238,97 @@ index 0000000..6066924
 +platforms=tg5040 tg5050
 +version_source=internal
 +version=2026-12-23
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте инструмент «Русские названия игр», чтобы досчитать их.
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
 +size_mb=1
-+done_msg=Готово. Названия игр теперь на русском. Для новых игр откройте «Русские названия игр» в Инструментах.
++done_msg=Готово. Новые игры: Приложения → Русские названия игр
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..3a2ce4a
+index 0000000..3211d83
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,45 @@
-+# NX Redux RU: Russian game titles for map.txt.
-+# Input (stdin): one directory entry per line, from `ls -1p` (dirs end in /).
+@@ -0,0 +1,76 @@
++# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
++# no multibyte regex, no `in` inside compound conditions.
++# stdin: one entry per line, directories end in "/".
 +# -v dict=<names.tsv> -v map=<dir>/map.txt
-+# Output: "<entry>\t<Russian name>" for each entry that the dictionary knows
-+# and that map.txt does not name yet (the user's own aliases are never touched).
-+function norm(s) {
++# stdout: "<entry>\t<Russian name>" for known games map.txt does not name yet.
++# stderr: "scanned N" so the log shows what was looked at.
++function norm(s,    r, i, c) {
 +	s = tolower(s)
-+	gsub(/&/, " and ", s)
-+	gsub(/['`’]/, "", s)
-+	gsub(/\([^)]*\)/, " ", s)
-+	gsub(/\[[^]]*\]/, " ", s)
-+	gsub(/[^a-z0-9]+/, " ", s)
-+	s = " " s " "
-+	while (sub(/ the /, " ", s)) ;
-+	gsub(/^ +| +$/, "", s)
-+	return s
++	r = ""
++	# keep a-z 0-9, & -> " and ", apostrophes vanish, brackets cut, rest -> space
++	depth = 0
++	for (i = 1; i <= length(s); i++) {
++		c = substr(s, i, 1)
++		if (c == "(" || c == "[") { depth++; r = r " "; continue }
++		if (c == ")" || c == "]") { if (depth > 0) depth--; r = r " "; continue }
++		if (depth > 0) continue
++		if (c == "'" || c == "`") continue
++		if (c == "&") { r = r " and "; continue }
++		if ((c >= "a" && c <= "z") || (c >= "0" && c <= "9")) r = r c
++		else r = r " "
++	}
++	n = split(r, w, " ")
++	r = ""
++	for (i = 1; i <= n; i++) {
++		if (w[i] == "the") continue
++		if (r == "") r = w[i]; else r = r " " w[i]
++	}
++	return r
 +}
 +BEGIN {
 +	FS = "\t"
++	nd = 0
 +	while ((getline line < dict) > 0) {
-+		if (line == "" || substr(line, 1, 1) == "#") continue
-+		n = split(line, f, "\t")
-+		if (n < 2) continue
-+		k = norm(f[1])
-+		if (k != "" && !(k in ru)) ru[k] = f[2]
++		if (line == "") continue
++		if (substr(line, 1, 1) == "#") continue
++		t = index(line, "\t")
++		if (t < 2) continue
++		k = norm(substr(line, 1, t - 1))
++		if (k == "") continue
++		if (ru[k] == "") { ru[k] = substr(line, t + 1); nd++ }
 +	}
 +	close(dict)
 +	while ((getline line < map) > 0) {
-+		split(line, f, "\t")
-+		have[f[1]] = 1
++		t = index(line, "\t")
++		if (t > 1) have[substr(line, 1, t - 1)] = 1
 +	}
 +	close(map)
++	scanned = 0
 +}
 +{
 +	name = $0
++	sub(/\r$/, "", name)
 +	isdir = 0
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
-+	if (name == "" || substr(name, 1, 1) == "." || name in have) next
++	if (name == "") next
++	if (substr(name, 1, 1) == ".") next
++	if (have[name] == 1) next
 +	low = tolower(name)
-+	if (!isdir && low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|m3u8|dat)$/) next
++	if (isdir == 0) {
++		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat)$/) next
++	}
++	scanned++
 +	base = name
-+	if (!isdir && match(base, /\.[A-Za-z0-9]+$/) && RLENGTH <= 6) base = substr(base, 1, RSTART - 1)
++	if (isdir == 0) {
++		d = 0
++		for (i = length(base); i > 0; i--) if (substr(base, i, 1) == ".") { d = i; break }
++		if (d > 1) {
++			ext = substr(base, d + 1)
++			if (length(ext) >= 1 && length(ext) <= 5 && ext !~ /[^A-Za-z0-9]/) base = substr(base, 1, d - 1)
++		}
++	}
 +	k = norm(base)
-+	if (k in ru) print name "\t" ru[k]
++	v = ru[k]
++	if (v != "") print name "\t" v
 +}
++END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..1d6360d
+index 0000000..92b25b6
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,65 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -5299,26 +5372,34 @@ index 0000000..1d6360d
 +fi
 +
 +added=0
++LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
++: > "$LOG"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
 +	m="$dir/map.txt"
-+	new="$(ls -1p "$dir" 2>/dev/null | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk")"
++	new="$(for f in "$dir"/*; do
++		[ -e "$f" ] || continue
++		f="${f%/}"; b="${f##*/}"
++		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
++	done | sort -u | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk" 2>>"$LOG")"
++	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
 +	printf '%s\n' "$new" >> "$m"
 +	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
 +	added=$((added + $(printf '%s\n' "$new" | wc -l)))
 +done
++scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
 +bust_caches
 +sync
-+echo "$added"
++echo "$added $scanned"
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..33fee60
+index 0000000..3f73010
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,15 @@
 +#!/bin/sh
 +# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
 +# newly copied games. Existing names (including your own) are kept.
@@ -5327,11 +5408,12 @@ index 0000000..33fee60
 +SHOW="show2.elf"
 +command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
 +[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
-+n=$(sh ./apply.sh apply)
++r=$(sh ./apply.sh apply)
++n=${r%% *}; total=${r##* }
 +killall -9 show2.elf >/dev/null 2>&1
 +if [ -n "$SHOW" ]; then
 +	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Свои названия не меняются" --timeout=3
++		--hint="Проверено игр: ${total:-0}. Свои названия не меняются" --timeout=3
 +fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
@@ -8510,6 +8592,32 @@ index ecf919d..4859ff7 100644
           ../common/config.c ../common/scaler.c ../common/wget_fetch.c \
           $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c $(UI_LISTVIEW_SRCS) \
           ../../$(PLATFORM)/platform/platform.c
+diff --git a/workspace/all/extras/extras.c b/workspace/all/extras/extras.c
+index e2acf68..64d36c6 100644
+--- a/workspace/all/extras/extras.c
++++ b/workspace/all/extras/extras.c
+@@ -966,7 +966,7 @@ static int run_entry_script(AddonEntry* e, const char* script_name, const char*
+ 	if (code == 0) {
+ 		char ok_title[24];
+ 		snprintf(ok_title, sizeof(ok_title), "%sed", title); // "Installed"/"Uninstalled"
+-		char subtitle[128];
++		char subtitle[256];
+ 		if (!strcmp(title, "Install") && e->done_msg[0])
+ 			// Entry-provided override (meta.txt done_msg) for payloads that
+ 			// don't land in the category's default folder - see the struct
+diff --git a/workspace/all/extras/xtras_meta.h b/workspace/all/extras/xtras_meta.h
+index 86570fe..3c6674f 100644
+--- a/workspace/all/extras/xtras_meta.h
++++ b/workspace/all/extras/xtras_meta.h
+@@ -18,7 +18,7 @@ typedef struct {
+ 	char latest[64];	   // latest upstream release tag, from the <id>.latest cache ("" = unknown)
+ 	int size_mb;
+ 	char installed[64]; // "" = not installed, else the installed release tag
+-	char done_msg[128]; // optional: install-success subtitle override, for
++	char done_msg[256]; // optional: install-success subtitle override, for
+ 						// entries whose payload doesn't land in the default
+ 						// category folder (e.g. an emulator pak in Emus/<plat>/, not
+ 						// Tools/, so "Find it in Tools." would mislead)
 diff --git a/workspace/all/gametime/Makefile b/workspace/all/gametime/Makefile
 index 25363ba..49a7b66 100644
 --- a/workspace/all/gametime/Makefile
@@ -8920,6 +9028,21 @@ index 299d2ea..8b5ff72 100644
                  ../common/wget_fetch.c ../common/net_cache.c ../common/tz_country.c ../../$(PLATFORM)/platform/platform.c \
                  ../include/parson/parson.c include/yxml/yxml.c ../include/mbedtls_entropy_alt.c ../common/ui/ui_image.c $(MBEDTLS_SRC)
  OPUS_OBJ_DIR = opus_obj
+diff --git a/workspace/all/musicplayer/podcast.c b/workspace/all/musicplayer/podcast.c
+index 07c0f12..6e25a35 100644
+--- a/workspace/all/musicplayer/podcast.c
++++ b/workspace/all/musicplayer/podcast.c
+@@ -640,6 +640,10 @@ static int podcast_init_internal(bool enable_catalog_and_downloads) {
+ 		charts_country_code[0] = tolower((unsigned char)country[0]);
+ 		charts_country_code[1] = tolower((unsigned char)country[1]);
+ 		charts_country_code[2] = '\0';
++	} else if (access(SHARED_USERDATA_PATH "/lang-en", F_OK) != 0) {
++		// NX Redux RU: the clock's zone did not name a country (UTC by
++		// default), so the charts follow the interface language: Russian.
++		strcpy(charts_country_code, "ru");
+ 	} else {
+ 		const char* lang = getenv("LANG");
+ 		if (lang && strlen(lang) >= 5 && lang[2] == '_') {
 diff --git a/workspace/all/musicplayer/ui_podcast.c b/workspace/all/musicplayer/ui_podcast.c
 index c63905b..a1a2473 100644
 --- a/workspace/all/musicplayer/ui_podcast.c
