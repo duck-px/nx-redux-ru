@@ -1,3 +1,17 @@
+diff --git a/Makefile b/Makefile
+index bc29e47..5a3259a 100644
+--- a/Makefile
++++ b/Makefile
+@@ -178,6 +178,9 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+ 	cp ./workspace/all/extras/build/$(PLATFORM)/extras.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/
+ 	cp ./workspace/all/cheatdb/build/$(PLATFORM)/cheatdb.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/catalog/cheatdb/pak/
+ 
++	# File Transfer (NX Redux RU): browser upload + LocalSend receiver
++	cp ./workspace/all/filedrop/build/$(PLATFORM)/filedrop.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/File\ Transfer.pak/
++
+ 	# Netplay pre-launch wizard (run bare off PATH by netplay-prelaunch.sh and the
+ 	# DC/N64 netplay helpers);
+ 	# gated here, not with the other SYSTEM bin copies, because it is only built
 diff --git a/licenses/inter.txt b/licenses/inter.txt
 new file mode 100644
 index 0000000..4977c94
@@ -394,10 +408,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..e743e54
+index 0000000..2b9f5bd
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1456 @@
+@@ -0,0 +1,1457 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1854,6 +1868,7 @@ index 0000000..e743e54
 +disabled	выкл
 +true	да
 +false	нет
++File Transfer	Передача файлов
 diff --git a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json b/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
 index 2646ac9..8b77fd2 100644
 --- a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
@@ -2841,6 +2856,58 @@ YD~9gydEs_7sR00hjg`G+g}FEGKeh!s=l}o!
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_transfer.png b/skeleton/SYSTEM/res/menu/menu_icon_transfer.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..76b3041a538bac5a58d39d6577716eb07d1493cc
+GIT binary patch
+literal 2275
+zcmaLZc{J4j8VB&tjKQE$Gboa55lu~~WY3bZCdQhCnM!3Tp`Rtgx3Y(9*<x&2Ci`Ww
+z#>gIKC^aeyVf?ZdCBrYjlkPqD-aqdB<2mPbp7%M=f6sHCXiEzt6#rg+007Fw_%s0k
+z0R1W?4*;NDhu8-I@`=f5J(~dMh3xYsMb@I-TjB<cWXztPFZ$6LD)ruZQz=Pdn(D_1
+zg3~Ya5;7HDglFNhaQpU-Cf8f}h^kM;WbsSm&3kUnwXy><{oPuY$gIHf8<lMPrl-s`
+z@=A-xU#uF+S}UvO&C9P}RboTl7JNK^GKw$P*BoSDgwO61(q*Rujc&xCx;(^ChWW++
+zj%w`LYc5HJZKvM!OS(D=L#j5%;)G$cheLmI|IwJEJ*~MOWa}sdG+i_)s5O_@Z=&yI
+z_Y1zc?SOTuJL7z?+33TK6V-JoTvcr&yVAhO0Te4!_d;&et>GNRxDL3%^}{Jd2fmDe
+ze5dyZGGB9u)WmPV^Y~Bi6i=A<4(JtV#>UksB)Y1R$N0uo!R-enGlAeF7;&7_IgbWL
+zoKrxRtKJ;nl?L9xevp+2j*(WeB=QbA4Kt*M@($bC*|xUax*ig<2}i>eH6&~Vw7Eu*
+z^P7EzE9;u#vkqYGMKIOGx^FfsG}7;<i%+$19lvfdZ%fzOinciP&^XtsN`WQ|$?MI}
+z`(NT8jL6+JVi}7(YI@I>naR%On~MfIDT0#m9Oa)pRXp_9fO3eOLz9Kv{@RfdY5e1r
+zC3P}Dl%9tXad%lt2R-;d%_F`{_-=^?<@9r}u91d4Em0XKxzx@V-658+tU4LR$R}=n
+zLP{#ij@csK+3$E`_Zy|`4mtw6%C6+~-s;h+TyHB(Ix<%~h}qjInAF_qk7F^Hc8((&
+zlv%UrGbq^XK(()An)-wOrfVX7+ArzCdU10UneaU8&6{<21NTUusbg@Z;P}hy8u@~V
+z<+A?jmV$oKUT3p>>1<ye_D?FqUcn}Q^A&7#@r(M!yGdwWwuakAKZmSxIY05<;yW>!
+zs3cbFA;q`Q=Ok_Z@p{P9zFj9LBL`+zgm}a+qbLWRyY3RzRBYXr-w-xH&<7kXrqxzd
+z>}CSPeszh5#f5zk*^eT%RC<^qUHcaVE+;xYFX}x4Db^iLG4$bkBwq}i##$_Qx5;@@
+zoZ!p1HuTR4r&XQv;iIz_1Uj9b8~Y%ohPQ<z2uQuzmhOLuU+UreJuwYou*Vo(_qwCP
+zzI@sya?rl(E($Z4pagx;Fxq0-FSjaX2O7qH$?pIj6mIwYr2Z`%P`I6DNu36??R1~?
+zzhtfez1tqgXgdh6o%|k7!cFW5u5+Dm4B74O<8{j8y}_P~1oOOaH<}{`F^57@?;A@Z
+zmV*Ye)g9YxfyR>W3fH2SLDy5A-sr_L^j-e%-hc_KcL*zs_VTYsLUHYwigu92H%^PX
+zyTfa?;IUdqv4-)-jbzW~yY}iKmm*)+7sCSz@E1a`^+?^dvUQ>o=OQuj;2fg1;sdt`
+zz49M9x~BTYDdF9Qz;vDmr9s-65GNdURxmGgTGP>;tD!Jf=TqcMuWqakTuK>LG?A12
+z)W!7y6{#pQb`3j|+1SliRuY--7#X0X_lonCNCQkVz3@k~^e_e*LjKoT_&*opcjUNx
+zkvZCey=y0{TpHW!U1&X@5xR-fCgAYqO%z+LJwo*Fz5;|YB@UYY2;f#ncb!jbARok5
+zn8eK8%)bJg?U|-t(t0+<Y%`V187h|Op+)nWm2Lz(6Y~ZxSUh{G*+|Ni4RrxWVFAo(
+zwRaTmT#4?>Gg?#Y`Sh-w@UzzoNyKslQ#^iJociIV?Qp^BVW5xpo?7uEP(BabQy`_b
+z)(nv~LXG=L=Z>UZ6xNWWvno1q@{q)pA77^!_S)>Fl&f%2xNijc692jb#-vzF#-_ZK
+zuiS#v`+iIYS={9jRx)=I=4tex@;zdlOH8ktCLlLBwR94&dRM2vDY(N&;whZo<mO65
+zmDh4mpEu)*<Ojs~v1n)KhXi>@qG}>tNLj4;gx(nO`f>MXV7zy*<T89jOgoDsZGu#c
+z+FcBnSpUdXKQtW}x?dg|8_Iu$g&rmaxUrpyG|*cygityUJom)o80DMK<X~4*ChfF?
+zJ>y~s^3dDa%|>;%kO8{V*#<d73JIQm)-NJEeIogVEtO(p4pyQ=x-9w!O9M`+u43h(
+zoB2*p!!9)m3ek_#E<7(w>_I4<@k&$jz>(nI1*vA~9Sh>^h;fT+X-XOIufUCsRCpP8
+zWVTWb!KsJ>m148>;e{GxLh2}v=u^i;Bv70(0(bugbLQNrj*#wtLX$7GmC0uY|71Lk
+znTb(IP6v~}^g>Zy8P*{*hjH`YILzB~w#3Y#W5L4;ID4?J?Alo07pCSfonvAerzll~
+zFuhj&cz`8$c;-7z7&fvV3b3^04*vryD~AhysxGfI+`PqizmZ&y)GfWP2-Q7aA=|zG
+ze7hCCe6665)@y@z8C~!&1O^mAHPwiM`)J6BQ61LD?x;>O*M7Cff1}I6(fNDa^PyR*
+z8%{n0jlmJCRBPi~Et_z9&^dIeEY)_kjI_vUi<1o4*(iy|CNdK<?>%{FbOMpv-B8KB
+ztOB7_@^ATak0~2yrlV?k=u98)=~SNkC*0aL25(P_Mb4c@j3!J9E6$WT`w>1V>KZWY
+z-VRKP{OOA4Inw^JTh>`pb4v)YVc6_SwrCyWa9V=Z9a^y7!)EmoG%O{LQwgg=(|di2
+zjuLw=b=Ppd!9eTdk}xV{!Cj^{^R{o)(A=fe;tVW-Sbxw6uIB6*{vbveVkEw9zl>=9
+z1CN{02<CT}52YRfhV7iPSiku#vBX*#Xri{t1LLr%EGN{2Z<4=y2H=VATHK;2;{SdI
+d{<-y=JLBcz`h@t6Y5)Mh#L(h&g}&?EzX3jIEKUFb
+
+literal 0
+HcmV?d00001
+
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
 index 913a58d..35a1e84 100755
 --- a/skeleton/SYSTEM/tg5040/paks/Emus/32X.pak/options.sh
@@ -3677,6 +3744,18 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/File Transfer.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/File Transfer.pak/launch.sh
+new file mode 100755
+index 0000000..0331fac
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/File Transfer.pak/launch.sh	
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# File Transfer (NX Redux RU): receive files from a browser or LocalSend.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++export HOME=/mnt/SDCARD
++./filedrop.elf > "$LOGS_PATH/file-transfer.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
 index 0000000..97a46ab
@@ -5278,6 +5357,18 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/File Transfer.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/File Transfer.pak/launch.sh
+new file mode 100755
+index 0000000..0331fac
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/File Transfer.pak/launch.sh	
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# File Transfer (NX Redux RU): receive files from a browser or LocalSend.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++export HOME=/mnt/SDCARD
++./filedrop.elf > "$LOGS_PATH/file-transfer.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
 index 0000000..97a46ab
@@ -6043,6 +6134,26 @@ index 0000000..44eff4c
 +sync
 +echo "@100 Готово"
 +exit 0
+diff --git a/workspace/Makefile b/workspace/Makefile
+index a7d766c..a4b794a 100644
+--- a/workspace/Makefile
++++ b/workspace/Makefile
+@@ -56,6 +56,7 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+ 	cd ./all/emu-options/ && make
+ 	cd ./all/extras/ && make
+ 	cd ./all/cheatdb/ && make
++	cd ./all/filedrop/ && make
+ 	cd ./all/osdctl/ && make
+ 	cd ./all/osdmusic/ && make
+ 	cd ./all/osdwait/ && make
+@@ -115,6 +116,7 @@ endif
+ 	cd ./all/emu-options/ && make clean
+ 	cd ./all/extras/ && make clean
+ 	cd ./all/cheatdb/ && make clean
++	cd ./all/filedrop/ && make clean
+ 	cd ./all/osdctl/ && make clean
+ 	cd ./all/osdmusic/ && make clean
+ 	cd ./all/osdwait/ && make clean
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
 index e5913f0..0539aa2 100644
 --- a/workspace/all/cheatdb/Makefile
@@ -6796,10 +6907,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..d9df8c5
+index 0000000..e69c32a
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1593 @@
+@@ -0,0 +1,1594 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -7238,6 +7349,7 @@ index 0000000..d9df8c5
 +	{"Fetching account info...", "Получение данных аккаунта..."},
 +	{"Fetching achievement data", "Загрузка данных достижений"},
 +	{"Fetching release info...", "Получение данных о версии..."},
++	{"File Transfer", "Передача файлов"},
 +	{"File deleted", "Файл удалён"},
 +	{"File renamed", "Файл переименован"},
 +	{"Files", "Файлы"},
@@ -8393,6 +8505,27 @@ index 0000000..d9df8c5
 +	{"%d ms (~%d fps)", "{1} мс (~{2} кадр/с)"},
 +	{"%s | %s", "{1} | {2}"},
 +};
+diff --git a/workspace/all/common/ui/ui_downloadprogress.c b/workspace/all/common/ui/ui_downloadprogress.c
+index 9cb23a6..db3bede 100644
+--- a/workspace/all/common/ui/ui_downloadprogress.c
++++ b/workspace/all/common/ui/ui_downloadprogress.c
+@@ -13,11 +13,13 @@
+ static void drawCentredLine(SDL_Surface* screen, TTF_Font* f, const char* text, SDL_Color color, int y, int max_w) {
+ 	if (!f || !text || !text[0])
+ 		return;
+-	// GFX_truncateText's output is never longer than its input (it cuts on code points, then appends "...")
+-	char* buf = malloc(strlen(text) + 1);
++	// GFX_truncateText translates first, and a Russian line is up to ~3x the English bytes:
++	// size the buffer for the translation, not the source, or "Rebooting..." comes out cut.
++	size_t cap = strlen(text) * 4 + 512;
++	char* buf = malloc(cap);
+ 	if (!buf)
+ 		return;
+-	GFX_truncateText(f, text, buf, strlen(text) + 1, max_w, 0);
++	GFX_truncateText(f, text, buf, cap, max_w, 0);
+ 	SDL_Surface* s = GFX_renderText(f, buf, color);
+ 	free(buf);
+ 	if (s) {
 diff --git a/workspace/all/common/ui/ui_font.c b/workspace/all/common/ui/ui_font.c
 index a9e1735..d78bdaa 100644
 --- a/workspace/all/common/ui/ui_font.c
@@ -8704,6 +8837,1794 @@ index 86570fe..3c6674f 100644
  						// entries whose payload doesn't land in the default
  						// category folder (e.g. an emulator pak in Emus/<plat>/, not
  						// Tools/, so "Find it in Tools." would mislead)
+diff --git a/workspace/all/filedrop/Makefile b/workspace/all/filedrop/Makefile
+new file mode 100644
+index 0000000..a5cff05
+--- /dev/null
++++ b/workspace/all/filedrop/Makefile
+@@ -0,0 +1,34 @@
++###########################################################
++ifeq (,$(PLATFORM))
++PLATFORM=$(UNION_PLATFORM)
++endif
++ifeq (,$(PLATFORM))
++	$(error please specify PLATFORM, eg. PLATFORM=trimui make)
++endif
++ifeq (,$(CROSS_COMPILE))
++	$(error missing CROSS_COMPILE for this toolchain)
++endif
++###########################################################
++include ../../$(PLATFORM)/platform/Makefile.env
++SDL?=SDL
++###########################################################
++TARGET = filedrop
++INCDIR = -I. -I../common/ -I../include -I../../$(PLATFORM)/platform/
++include ../common/ui/ui.mk
++SOURCE = filedrop.c fd_server.c fd_qr.c ../include/parson/parson.c \
++         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
++         ../common/config.c ../common/scaler.c ../common/wifi.c \
++         ../common/wget_fetch.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
++         ../../$(PLATFORM)/platform/platform.c
++
++CC = $(CROSS_COMPILE)gcc
++CFLAGS  += $(OPT)
++CFLAGS  += $(INCDIR) -I../../$(PLATFORM)/libmsettings -DPLATFORM=\"$(PLATFORM)\" -std=gnu99
++LDFLAGS	 += -L../../$(PLATFORM)/libmsettings -lmsettings -lSDL2_image -lSDL2_ttf -lm -ldl -lz -lpthread
++PRODUCT= build/$(PLATFORM)/$(TARGET).elf
++
++all:
++	mkdir -p build/$(PLATFORM)
++	$(CC) $(SOURCE) -o $(PRODUCT) $(CFLAGS) $(LDFLAGS)
++clean:
++	rm -rf build/
+diff --git a/workspace/all/filedrop/fd_page.h b/workspace/all/filedrop/fd_page.h
+new file mode 100644
+index 0000000..b8d8e83
+--- /dev/null
++++ b/workspace/all/filedrop/fd_page.h
+@@ -0,0 +1,125 @@
++// Generated from page.html by gen_page.py. Do not edit.
++#ifndef FD_PAGE_H
++#define FD_PAGE_H
++static const char FD_PAGE_HTML[] =
++	"<!DOCTYPE html>\n"
++	"<html lang=\"ru\">\n"
++	"<head>\n"
++	"<meta charset=\"utf-8\">\n"
++	"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
++	"<title>\320\237\320\265\321\200\320\265\320\264\320\260\321\207\320\260 \321\204\320\260\320\271\320\273\320\276\320\262 \302\267 Brick Pro</title>\n"
++	"<style>\n"
++	":root{--bg:#0f1117;--card:#181b24;--line:#262a36;--text:#e8eaf0;--mute:#8a90a2;--acc:#4f8cff;--bad:#ff5d5d;--ok:#3ccf8e}\n"
++	"*{box-sizing:border-box}\n"
++	"body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\n"
++	"header{position:sticky;top:0;z-index:2;background:rgba(15,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}\n"
++	".wrap{max-width:860px;margin:0 auto;padding:14px 16px}\n"
++	"h1{font-size:18px;margin:0 0 2px}\n"
++	".sub{color:var(--mute);font-size:13px}\n"
++	".bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}\n"
++	".bar i{display:block;height:100%;background:var(--acc);width:0}\n"
++	".chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}\n"
++	".chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}\n"
++	".chip.on{border-color:var(--acc);color:#fff;background:#1e2a44}\n"
++	".crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:14px 0 10px;color:var(--mute)}\n"
++	".crumbs a{color:var(--text);text-decoration:none;cursor:pointer}\n"
++	".crumbs a:hover{color:var(--acc)}\n"
++	".tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}\n"
++	".btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line)}\n"
++	".btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}\n"
++	"#drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);margin-bottom:12px}\n"
++	"#drop.hot{border-color:var(--acc);color:var(--text);background:#141c2e}\n"
++	"ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}\n"
++	"li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}\n"
++	"li:first-child{border-top:0}\n"
++	"li .ic{width:22px;text-align:center;flex:none}\n"
++	"li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"
++	"li.d .nm{cursor:pointer;font-weight:600}\n"
++	"li .sz{color:var(--mute);font-size:13px;flex:none}\n"
++	"li .act{display:flex;gap:4px;flex:none}\n"
++	"li .act button,li .act a{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px;padding:4px 6px;text-decoration:none}\n"
++	"li .act button:hover{color:var(--bad)}li .act a:hover{color:var(--acc)}\n"
++	".empty{padding:26px;text-align:center;color:var(--mute)}\n"
++	"#queue{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}\n"
++	"#queue .row{display:flex;justify-content:space-between;gap:10px;font-size:14px}\n"
++	"#queue .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"
++	"#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#222838;border:1px solid var(--line);padding:8px 14px;border-radius:10px;display:none;z-index:5}\n"
++	"</style>\n"
++	"</head>\n"
++	"<body>\n"
++	"<header><div class=\"wrap\">\n"
++	"  <h1>\360\237\216\256 \320\237\320\265\321\200\320\265\320\264\320\260\321\207\320\260 \321\204\320\260\320\271\320\273\320\276\320\262</h1>\n"
++	"  <div class=\"sub\" id=\"space\">\320\232\320\260\321\200\321\202\320\260 \320\277\320\260\320\274\321\217\321\202\320\270</div>\n"
++	"  <div class=\"bar\"><i id=\"spacebar\"></i></div>\n"
++	"  <div class=\"chips\" id=\"chips\"></div>\n"
++	"</div></header>\n"
++	"<main class=\"wrap\">\n"
++	"  <div class=\"crumbs\" id=\"crumbs\"></div>\n"
++	"  <div class=\"tools\">\n"
++	"    <button class=\"btn main\" onclick=\"pick.click()\">\342\254\206 \320\227\320\260\320\263\321\200\321\203\320\267\320\270\321\202\321\214 \321\204\320\260\320\271\320\273\321\213</button>\n"
++	"    <button class=\"btn\" onclick=\"newFolder()\">\357\274\213 \320\237\320\260\320\277\320\272\320\260</button>\n"
++	"    <input type=\"file\" id=\"pick\" multiple hidden>\n"
++	"  </div>\n"
++	"  <div id=\"drop\">\320\237\320\265\321\200\320\265\321\202\320\260\321\211\320\270\321\202\320\265 \321\204\320\260\320\271\320\273\321\213 \321\201\321\216\320\264\320\260 \342\200\224 \320\276\320\275\320\270 \320\277\320\276\320\277\320\260\320\264\321\203\321\202 \320\262 \320\276\321\202\320\272\321\200\321\213\321\202\321\203\321\216 \320\277\320\260\320\277\320\272\321\203</div>\n"
++	"  <ul id=\"list\"><li class=\"empty\">\320\227\320\260\320\263\321\200\321\203\320\267\320\272\320\260\342\200\246</li></ul>\n"
++	"</main>\n"
++	"<div id=\"queue\"><div class=\"row\"><span id=\"qname\"></span><span id=\"qpct\"></span></div><div class=\"bar\"><i id=\"qbar\"></i></div><div class=\"sub\" id=\"qleft\"></div></div>\n"
++	"<div id=\"toast\"></div>\n"
++	"<script>\n"
++	"const SHORT=[[\"\320\230\320\263\321\200\321\213\",\"Roms\"],[\"BIOS\",\"Bios\"],[\"\320\234\321\203\320\267\321\213\320\272\320\260\",\"Music\"],[\"\320\222\320\270\320\264\320\265\320\276\",\"Videos\"],[\"\320\232\320\260\321\200\321\202\320\270\320\275\320\272\320\270\",\"Images\"],[\"\320\232\320\275\320\270\320\263\320\270\",\"Books\"],[\"\320\227\320\260\320\263\321\200\321\203\320\267\320\272\320\270\",\"Downloads\"],[\"\320\222\321\201\321\217 \320\272\320\260\321\200\321\202\320\260\",\"\"]];\n"
++	"let cur=\"\";\n"
++	"const $=id=>document.getElementById(id);\n"
++	"function fmt(b){const u=[\"\320\221\",\"\320\232\320\221\",\"\320\234\320\221\",\"\320\223\320\221\",\"\320\242\320\221\"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i?b.toFixed(b<10?1:0):b)+\" \"+u[i]}\n"
++	"function toast(t){const e=$(\"toast\");e.textContent=t;e.style.display=\"block\";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display=\"none\",2600)}\n"
++	"function q(o){return Object.entries(o).map(([k,v])=>k+\"=\"+encodeURIComponent(v)).join(\"&\")}\n"
++	"function esc(s){return s.replace(/[&<>\"]/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c]))}\n"
++	"function icon(n){const e=n.split(\".\").pop().toLowerCase();\n"
++	" if([\"mp3\",\"flac\",\"ogg\",\"m4a\",\"wav\",\"aac\",\"opus\"].includes(e))return\"\360\237\216\265\";\n"
++	" if([\"mp4\",\"mkv\",\"avi\",\"mov\",\"webm\",\"m4v\"].includes(e))return\"\360\237\216\254\";\n"
++	" if([\"jpg\",\"jpeg\",\"png\",\"gif\",\"webp\",\"bmp\"].includes(e))return\"\360\237\226\274\";\n"
++	" if([\"fb2\",\"epub\",\"txt\",\"pdf\",\"mobi\"].includes(e))return\"\360\237\223\226\";\n"
++	" if([\"zip\",\"7z\",\"rar\"].includes(e))return\"\360\237\227\234\";return\"\360\237\216\256\"}\n"
++	"function chips(){$(\"chips\").innerHTML=SHORT.map(([t,p])=>`<button class=\"chip${(cur===p||(p&&cur.startsWith(p+\"/\")))?\" on\":\"\"}\" data-p=\"${p}\">${t}</button>`).join(\"\");\n"
++	" document.querySelectorAll(\".chip\").forEach(b=>b.onclick=()=>go(b.dataset.p))}\n"
++	"async function go(p){cur=p;chips();\n"
++	" const parts=p?p.split(\"/\"):[];let acc=\"\";\n"
++	" $(\"crumbs\").innerHTML=`<a data-p=\"\">\320\232\320\260\321\200\321\202\320\260</a>`+parts.map(x=>{acc+=(acc?\"/\":\"\")+x;return ` \342\200\272 <a data-p=\"${esc(acc)}\">${esc(x)}</a>`}).join(\"\");\n"
++	" document.querySelectorAll(\".crumbs a\").forEach(a=>a.onclick=()=>go(a.dataset.p));\n"
++	" let r;try{r=await fetch(\"/api/list?\"+q({path:p}))}catch(e){$(\"list\").innerHTML='<li class=\"empty\">\320\237\321\200\320\270\321\201\321\202\320\260\320\262\320\272\320\260 \320\275\320\265 \320\276\321\202\320\262\320\265\321\207\320\260\320\265\321\202. \320\237\321\200\320\270\320\273\320\276\320\266\320\265\320\275\320\270\320\265 \302\253\320\237\320\265\321\200\320\265\320\264\320\260\321\207\320\260 \321\204\320\260\320\271\320\273\320\276\320\262\302\273 \320\276\321\202\320\272\321\200\321\213\321\202\320\276?</li>';return}\n"
++	" if(r.status==404){ if(p){ $(\"list\").innerHTML='<li class=\"empty\">\320\242\320\260\320\272\320\276\320\271 \320\277\320\260\320\277\320\272\320\270 \320\277\320\276\320\272\320\260 \320\275\320\265\321\202 \342\200\224 \320\267\320\260\320\263\321\200\321\203\320\267\320\270\321\202\320\265 \321\204\320\260\320\271\320\273\321\213, \320\270 \320\276\320\275\320\260 \320\277\320\276\321\217\320\262\320\270\321\202\321\201\321\217</li>'; } return }\n"
++	" const j=await r.json();\n"
++	" if(j.total){$(\"space\").textContent=`\320\241\320\262\320\276\320\261\320\276\320\264\320\275\320\276 ${fmt(j.free)} \320\270\320\267 ${fmt(j.total)}`;$(\"spacebar\").style.width=(100-j.free*100/j.total)+\"%\"}\n"
++	" if(!j.items.length){$(\"list\").innerHTML='<li class=\"empty\">\320\237\320\260\320\277\320\272\320\260 \320\277\321\203\321\201\321\202\320\260</li>';return}\n"
++	" $(\"list\").innerHTML=j.items.map(i=>i.dir\n"
++	"  ?`<li class=\"d\"><span class=\"ic\">\360\237\223\201</span><span class=\"nm\" data-n=\"${esc(i.name)}\">${esc(i.name)}</span><span class=\"act\"><button title=\"\320\243\320\264\320\260\320\273\320\270\321\202\321\214 \320\277\321\203\321\201\321\202\321\203\321\216 \320\277\320\260\320\277\320\272\321\203\" data-del=\"${esc(i.name)}\">\342\234\225</button></span></li>`\n"
++	"  :`<li><span class=\"ic\">${icon(i.name)}</span><span class=\"nm\">${esc(i.name)}</span><span class=\"sz\">${fmt(i.size)}</span><span class=\"act\"><a title=\"\320\241\320\272\320\260\321\207\320\260\321\202\321\214\" href=\"/api/download?${q({path:p,name:i.name})}\">\342\254\207</a><button title=\"\320\243\320\264\320\260\320\273\320\270\321\202\321\214\" data-del=\"${esc(i.name)}\">\342\234\225</button></span></li>`).join(\"\");\n"
++	" document.querySelectorAll(\"li.d .nm\").forEach(e=>e.onclick=()=>go((p?p+\"/\":\"\")+e.dataset.n));\n"
++	" document.querySelectorAll(\"[data-del]\").forEach(b=>b.onclick=()=>del(b.dataset.del))}\n"
++	"async function del(n){if(!confirm(`\320\243\320\264\320\260\320\273\320\270\321\202\321\214 \302\253${n}\302\273?`))return;\n"
++	" const r=await fetch(\"/api/delete?\"+q({path:cur,name:n}),{method:\"POST\"});\n"
++	" if(r.ok)toast(\"\320\243\320\264\320\260\320\273\320\265\320\275\320\276\");else{const j=await r.json().catch(()=>({}));toast(j.error==\"notempty\"?\"\320\237\320\260\320\277\320\272\320\260 \320\275\320\265 \320\277\321\203\321\201\321\202\320\260\321\217 \342\200\224 \321\201\320\275\320\260\321\207\320\260\320\273\320\260 \321\203\320\264\320\260\320\273\320\270\321\202\320\265 \321\204\320\260\320\271\320\273\321\213 \320\262\320\275\321\203\321\202\321\200\320\270\":\"\320\235\320\265 \320\277\320\276\320\273\321\203\321\207\320\270\320\273\320\276\321\201\321\214 \321\203\320\264\320\260\320\273\320\270\321\202\321\214\")}\n"
++	" go(cur)}\n"
++	"async function newFolder(){const n=prompt(\"\320\235\320\260\320\267\320\262\320\260\320\275\320\270\320\265 \320\275\320\276\320\262\320\276\320\271 \320\277\320\260\320\277\320\272\320\270\");if(!n)return;\n"
++	" const r=await fetch(\"/api/mkdir?\"+q({path:cur,name:n.trim()}),{method:\"POST\"});\n"
++	" if(r.ok)go(cur);else toast(\"\320\235\320\265 \320\277\320\276\320\273\321\203\321\207\320\270\320\273\320\276\321\201\321\214 \321\201\320\276\320\267\320\264\320\260\321\202\321\214 \320\277\320\260\320\277\320\272\321\203\")}\n"
++	"let queue=[],busy=false,doneN=0;\n"
++	"function upload(files){if(!cur){toast(\"\320\236\321\202\320\272\321\200\320\276\320\271\321\202\320\265 \320\277\320\260\320\277\320\272\321\203, \320\272\321\203\320\264\320\260 \320\277\320\276\320\273\320\276\320\266\320\270\321\202\321\214 \321\204\320\260\320\271\320\273\321\213\");return}\n"
++	" for(const f of files)queue.push({f,dir:cur});if(!busy)next()}\n"
++	"function next(){const it=queue.shift();if(!it){busy=false;$(\"queue\").style.display=\"none\";toast(`\320\223\320\276\321\202\320\276\320\262\320\276: ${doneN} ${doneN%10==1&&doneN%100!=11?\"\321\204\320\260\320\271\320\273\":(doneN%10>=2&&doneN%10<=4&&(doneN%100<10||doneN%100>=20))?\"\321\204\320\260\320\271\320\273\320\260\":\"\321\204\320\260\320\271\320\273\320\276\320\262\"}`);doneN=0;go(cur);return}\n"
++	" busy=true;$(\"queue\").style.display=\"block\";$(\"qname\").textContent=it.f.name;$(\"qleft\").textContent=queue.length?`\320\265\321\211\321\221 \320\262 \320\276\321\207\320\265\321\200\320\265\320\264\320\270: ${queue.length}`:\"\";\n"
++	" const x=new XMLHttpRequest();x.open(\"PUT\",\"/api/upload?\"+q({path:it.dir,name:it.f.name}));\n"
++	" const t0=Date.now();\n"
++	" x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=e.loaded*100/e.total;$(\"qbar\").style.width=p+\"%\";const s=e.loaded/Math.max(1,(Date.now()-t0)/1000);$(\"qpct\").textContent=`${p.toFixed(0)}% \302\267 ${fmt(s)}/\321\201`};\n"
++	" x.onload=()=>{if(x.status==200)doneN++;else toast(x.status==413?\"\320\235\320\265 \321\205\320\262\320\260\321\202\320\260\320\265\321\202 \320\274\320\265\321\201\321\202\320\260 \320\275\320\260 \320\272\320\260\321\200\321\202\320\265\":\"\320\236\321\210\320\270\320\261\320\272\320\260 \320\277\321\200\320\270 \320\267\320\260\320\263\321\200\321\203\320\267\320\272\320\265 \"+it.f.name);next()};\n"
++	" x.onerror=()=>{toast(\"\320\241\320\262\321\217\320\267\321\214 \320\277\321\200\320\265\321\200\320\262\320\260\320\273\320\260\321\201\321\214\");next()};x.send(it.f)}\n"
++	"$(\"pick\").onchange=e=>{upload(e.target.files);e.target.value=\"\"};\n"
++	"const d=$(\"drop\");[\"dragenter\",\"dragover\"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();d.classList.add(\"hot\")}));\n"
++	"[\"dragleave\",\"drop\"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==\"drop\"||e.target===d)d.classList.remove(\"hot\")}));\n"
++	"document.addEventListener(\"drop\",e=>{if(e.dataTransfer.files.length)upload(e.dataTransfer.files)});\n"
++	"go(\"Roms\");\n"
++	"</script>\n"
++	"</body>\n"
++	"</html>\n"
++	"\n"
++;
++#endif
+diff --git a/workspace/all/filedrop/fd_qr.c b/workspace/all/filedrop/fd_qr.c
+new file mode 100644
+index 0000000..7352376
+--- /dev/null
++++ b/workspace/all/filedrop/fd_qr.c
+@@ -0,0 +1,248 @@
++// Tiny QR Code encoder (ISO/IEC 18004): byte mode, ECC level M, versions 1-3.
++// Each of these versions is a single Reed-Solomon block, which keeps it small.
++#include "fd_qr.h"
++#include <string.h>
++
++static const int DATA_CW[4] = {0, 16, 28, 44}; // data codewords, level M
++static const int EC_CW[4] = {0, 10, 16, 26};   // error correction codewords
++
++static unsigned char gexp[512], glog[256];
++static void gf_init(void) {
++	int x = 1;
++	for (int i = 0; i < 255; i++) {
++		gexp[i] = (unsigned char)x;
++		glog[x] = (unsigned char)i;
++		x <<= 1;
++		if (x & 0x100)
++			x ^= 0x11D;
++	}
++	for (int i = 255; i < 512; i++)
++		gexp[i] = gexp[i - 255];
++}
++static unsigned char gmul(unsigned char a, unsigned char b) {
++	return (a && b) ? gexp[glog[a] + glog[b]] : 0;
++}
++
++static void rs_ecc(const unsigned char* data, int n, int ec, unsigned char* out) {
++	unsigned char gen[32] = {0};
++	gen[0] = 1; // generator polynomial, highest degree first after build
++	int glen = 1;
++	for (int i = 0; i < ec; i++) {
++		// multiply by (x - a^i)
++		unsigned char next[32] = {0};
++		for (int j = 0; j < glen; j++) {
++			next[j] ^= gen[j];
++			next[j + 1] ^= gmul(gen[j], gexp[i]);
++		}
++		glen++;
++		memcpy(gen, next, sizeof(gen));
++	}
++	unsigned char rem[32] = {0};
++	for (int i = 0; i < n; i++) {
++		unsigned char f = data[i] ^ rem[0];
++		memmove(rem, rem + 1, ec - 1);
++		rem[ec - 1] = 0;
++		for (int j = 0; j < ec; j++)
++			rem[j] ^= gmul(gen[j + 1], f);
++	}
++	memcpy(out, rem, ec);
++}
++
++static unsigned char fn[FD_QR_MAX][FD_QR_MAX]; // function-pattern modules
++
++static void setf(FdQr* q, int x, int y, int dark) {
++	q->m[y][x] = (unsigned char)dark;
++	fn[y][x] = 1;
++}
++static void finder(FdQr* q, int cx, int cy) {
++	for (int dy = -4; dy <= 4; dy++)
++		for (int dx = -4; dx <= 4; dx++) {
++			int x = cx + dx, y = cy + dy;
++			if (x < 0 || y < 0 || x >= q->size || y >= q->size)
++				continue;
++			int d = dx < 0 ? -dx : dx;
++			int e = dy < 0 ? -dy : dy;
++			int dist = d > e ? d : e;
++			setf(q, x, y, dist != 2 && dist != 4);
++		}
++}
++static void alignment(FdQr* q, int cx, int cy) {
++	for (int dy = -2; dy <= 2; dy++)
++		for (int dx = -2; dx <= 2; dx++) {
++			int d = dx < 0 ? -dx : dx;
++			int e = dy < 0 ? -dy : dy;
++			int dist = d > e ? d : e;
++			setf(q, cx + dx, cy + dy, dist != 1);
++		}
++}
++static int mask_bit(int mask, int x, int y) {
++	switch (mask) {
++	case 0: return (x + y) % 2 == 0;
++	case 1: return y % 2 == 0;
++	case 2: return x % 3 == 0;
++	case 3: return (x + y) % 3 == 0;
++	case 4: return (x / 3 + y / 2) % 2 == 0;
++	case 5: return x * y % 2 + x * y % 3 == 0;
++	case 6: return (x * y % 2 + x * y % 3) % 2 == 0;
++	default: return ((x + y) % 2 + x * y % 3) % 2 == 0;
++	}
++}
++static void format_bits(FdQr* q, int mask) {
++	int data = (0 << 3) | mask; // level M = 00
++	int rem = data;
++	for (int i = 0; i < 10; i++)
++		rem = (rem << 1) ^ ((rem >> 9) * 0x537);
++	int bits = ((data << 10) | rem) ^ 0x5412;
++	int n = q->size;
++	for (int i = 0; i <= 5; i++)
++		setf(q, 8, i, (bits >> i) & 1);
++	setf(q, 8, 7, (bits >> 6) & 1);
++	setf(q, 8, 8, (bits >> 7) & 1);
++	setf(q, 7, 8, (bits >> 8) & 1);
++	for (int i = 9; i < 15; i++)
++		setf(q, 14 - i, 8, (bits >> i) & 1);
++	for (int i = 0; i < 8; i++)
++		setf(q, n - 1 - i, 8, (bits >> i) & 1);
++	for (int i = 8; i < 15; i++)
++		setf(q, 8, n - 15 + i, (bits >> i) & 1);
++	setf(q, 8, n - 8, 1); // dark module
++}
++static long penalty(const FdQr* q) {
++	int n = q->size;
++	long p = 0;
++	for (int pass = 0; pass < 2; pass++)
++		for (int a = 0; a < n; a++) {
++			int run = 1;
++			for (int b = 1; b < n; b++) {
++				int c = pass ? q->m[b][a] : q->m[a][b];
++				int d = pass ? q->m[b - 1][a] : q->m[a][b - 1];
++				if (c == d) {
++					run++;
++					if (run == 5)
++						p += 3;
++					else if (run > 5)
++						p++;
++				} else
++					run = 1;
++			}
++		}
++	for (int y = 0; y < n - 1; y++)
++		for (int x = 0; x < n - 1; x++) {
++			int c = q->m[y][x];
++			if (c == q->m[y][x + 1] && c == q->m[y + 1][x] && c == q->m[y + 1][x + 1])
++				p += 3;
++		}
++	static const unsigned char pat[11] = {1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0};
++	for (int pass = 0; pass < 2; pass++)
++		for (int a = 0; a < n; a++)
++			for (int b = 0; b + 11 <= n; b++) {
++				int f = 1, r = 1;
++				for (int k = 0; k < 11; k++) {
++					int c = pass ? q->m[b + k][a] : q->m[a][b + k];
++					if (c != pat[k])
++						f = 0;
++					if (c != pat[10 - k])
++						r = 0;
++				}
++				p += 40 * (f + r);
++			}
++	int dark = 0;
++	for (int y = 0; y < n; y++)
++		for (int x = 0; x < n; x++)
++			dark += q->m[y][x];
++	int k = (dark * 20 / (n * n)) - 10;
++	if (k < 0)
++		k = -k;
++	p += k * 10;
++	return p;
++}
++
++int FdQr_encode(const char* text, FdQr* out) {
++	static int inited = 0;
++	if (!inited) {
++		gf_init();
++		inited = 1;
++	}
++	int len = (int)strlen(text);
++	int ver = 0;
++	for (int v = 1; v <= 3; v++)
++		if (4 + 8 + len * 8 <= DATA_CW[v] * 8) {
++			ver = v;
++			break;
++		}
++	memset(out, 0, sizeof(*out));
++	if (!ver)
++		return 0;
++	int ndata = DATA_CW[ver], nec = EC_CW[ver];
++	unsigned char cw[70] = {0};
++	int bit = 0;
++#define PUT(val, nb)                                                   \
++	for (int _i = (nb) - 1; _i >= 0; _i--, bit++)                      \
++		if (((val) >> _i) & 1)                                         \
++			cw[bit >> 3] |= (unsigned char)(0x80 >> (bit & 7));
++	PUT(4, 4);
++	PUT(len, 8);
++	for (int i = 0; i < len; i++)
++		PUT((unsigned char)text[i], 8);
++	int term = ndata * 8 - bit;
++	if (term > 4)
++		term = 4;
++	bit += term;
++	bit = (bit + 7) & ~7;
++	for (int i = bit / 8, pad = 0; i < ndata; i++, pad ^= 1)
++		cw[i] = pad ? 0x11 : 0xEC;
++#undef PUT
++	rs_ecc(cw, ndata, nec, cw + ndata);
++	int total = ndata + nec;
++
++	FdQr base;
++	memset(&base, 0, sizeof(base));
++	memset(fn, 0, sizeof(fn));
++	base.size = 17 + 4 * ver;
++	int n = base.size;
++	finder(&base, 3, 3);
++	finder(&base, n - 4, 3);
++	finder(&base, 3, n - 4);
++	for (int i = 8; i < n - 8; i++) {
++		setf(&base, i, 6, i % 2 == 0);
++		setf(&base, 6, i, i % 2 == 0);
++	}
++	if (ver >= 2)
++		alignment(&base, n - 7, n - 7);
++	format_bits(&base, 0); // reserve format areas
++
++	// place data in the zigzag
++	int idx = 0;
++	for (int right = n - 1; right >= 1; right -= 2) {
++		if (right == 6)
++			right = 5;
++		for (int vert = 0; vert < n; vert++)
++			for (int j = 0; j < 2; j++) {
++				int x = right - j;
++				int upward = ((right + 1) & 2) == 0;
++				int y = upward ? n - 1 - vert : vert;
++				if (fn[y][x])
++					continue;
++				if (idx < total * 8) {
++					base.m[y][x] = (cw[idx >> 3] >> (7 - (idx & 7))) & 1;
++					idx++;
++				}
++			}
++	}
++
++	long best = -1;
++	for (int mask = 0; mask < 8; mask++) {
++		FdQr t = base;
++		for (int y = 0; y < n; y++)
++			for (int x = 0; x < n; x++)
++				if (!fn[y][x] && mask_bit(mask, x, y))
++					t.m[y][x] ^= 1;
++		format_bits(&t, mask);
++		long p = penalty(&t);
++		if (best < 0 || p < best) {
++			best = p;
++			*out = t;
++		}
++	}
++	return 1;
++}
+diff --git a/workspace/all/filedrop/fd_qr.h b/workspace/all/filedrop/fd_qr.h
+new file mode 100644
+index 0000000..f14000d
+--- /dev/null
++++ b/workspace/all/filedrop/fd_qr.h
+@@ -0,0 +1,11 @@
++#ifndef FD_QR_H
++#define FD_QR_H
++// Tiny QR Code encoder: byte mode, error correction level M, versions 1-3
++// (up to 42 bytes - a LAN address fits). Written for the File Transfer tool.
++#define FD_QR_MAX 29 // modules per side at version 3
++typedef struct {
++	int size; // modules per side (21, 25 or 29); 0 = text too long
++	unsigned char m[FD_QR_MAX][FD_QR_MAX]; // 1 = dark
++} FdQr;
++int FdQr_encode(const char* text, FdQr* out); // 1 on success
++#endif
+diff --git a/workspace/all/filedrop/fd_server.c b/workspace/all/filedrop/fd_server.c
+new file mode 100644
+index 0000000..3a28252
+--- /dev/null
++++ b/workspace/all/filedrop/fd_server.c
+@@ -0,0 +1,951 @@
++// File Transfer server. See fd_server.h.
++#define _GNU_SOURCE
++#include "fd_server.h"
++#include "fd_page.h"
++#include "parson/parson.h"
++
++#include <arpa/inet.h>
++#include <ctype.h>
++#include <dirent.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <net/if.h>
++#include <netinet/in.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <sys/socket.h>
++#include <sys/stat.h>
++#include <sys/statvfs.h>
++#include <sys/time.h>
++#include <time.h>
++#include <unistd.h>
++
++#define LS_PORT 53317
++#define LS_GROUP "224.0.0.167"
++#define MAX_CONN 16
++#define HDR_MAX 16384
++#define IO_BUF 65536
++
++static char g_root[512];
++static char g_alias[64];
++static char g_fp[33];
++static FdStatus* g_st;
++static volatile int g_running;
++static int g_web_fd = -1, g_ls_fd = -1, g_udp_fd = -1;
++static pthread_t g_web_thr, g_ls_thr, g_udp_thr;
++static volatile int g_conns;
++static pthread_mutex_t g_conn_lock = PTHREAD_MUTEX_INITIALIZER;
++
++// ---------------------------------------------------------------- helpers
++static int send_all(int fd, const void* buf, size_t n) {
++	const char* p = buf;
++	while (n) {
++		ssize_t w = send(fd, p, n, MSG_NOSIGNAL);
++		if (w < 0) {
++			if (errno == EINTR)
++				continue;
++			return -1;
++		}
++		p += w;
++		n -= (size_t)w;
++	}
++	return 0;
++}
++static void reply(int fd, int code, const char* ctype, const char* body, long len) {
++	const char* msg = code == 200 ? "OK" : code == 204 ? "No Content" : code == 400 ? "Bad Request"
++										: code == 403 ? "Forbidden" : code == 404 ? "Not Found"
++										: code == 409 ? "Conflict" : code == 413 ? "Too Large" : "Error";
++	if (len < 0)
++		len = body ? (long)strlen(body) : 0;
++	char h[512];
++	int hn = snprintf(h, sizeof(h),
++					  "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %ld\r\n"
++					  "Access-Control-Allow-Origin: *\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
++					  code, msg, ctype, len);
++	send_all(fd, h, (size_t)hn);
++	if (len > 0)
++		send_all(fd, body, (size_t)len);
++}
++static void reply_json(int fd, int code, const char* json) { reply(fd, code, "application/json; charset=utf-8", json, -1); }
++static void reply_err(int fd, int code, const char* text) {
++	char b[300];
++	snprintf(b, sizeof(b), "{\"error\":\"%s\"}", text);
++	reply_json(fd, code, b);
++}
++
++static int hexv(int c) {
++	if (c >= '0' && c <= '9') return c - '0';
++	if (c >= 'a' && c <= 'f') return c - 'a' + 10;
++	if (c >= 'A' && c <= 'F') return c - 'A' + 10;
++	return -1;
++}
++static void url_decode(const char* s, size_t n, char* out, size_t out_sz) {
++	size_t j = 0;
++	for (size_t i = 0; i < n && j + 1 < out_sz; i++) {
++		if (s[i] == '%' && i + 2 < n && hexv(s[i + 1]) >= 0 && hexv(s[i + 2]) >= 0) {
++			out[j++] = (char)(hexv(s[i + 1]) * 16 + hexv(s[i + 2]));
++			i += 2;
++		} else if (s[i] == '+')
++			out[j++] = ' ';
++		else
++			out[j++] = s[i];
++	}
++	out[j] = 0;
++}
++// Value of key in a query string ("a=1&b=2"), decoded. 1 if found.
++static int query_get(const char* q, const char* key, char* out, size_t out_sz) {
++	size_t kl = strlen(key);
++	out[0] = 0;
++	while (q && *q) {
++		const char* amp = strchr(q, '&');
++		size_t seg = amp ? (size_t)(amp - q) : strlen(q);
++		if (seg > kl && !strncmp(q, key, kl) && q[kl] == '=') {
++			url_decode(q + kl + 1, seg - kl - 1, out, out_sz);
++			return 1;
++		}
++		if (seg == kl && !strncmp(q, key, kl))
++			return 1;
++		q = amp ? amp + 1 : NULL;
++	}
++	return 0;
++}
++static void json_esc(const char* s, char* out, size_t out_sz) {
++	size_t j = 0;
++	for (; *s && j + 7 < out_sz; s++) {
++		unsigned char c = (unsigned char)*s;
++		if (c == '"' || c == '\\') {
++			out[j++] = '\\';
++			out[j++] = (char)c;
++		} else if (c < 0x20)
++			j += (size_t)snprintf(out + j, out_sz - j, "\\u%04x", c);
++		else
++			out[j++] = (char)c;
++	}
++	out[j] = 0;
++}
++
++// A card path the page may touch: relative, no "..", no empty parts; for a
++// write also no hidden (".") part, so .system and .userdata stay untouched.
++int FdServer_safeRelPath(const char* rel, int for_write) {
++	if (!rel)
++		return 0;
++	if (strstr(rel, "\\"))
++		return 0;
++	const char* p = rel;
++	while (*p == '/')
++		p++;
++	while (*p) {
++		const char* e = strchr(p, '/');
++		size_t n = e ? (size_t)(e - p) : strlen(p);
++		if (n == 0) {
++			p++;
++			continue;
++		}
++		if ((n == 1 && p[0] == '.') || (n == 2 && p[0] == '.' && p[1] == '.'))
++			return 0;
++		if (for_write && p[0] == '.')
++			return 0;
++		p += n;
++		if (*p == '/')
++			p++;
++	}
++	return 1;
++}
++static int safe_name(const char* name) {
++	if (!name || !name[0] || strchr(name, '/') || strchr(name, '\\'))
++		return 0;
++	if (!strcmp(name, ".") || !strcmp(name, "..") || name[0] == '.')
++		return 0;
++	return strlen(name) < 240;
++}
++static void join(char* out, size_t sz, const char* rel, const char* name) {
++	while (rel && *rel == '/')
++		rel++;
++	if (name && name[0])
++		snprintf(out, sz, "%s/%s%s%s", g_root, rel ? rel : "", (rel && rel[0]) ? "/" : "", name);
++	else
++		snprintf(out, sz, "%s/%s", g_root, rel ? rel : "");
++}
++
++static void mkdirs(const char* path) {
++	char tmp[1024];
++	snprintf(tmp, sizeof(tmp), "%s", path);
++	for (char* p = tmp + 1; *p; p++)
++		if (*p == '/') {
++			*p = 0;
++			mkdir(tmp, 0755);
++			*p = '/';
++		}
++	mkdir(tmp, 0755);
++}
++
++// dir/name, or dir/"name (2).ext" when that exists.
++static void unique_path(const char* dir, const char* name, char* out, size_t sz) {
++	snprintf(out, sz, "%s/%s", dir, name);
++	struct stat st;
++	if (stat(out, &st) != 0)
++		return;
++	const char* dot = strrchr(name, '.');
++	int stem = dot && dot != name ? (int)(dot - name) : (int)strlen(name);
++	for (int i = 2; i < 1000; i++) {
++		snprintf(out, sz, "%s/%.*s (%d)%s", dir, stem, name, i, dot && dot != name ? dot : "");
++		if (stat(out, &st) != 0)
++			return;
++	}
++}
++
++static void status_begin(const char* name, long long total) {
++	if (!g_st)
++		return;
++	pthread_mutex_lock(&g_st->lock);
++	snprintf(g_st->current, sizeof(g_st->current), "%s", name);
++	g_st->cur_done = 0;
++	g_st->cur_total = total;
++	pthread_mutex_unlock(&g_st->lock);
++}
++static void status_progress(long long done) {
++	if (!g_st)
++		return;
++	pthread_mutex_lock(&g_st->lock);
++	g_st->cur_done = done;
++	pthread_mutex_unlock(&g_st->lock);
++}
++static void status_end(const char* name, const char* reldir, int ok) {
++	if (!g_st)
++		return;
++	pthread_mutex_lock(&g_st->lock);
++	g_st->current[0] = 0;
++	if (ok) {
++		snprintf(g_st->last, sizeof(g_st->last), "%s", name);
++		snprintf(g_st->last_dir, sizeof(g_st->last_dir), "%s", reldir);
++		g_st->received++;
++	}
++	pthread_mutex_unlock(&g_st->lock);
++}
++
++// Stream len bytes (pre already holds the first pre_n of them) into path via
++// a .part file renamed at the end. 0 on success.
++static int receive_to(int fd, const char* pre, size_t pre_n, long long len, const char* path, const char* shown) {
++	char part[1100];
++	snprintf(part, sizeof(part), "%s.part", path);
++	FILE* f = fopen(part, "wb");
++	if (!f)
++		return -1;
++	status_begin(shown, len);
++	long long done = 0;
++	int err = 0;
++	if (pre_n) {
++		size_t use = (long long)pre_n > len ? (size_t)len : pre_n;
++		if (fwrite(pre, 1, use, f) != use)
++			err = 1;
++		done += (long long)use;
++	}
++	char* buf = malloc(IO_BUF);
++	if (!buf)
++		err = 1;
++	while (!err && done < len) {
++		size_t want = (size_t)((len - done) < IO_BUF ? (len - done) : IO_BUF);
++		ssize_t r = recv(fd, buf, want, 0);
++		if (r < 0 && errno == EINTR)
++			continue;
++		if (r <= 0) {
++			err = 1;
++			break;
++		}
++		if (fwrite(buf, 1, (size_t)r, f) != (size_t)r) {
++			err = 1;
++			break;
++		}
++		done += r;
++		status_progress(done);
++	}
++	free(buf);
++	if (fflush(f) != 0)
++		err = 1;
++	fsync(fileno(f));
++	fclose(f);
++	if (err || rename(part, path) != 0) {
++		unlink(part);
++		status_end(shown, "", 0);
++		return -1;
++	}
++	return 0;
++}
++
++// ---------------------------------------------------------------- routing
++// Folder for a file that arrives without a chosen place (LocalSend): by kind.
++static const struct {
++	const char* exts;
++	const char* tag; // Roms/<... (TAG)>, or a plain folder when it starts with '/'
++} AUTO[] = {
++	{".mp3.flac.ogg.m4a.wav.aac.opus.", "/Music"},
++	{".mp4.mkv.avi.mov.webm.m4v.", "/Videos"},
++	{".jpg.jpeg.png.gif.webp.bmp.", "/Images"},
++	{".fb2.epub.txt.pdf.mobi.djvu.", "/Books"},
++	{".nes.", "FC"},
++	{".fds.", "FDS"},
++	{".sfc.smc.", "SFC"},
++	{".gb.", "GB"},
++	{".gbc.", "GBC"},
++	{".gba.", "GBA"},
++	{".md.gen.smd.", "MD"},
++	{".sms.", "SMS"},
++	{".gg.", "GG"},
++	{".pce.", "PCE"},
++	{".n64.z64.v64.", "N64"},
++	{".nds.", "NDS"},
++	{".ngp.", "NGP"},
++	{".ngc.", "NGPC"},
++	{".a26.", "A2600"},
++	{".lnx.", "LYNX"},
++	{".vb.", "VB"},
++	{".pbp.", "PS"},
++	{".32x.", "S32X"},
++	{".sg.", "SG1000"},
++	{".col.", "COLECO"},
++};
++const char* FdServer_autoDir(const char* root, const char* filename, char* out, int out_sz) {
++	const char* dot = strrchr(filename, '.');
++	snprintf(out, (size_t)out_sz, "Downloads");
++	if (!dot || strlen(dot) > 8)
++		return out;
++	char ext[16];
++	snprintf(ext, sizeof(ext), "%s.", dot);
++	for (char* p = ext; *p; p++)
++		*p = (char)tolower((unsigned char)*p);
++	for (size_t i = 0; i < sizeof(AUTO) / sizeof(AUTO[0]); i++) {
++		if (!strstr(AUTO[i].exts, ext))
++			continue;
++		if (AUTO[i].tag[0] == '/') {
++			snprintf(out, (size_t)out_sz, "%s", AUTO[i].tag + 1);
++			return out;
++		}
++		char roms[600], want[24];
++		snprintf(roms, sizeof(roms), "%s/Roms", root);
++		snprintf(want, sizeof(want), "(%s)", AUTO[i].tag);
++		DIR* d = opendir(roms);
++		if (!d)
++			return out;
++		struct dirent* e;
++		while ((e = readdir(d))) {
++			size_t n = strlen(e->d_name), w = strlen(want);
++			if (n > w && !strcmp(e->d_name + n - w, want)) {
++				snprintf(out, (size_t)out_sz, "Roms/%s", e->d_name);
++				break;
++			}
++		}
++		closedir(d);
++		return out;
++	}
++	return out;
++}
++
++// ---------------------------------------------------------------- web API
++static int cmp_names(const void* a, const void* b) {
++	return strcasecmp(*(char* const*)a, *(char* const*)b);
++}
++static void api_list(int fd, const char* q) {
++	char rel[512], path[1100];
++	query_get(q, "path", rel, sizeof(rel));
++	if (!FdServer_safeRelPath(rel, 0))
++		return reply_err(fd, 403, "path");
++	join(path, sizeof(path), rel, NULL);
++	DIR* d = opendir(path);
++	if (!d)
++		return reply_err(fd, 404, "folder");
++	char** names = NULL;
++	int n = 0, cap = 0;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue;
++		if (n == cap) {
++			cap = cap ? cap * 2 : 64;
++			char** nn = realloc(names, (size_t)cap * sizeof(char*));
++			if (!nn)
++				break;
++			names = nn;
++		}
++		names[n++] = strdup(e->d_name);
++	}
++	closedir(d);
++	qsort(names, (size_t)n, sizeof(char*), cmp_names);
++	size_t cap_out = 256 + (size_t)n * 600;
++	char* out = malloc(cap_out);
++	if (!out) {
++		for (int i = 0; i < n; i++)
++			free(names[i]);
++		free(names);
++		return reply_err(fd, 500, "memory");
++	}
++	struct statvfs vfs;
++	unsigned long long free_b = 0, total_b = 0;
++	if (statvfs(g_root, &vfs) == 0) {
++		free_b = (unsigned long long)vfs.f_bavail * vfs.f_frsize;
++		total_b = (unsigned long long)vfs.f_blocks * vfs.f_frsize;
++	}
++	char esc[600];
++	json_esc(rel, esc, sizeof(esc));
++	size_t o = (size_t)snprintf(out, cap_out, "{\"path\":\"%s\",\"free\":%llu,\"total\":%llu,\"items\":[", esc, free_b, total_b);
++	int first = 1;
++	for (int pass = 0; pass < 2; pass++)
++		for (int i = 0; i < n; i++) {
++			char full[1400];
++			snprintf(full, sizeof(full), "%s/%s", path, names[i]);
++			struct stat st;
++			if (stat(full, &st) != 0)
++				continue;
++			int isdir = S_ISDIR(st.st_mode);
++			if (isdir != (pass == 0))
++				continue;
++			json_esc(names[i], esc, sizeof(esc));
++			o += (size_t)snprintf(out + o, cap_out - o, "%s{\"name\":\"%s\",\"dir\":%s,\"size\":%lld,\"mtime\":%lld}",
++								  first ? "" : ",", esc, isdir ? "true" : "false", (long long)st.st_size,
++								  (long long)st.st_mtime);
++			first = 0;
++		}
++	snprintf(out + o, cap_out - o, "]}");
++	reply_json(fd, 200, out);
++	free(out);
++	for (int i = 0; i < n; i++)
++		free(names[i]);
++	free(names);
++}
++
++static void api_upload(int fd, const char* q, const char* pre, size_t pre_n, long long len) {
++	char rel[512], name[256], dir[1100], path[1400];
++	query_get(q, "path", rel, sizeof(rel));
++	query_get(q, "name", name, sizeof(name));
++	if (!FdServer_safeRelPath(rel, 1) || !safe_name(name))
++		return reply_err(fd, 403, "path");
++	if (len < 0)
++		return reply_err(fd, 411, "length");
++	struct statvfs vfs;
++	if (statvfs(g_root, &vfs) == 0 && (unsigned long long)len + (8u << 20) > (unsigned long long)vfs.f_bavail * vfs.f_frsize)
++		return reply_err(fd, 413, "space");
++	join(dir, sizeof(dir), rel, NULL);
++	mkdirs(dir);
++	unique_path(dir, name, path, sizeof(path));
++	if (receive_to(fd, pre, pre_n, len, path, name) != 0)
++		return reply_err(fd, 500, "write");
++	const char* base = strrchr(path, '/');
++	status_end(base ? base + 1 : name, rel, 1);
++	char esc[600], b[700];
++	json_esc(base ? base + 1 : name, esc, sizeof(esc));
++	snprintf(b, sizeof(b), "{\"ok\":true,\"name\":\"%s\"}", esc);
++	reply_json(fd, 200, b);
++}
++
++static void api_mkdir(int fd, const char* q) {
++	char rel[512], name[256], path[1100];
++	query_get(q, "path", rel, sizeof(rel));
++	query_get(q, "name", name, sizeof(name));
++	if (!FdServer_safeRelPath(rel, 1) || !safe_name(name))
++		return reply_err(fd, 403, "path");
++	char parent[1100];
++	join(parent, sizeof(parent), rel, NULL);
++	mkdirs(parent);
++	join(path, sizeof(path), rel, name);
++	if (mkdir(path, 0755) != 0 && errno != EEXIST)
++		return reply_err(fd, 500, "mkdir");
++	reply_json(fd, 200, "{\"ok\":true}");
++}
++
++static void api_delete(int fd, const char* q) {
++	char rel[512], name[256], path[1100];
++	query_get(q, "path", rel, sizeof(rel));
++	query_get(q, "name", name, sizeof(name));
++	if (!FdServer_safeRelPath(rel, 1) || !safe_name(name))
++		return reply_err(fd, 403, "path");
++	join(path, sizeof(path), rel, name);
++	struct stat st;
++	if (stat(path, &st) != 0)
++		return reply_err(fd, 404, "missing");
++	// files, and folders only when empty: nothing goes in bulk by one click
++	int r = S_ISDIR(st.st_mode) ? rmdir(path) : unlink(path);
++	if (r != 0)
++		return reply_err(fd, 409, S_ISDIR(st.st_mode) ? "notempty" : "delete");
++	sync();
++	reply_json(fd, 200, "{\"ok\":true}");
++}
++
++static void api_download(int fd, const char* q) {
++	char rel[512], name[256], path[1100];
++	query_get(q, "path", rel, sizeof(rel));
++	query_get(q, "name", name, sizeof(name));
++	if (!FdServer_safeRelPath(rel, 0) || !name[0] || strchr(name, '/') || !strcmp(name, ".."))
++		return reply_err(fd, 403, "path");
++	join(path, sizeof(path), rel, name);
++	int in = open(path, O_RDONLY);
++	struct stat st;
++	if (in < 0 || fstat(in, &st) != 0 || S_ISDIR(st.st_mode)) {
++		if (in >= 0)
++			close(in);
++		return reply_err(fd, 404, "missing");
++	}
++	char h[700], esc[600];
++	// RFC 5987 filename*: percent-encode everything but unreserved bytes
++	size_t j = 0;
++	for (const unsigned char* p = (const unsigned char*)name; *p && j + 4 < sizeof(esc); p++) {
++		if (isalnum(*p) || strchr("-._~", *p))
++			esc[j++] = (char)*p;
++		else
++			j += (size_t)snprintf(esc + j, sizeof(esc) - j, "%%%02X", *p);
++	}
++	esc[j] = 0;
++	int hn = snprintf(h, sizeof(h),
++					  "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: %lld\r\n"
++					  "Content-Disposition: attachment; filename*=UTF-8''%s\r\nConnection: close\r\n\r\n",
++					  (long long)st.st_size, esc);
++	send_all(fd, h, (size_t)hn);
++	char* buf = malloc(IO_BUF);
++	ssize_t r;
++	while (buf && (r = read(in, buf, IO_BUF)) > 0)
++		if (send_all(fd, buf, (size_t)r) != 0)
++			break;
++	free(buf);
++	close(in);
++}
++
++// ---------------------------------------------------------------- LocalSend
++typedef struct {
++	char id[128], name[256], token[33], dir[256];
++	long long size;
++	int done;
++} LsFile;
++static struct {
++	pthread_mutex_t lock;
++	char session[33];
++	LsFile* files;
++	int count;
++	time_t touched;
++} ls = {PTHREAD_MUTEX_INITIALIZER, "", NULL, 0, 0};
++
++static void rand_hex(char* out, int n) {
++	static int seeded;
++	if (!seeded) {
++		struct timeval tv;
++		gettimeofday(&tv, NULL);
++		srand((unsigned)(tv.tv_sec ^ tv.tv_usec ^ getpid()));
++		seeded = 1;
++	}
++	int fdr = open("/dev/urandom", O_RDONLY);
++	unsigned char b[32];
++	int got = fdr >= 0 ? (int)read(fdr, b, sizeof(b)) : 0;
++	if (fdr >= 0)
++		close(fdr);
++	for (int i = 0; i < n; i++) {
++		int v = i / 2 < got ? b[i / 2] : rand();
++		v = (i & 1) ? (v & 15) : ((v >> 4) & 15);
++		out[i] = "0123456789abcdef"[v];
++	}
++	out[n] = 0;
++}
++static void ls_info_json(char* out, size_t sz, int announce) {
++	char esc[200];
++	json_esc(g_alias, esc, sizeof(esc));
++	snprintf(out, sz,
++			 "{\"alias\":\"%s\",\"version\":\"2.1\",\"deviceModel\":\"TrimUI\",\"deviceType\":\"mobile\","
++			 "\"fingerprint\":\"%s\",\"port\":%d,\"protocol\":\"http\",\"download\":false%s}",
++			 esc, g_fp, LS_PORT, announce == 1 ? ",\"announce\":true" : announce == 0 ? ",\"announce\":false" : "");
++}
++static void ls_clear_locked(void) {
++	free(ls.files);
++	ls.files = NULL;
++	ls.count = 0;
++	ls.session[0] = 0;
++}
++static void ls_prepare(int fd, const char* body) {
++	JSON_Value* v = json_parse_string(body);
++	JSON_Object* files = v ? json_object_get_object(json_value_get_object(v), "files") : NULL;
++	if (!files) {
++		if (v)
++			json_value_free(v);
++		return reply_err(fd, 400, "files");
++	}
++	pthread_mutex_lock(&ls.lock);
++	if (ls.session[0] && time(NULL) - ls.touched < 60) {
++		pthread_mutex_unlock(&ls.lock);
++		json_value_free(v);
++		return reply_err(fd, 409, "busy");
++	}
++	ls_clear_locked();
++	int n = (int)json_object_get_count(files);
++	ls.files = calloc((size_t)(n ? n : 1), sizeof(LsFile));
++	long long need = 0;
++	for (int i = 0; i < n && ls.files; i++) {
++		JSON_Object* f = json_value_get_object(json_object_get_value_at(files, (size_t)i));
++		LsFile* lf = &ls.files[ls.count];
++		const char* id = f ? json_object_get_string(f, "id") : NULL;
++		const char* nm = f ? json_object_get_string(f, "fileName") : NULL;
++		if (!id)
++			id = json_object_get_name(files, (size_t)i);
++		if (!id || !nm)
++			continue;
++		// a sent folder arrives as "dir/file": keep the last part only
++		const char* slash = strrchr(nm, '/');
++		snprintf(lf->id, sizeof(lf->id), "%s", id);
++		snprintf(lf->name, sizeof(lf->name), "%s", slash ? slash + 1 : nm);
++		if (lf->name[0] == '.')
++			lf->name[0] = '_';
++		lf->size = (long long)json_object_get_number(f, "size");
++		need += lf->size;
++		rand_hex(lf->token, 32);
++		FdServer_autoDir(g_root, lf->name, lf->dir, sizeof(lf->dir));
++		ls.count++;
++	}
++	json_value_free(v);
++	struct statvfs vfs;
++	if (statvfs(g_root, &vfs) == 0 && (unsigned long long)need + (8u << 20) > (unsigned long long)vfs.f_bavail * vfs.f_frsize) {
++		ls_clear_locked();
++		pthread_mutex_unlock(&ls.lock);
++		return reply_err(fd, 413, "space");
++	}
++	rand_hex(ls.session, 32);
++	ls.touched = time(NULL);
++	size_t cap = 128 + (size_t)ls.count * 200;
++	char* out = malloc(cap);
++	size_t o = (size_t)snprintf(out, cap, "{\"sessionId\":\"%s\",\"files\":{", ls.session);
++	for (int i = 0; i < ls.count; i++) {
++		char esc[300];
++		json_esc(ls.files[i].id, esc, sizeof(esc));
++		o += (size_t)snprintf(out + o, cap - o, "%s\"%s\":\"%s\"", i ? "," : "", esc, ls.files[i].token);
++	}
++	snprintf(out + o, cap - o, "}}");
++	pthread_mutex_unlock(&ls.lock);
++	reply_json(fd, 200, out);
++	free(out);
++}
++static void ls_upload(int fd, const char* q, const char* pre, size_t pre_n, long long len) {
++	char sid[64], fid[160], tok[64];
++	query_get(q, "sessionId", sid, sizeof(sid));
++	query_get(q, "fileId", fid, sizeof(fid));
++	query_get(q, "token", tok, sizeof(tok));
++	LsFile f;
++	int found = 0;
++	pthread_mutex_lock(&ls.lock);
++	if (ls.session[0] && !strcmp(sid, ls.session))
++		for (int i = 0; i < ls.count; i++)
++			if (!strcmp(ls.files[i].id, fid) && !strcmp(ls.files[i].token, tok) && !ls.files[i].done) {
++				f = ls.files[i];
++				found = 1;
++				ls.touched = time(NULL);
++			}
++	pthread_mutex_unlock(&ls.lock);
++	if (!found)
++		return reply_err(fd, 403, "token");
++	if (len < 0)
++		len = f.size;
++	char dir[700], path[1100];
++	join(dir, sizeof(dir), f.dir, NULL);
++	mkdirs(dir);
++	unique_path(dir, f.name, path, sizeof(path));
++	if (receive_to(fd, pre, pre_n, len, path, f.name) != 0)
++		return reply_err(fd, 500, "write");
++	const char* base = strrchr(path, '/');
++	status_end(base ? base + 1 : f.name, f.dir, 1);
++	pthread_mutex_lock(&ls.lock);
++	int left = 0;
++	if (!strcmp(sid, ls.session))
++		for (int i = 0; i < ls.count; i++) {
++			if (!strcmp(ls.files[i].id, fid))
++				ls.files[i].done = 1;
++			if (!ls.files[i].done)
++				left++;
++		}
++	if (!left && !strcmp(sid, ls.session))
++		ls_clear_locked();
++	pthread_mutex_unlock(&ls.lock);
++	reply(fd, 200, "text/plain", "", 0);
++}
++
++// ---------------------------------------------------------------- connection
++typedef struct {
++	int fd;
++	int is_ls;
++} Conn;
++
++static void handle(int fd, int is_ls) {
++	char* h = malloc(HDR_MAX + 1);
++	if (!h)
++		return;
++	size_t n = 0;
++	char* end = NULL;
++	while (n < HDR_MAX) {
++		ssize_t r = recv(fd, h + n, HDR_MAX - n, 0);
++		if (r < 0 && errno == EINTR)
++			continue;
++		if (r <= 0)
++			break;
++		n += (size_t)r;
++		h[n] = 0;
++		if ((end = strstr(h, "\r\n\r\n")))
++			break;
++	}
++	if (!end) {
++		free(h);
++		return;
++	}
++	*end = 0;
++	char* body = end + 4;
++	size_t body_n = n - (size_t)(body - h);
++	char method[8] = "", target[2048] = "";
++	sscanf(h, "%7s %2047s", method, target);
++	long long clen = -1;
++	for (char* line = strstr(h, "\r\n"); line; line = strstr(line + 2, "\r\n"))
++		if (!strncasecmp(line + 2, "Content-Length:", 15))
++			clen = atoll(line + 17);
++	char* q = strchr(target, '?');
++	if (q)
++		*q++ = 0;
++	else
++		q = "";
++
++	if (!strcmp(method, "OPTIONS")) {
++		const char* r = "HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\n"
++						"Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS\r\n"
++						"Access-Control-Allow-Headers: *\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
++		send_all(fd, r, strlen(r));
++	} else if (!strncmp(target, "/api/localsend/", 15)) {
++		const char* ep = strrchr(target, '/');
++		if (!strcmp(ep, "/info") || !strcmp(ep, "/register")) {
++			char info[512];
++			ls_info_json(info, sizeof(info), -1);
++			reply_json(fd, 200, info);
++		} else if (!strcmp(ep, "/prepare-upload")) {
++			if (clen < 0 || clen > 4 * 1024 * 1024) {
++				reply_err(fd, 400, "body");
++			} else {
++				char* b = malloc((size_t)clen + 1);
++				size_t got = body_n < (size_t)clen ? body_n : (size_t)clen;
++				memcpy(b, body, got);
++				while ((long long)got < clen) {
++					ssize_t r = recv(fd, b + got, (size_t)clen - got, 0);
++					if (r <= 0)
++						break;
++					got += (size_t)r;
++				}
++				b[got] = 0;
++				ls_prepare(fd, b);
++				free(b);
++			}
++		} else if (!strcmp(ep, "/upload")) {
++			ls_upload(fd, q, body, body_n, clen);
++		} else if (!strcmp(ep, "/cancel")) {
++			pthread_mutex_lock(&ls.lock);
++			ls_clear_locked();
++			pthread_mutex_unlock(&ls.lock);
++			reply(fd, 200, "text/plain", "", 0);
++		} else
++			reply_err(fd, 404, "endpoint");
++	} else if (is_ls) {
++		reply_err(fd, 404, "endpoint");
++	} else if (!strcmp(target, "/") || !strcmp(target, "/index.html")) {
++		reply(fd, 200, "text/html; charset=utf-8", FD_PAGE_HTML, (long)sizeof(FD_PAGE_HTML) - 1);
++	} else if (!strcmp(target, "/api/list")) {
++		api_list(fd, q);
++	} else if (!strcmp(target, "/api/upload") && (!strcmp(method, "PUT") || !strcmp(method, "POST"))) {
++		api_upload(fd, q, body, body_n, clen);
++	} else if (!strcmp(target, "/api/mkdir") && !strcmp(method, "POST")) {
++		api_mkdir(fd, q);
++	} else if (!strcmp(target, "/api/delete") && !strcmp(method, "POST")) {
++		api_delete(fd, q);
++	} else if (!strcmp(target, "/api/download")) {
++		api_download(fd, q);
++	} else
++		reply_err(fd, 404, "page");
++	free(h);
++}
++
++static void* conn_thread(void* arg) {
++	Conn c = *(Conn*)arg;
++	free(arg);
++	struct timeval tv = {60, 0};
++	setsockopt(c.fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
++	setsockopt(c.fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
++	handle(c.fd, c.is_ls);
++	shutdown(c.fd, SHUT_WR);
++	close(c.fd);
++	pthread_mutex_lock(&g_conn_lock);
++	g_conns--;
++	pthread_mutex_unlock(&g_conn_lock);
++	return NULL;
++}
++
++static void* accept_thread(void* arg) {
++	int is_ls = (int)(long)arg;
++	int lfd = is_ls ? g_ls_fd : g_web_fd;
++	while (g_running) {
++		int fd = accept(lfd, NULL, NULL);
++		if (fd < 0) {
++			if (!g_running)
++				break;
++			usleep(100000);
++			continue;
++		}
++		pthread_mutex_lock(&g_conn_lock);
++		int busy = g_conns >= MAX_CONN;
++		if (!busy)
++			g_conns++;
++		pthread_mutex_unlock(&g_conn_lock);
++		if (busy) {
++			close(fd);
++			continue;
++		}
++		Conn* c = malloc(sizeof(Conn));
++		c->fd = fd;
++		c->is_ls = is_ls;
++		pthread_t t;
++		pthread_attr_t at;
++		pthread_attr_init(&at);
++		pthread_attr_setdetachstate(&at, PTHREAD_CREATE_DETACHED);
++		pthread_attr_setstacksize(&at, 256 * 1024);
++		if (pthread_create(&t, &at, conn_thread, c) != 0) {
++			close(fd);
++			free(c);
++			pthread_mutex_lock(&g_conn_lock);
++			g_conns--;
++			pthread_mutex_unlock(&g_conn_lock);
++		}
++		pthread_attr_destroy(&at);
++	}
++	return NULL;
++}
++
++static int listen_on(int port) {
++	int fd = socket(AF_INET, SOCK_STREAM, 0);
++	if (fd < 0)
++		return -1;
++	int one = 1;
++	setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
++	struct sockaddr_in a = {0};
++	a.sin_family = AF_INET;
++	a.sin_port = htons((unsigned short)port);
++	a.sin_addr.s_addr = htonl(INADDR_ANY);
++	if (bind(fd, (struct sockaddr*)&a, sizeof(a)) != 0 || listen(fd, 16) != 0) {
++		close(fd);
++		return -1;
++	}
++	return fd;
++}
++
++// LocalSend discovery: announce ourselves on the multicast group, and answer
++// other devices' announcements (by multicast, the protocol's fallback reply).
++static void udp_send_info(int announce) {
++	char msg[512];
++	ls_info_json(msg, sizeof(msg), announce);
++	struct sockaddr_in to = {0};
++	to.sin_family = AF_INET;
++	to.sin_port = htons(LS_PORT);
++	inet_pton(AF_INET, LS_GROUP, &to.sin_addr);
++	sendto(g_udp_fd, msg, strlen(msg), 0, (struct sockaddr*)&to, sizeof(to));
++}
++static void* udp_thread(void* arg) {
++	(void)arg;
++	time_t last = 0;
++	char buf[2048];
++	while (g_running) {
++		if (time(NULL) - last >= 10) { // re-announce now and then for late joiners
++			udp_send_info(1);
++			last = time(NULL);
++		}
++		struct timeval tv = {1, 0};
++		fd_set rs;
++		FD_ZERO(&rs);
++		FD_SET(g_udp_fd, &rs);
++		if (select(g_udp_fd + 1, &rs, NULL, NULL, &tv) <= 0)
++			continue;
++		ssize_t r = recv(g_udp_fd, buf, sizeof(buf) - 1, 0);
++		if (r <= 0)
++			continue;
++		buf[r] = 0;
++		if (strstr(buf, g_fp))
++			continue; // our own echo
++		JSON_Value* v = json_parse_string(buf);
++		if (v) {
++			JSON_Object* o = json_value_get_object(v);
++			if (o && json_object_get_boolean(o, "announce") == 1)
++				udp_send_info(0);
++			json_value_free(v);
++		}
++	}
++	return NULL;
++}
++static int udp_open(void) {
++	int fd = socket(AF_INET, SOCK_DGRAM, 0);
++	if (fd < 0)
++		return -1;
++	int one = 1;
++	setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
++	struct sockaddr_in a = {0};
++	a.sin_family = AF_INET;
++	a.sin_port = htons(LS_PORT);
++	a.sin_addr.s_addr = htonl(INADDR_ANY);
++	if (bind(fd, (struct sockaddr*)&a, sizeof(a)) != 0) {
++		close(fd);
++		return -1;
++	}
++	struct ip_mreq mr;
++	inet_pton(AF_INET, LS_GROUP, &mr.imr_multiaddr);
++	mr.imr_interface.s_addr = htonl(INADDR_ANY);
++	setsockopt(fd, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mr, sizeof(mr));
++	unsigned char ttl = 1, loop = 0;
++	setsockopt(fd, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
++	setsockopt(fd, IPPROTO_IP, IP_MULTICAST_LOOP, &loop, sizeof(loop));
++	return fd;
++}
++
++int FdServer_start(const char* root, const char* alias, FdStatus* st) {
++	signal(SIGPIPE, SIG_IGN);
++	snprintf(g_root, sizeof(g_root), "%s", root);
++	snprintf(g_alias, sizeof(g_alias), "%s", alias);
++	rand_hex(g_fp, 32);
++	g_st = st;
++	g_running = 1;
++	int port = 80;
++	g_web_fd = listen_on(port);
++	if (g_web_fd < 0) {
++		port = 8080;
++		g_web_fd = listen_on(port);
++	}
++	if (g_web_fd < 0)
++		return -1;
++	pthread_mutex_lock(&st->lock);
++	st->web_port = port;
++	pthread_mutex_unlock(&st->lock);
++	pthread_create(&g_web_thr, NULL, accept_thread, (void*)0L);
++	g_ls_fd = listen_on(LS_PORT);
++	if (g_ls_fd >= 0) {
++		pthread_create(&g_ls_thr, NULL, accept_thread, (void*)1L);
++		g_udp_fd = udp_open();
++		if (g_udp_fd >= 0)
++			pthread_create(&g_udp_thr, NULL, udp_thread, NULL);
++		pthread_mutex_lock(&st->lock);
++		st->localsend_ok = 1;
++		pthread_mutex_unlock(&st->lock);
++	}
++	return 0;
++}
++
++void FdServer_stop(void) {
++	g_running = 0;
++	if (g_web_fd >= 0) {
++		shutdown(g_web_fd, SHUT_RDWR);
++		close(g_web_fd);
++		pthread_join(g_web_thr, NULL);
++	}
++	if (g_ls_fd >= 0) {
++		shutdown(g_ls_fd, SHUT_RDWR);
++		close(g_ls_fd);
++		pthread_join(g_ls_thr, NULL);
++	}
++	if (g_udp_fd >= 0) {
++		pthread_join(g_udp_thr, NULL);
++		close(g_udp_fd);
++	}
++	g_web_fd = g_ls_fd = g_udp_fd = -1;
++	sync();
++}
+diff --git a/workspace/all/filedrop/fd_server.h b/workspace/all/filedrop/fd_server.h
+new file mode 100644
+index 0000000..85f1690
+--- /dev/null
++++ b/workspace/all/filedrop/fd_server.h
+@@ -0,0 +1,26 @@
++#ifndef FD_SERVER_H
++#define FD_SERVER_H
++// File Transfer server: a small web page for uploading files from any browser,
++// plus a LocalSend (protocol v2, plain HTTP) receiver. Plain POSIX, no SDL, so
++// it builds and is tested on a PC too.
++#include <pthread.h>
++
++typedef struct {
++	pthread_mutex_t lock;
++	char current[256];		  // file being received now ("" = idle)
++	long long cur_done, cur_total;
++	char last[256];			  // last file finished
++	char last_dir[256];		  // where it went (relative to the card)
++	int received;			  // files finished since start
++	int web_port;			  // 0 = web server did not start
++	int localsend_ok;		  // LocalSend receiver is listening
++} FdStatus;
++
++// root: the card's path; alias: the LocalSend device name. Returns 0 when at
++// least the web server listens.
++int FdServer_start(const char* root, const char* alias, FdStatus* st);
++void FdServer_stop(void);
++// Pure helpers, exposed for the tests.
++int FdServer_safeRelPath(const char* rel, int for_write); // 1 = acceptable
++const char* FdServer_autoDir(const char* root, const char* filename, char* out, int out_sz);
++#endif
+diff --git a/workspace/all/filedrop/filedrop.c b/workspace/all/filedrop/filedrop.c
+new file mode 100644
+index 0000000..f731533
+--- /dev/null
++++ b/workspace/all/filedrop/filedrop.c
+@@ -0,0 +1,209 @@
++// File Transfer (NX Redux RU): while open, the device takes files from any
++// browser on the home network (a QR code opens the page on a phone) and from
++// LocalSend. Received games, music, videos and books land in their folders.
++#include <ifaddrs.h>
++#include <net/if.h>
++#include <netinet/in.h>
++#include <arpa/inet.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <msettings.h>
++
++#include "defines.h"
++#include "api.h"
++#include "i18n.h"
++#include "wifi.h"
++#include "ui_buttonhintbar.h"
++#include "ui_menubar.h"
++#include "fd_qr.h"
++#include "fd_server.h"
++
++#define L(en, ru) (I18N_enabled() ? (ru) : (en))
++
++static SDL_Surface* screen;
++static FdStatus st;
++
++static int wlan_ip(char* out, size_t sz) {
++	struct ifaddrs *ifa, *i;
++	out[0] = 0;
++	if (getifaddrs(&ifa) != 0)
++		return 0;
++	for (i = ifa; i; i = i->ifa_next) {
++		if (!i->ifa_addr || i->ifa_addr->sa_family != AF_INET || (i->ifa_flags & IFF_LOOPBACK))
++			continue;
++		inet_ntop(AF_INET, &((struct sockaddr_in*)i->ifa_addr)->sin_addr, out, (socklen_t)sz);
++		if (!strncmp(i->ifa_name, "wlan", 4))
++			break; // prefer Wi-Fi over a USB link
++	}
++	freeifaddrs(ifa);
++	return out[0] != 0;
++}
++
++static void text_at(TTF_Font* f, const char* s, SDL_Color c, int x, int y, int max_w) {
++	if (!s || !s[0])
++		return;
++	SDL_Surface* t = max_w > 0 ? GFX_renderTextWrapped(f, s, c, (uint32_t)max_w) : GFX_renderText(f, s, c);
++	if (!t)
++		return;
++	SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){x, y, 0, 0});
++	SDL_FreeSurface(t);
++}
++static int text_h(TTF_Font* f) { return TTF_FontLineSkip(f); }
++
++static void draw(const char* url, const FdQr* qr) {
++	FdStatus s;
++	pthread_mutex_lock(&st.lock);
++	s = st;
++	pthread_mutex_unlock(&st.lock);
++
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, "File Transfer");
++	int W = screen->w, H = screen->h;
++	int top = SCALE1(PILL_SIZE + PADDING * 2);
++	int bottom = H - SCALE1(PILL_SIZE + PADDING * 2);
++	int pad = SCALE1(PADDING * 2);
++
++	// QR code on a white card, left
++	int qs = bottom - top - pad;
++	if (qs > W / 2 - pad * 2)
++		qs = W / 2 - pad * 2;
++	int qx = pad, qy = top + (bottom - top - qs) / 2;
++	if (qr->size) {
++		int quiet = 2;
++		int cell = qs / (qr->size + quiet * 2);
++		int side = cell * (qr->size + quiet * 2);
++		qx += (qs - side) / 2;
++		qy += (qs - side) / 2;
++		SDL_FillRect(screen, &(SDL_Rect){qx, qy, side, side}, SDL_MapRGB(screen->format, 255, 255, 255));
++		Uint32 black = SDL_MapRGB(screen->format, 0, 0, 0);
++		for (int y = 0; y < qr->size; y++)
++			for (int x = 0; x < qr->size; x++)
++				if (qr->m[y][x])
++					SDL_FillRect(screen, &(SDL_Rect){qx + (x + quiet) * cell, qy + (y + quiet) * cell, cell, cell}, black);
++		qs = side;
++	}
++
++	// text, right
++	int tx = qx + qs + pad, tw = W - tx - pad;
++	int y = qy;
++	text_at(font.small, L("Scan the code or open in a browser:", "Наведите камеру на код или откройте в браузере:"),
++			COLOR_GRAY, tx, y, tw);
++	y += text_h(font.small) * 2 + SCALE1(4);
++	text_at(font.large, url, COLOR_WHITE, tx, y, tw);
++	y += text_h(font.large) + pad;
++	if (s.localsend_ok) {
++		text_at(font.small, L("Or send with LocalSend to", "Или отправьте через LocalSend на"), COLOR_GRAY, tx, y, tw);
++		y += text_h(font.small);
++		text_at(font.large, "TrimUI Brick Pro", COLOR_WHITE, tx, y, tw);
++		y += text_h(font.large) + pad;
++	}
++
++	char line[600];
++	if (s.current[0]) {
++		int pct = s.cur_total > 0 ? (int)(s.cur_done * 100 / s.cur_total) : 0;
++		text_at(font.small, L("Receiving:", "Принимаю:"), COLOR_GRAY, tx, y, tw);
++		y += text_h(font.small);
++		snprintf(line, sizeof(line), "%s — %d%%", s.current, pct);
++		text_at(font.large, line, COLOR_WHITE, tx, y, tw);
++		y += text_h(font.large) * 2 + SCALE1(4);
++		int bw = tw, bh = SCALE1(6);
++		SDL_FillRect(screen, &(SDL_Rect){tx, y, bw, bh}, SDL_MapRGB(screen->format, 60, 60, 70));
++		SDL_FillRect(screen, &(SDL_Rect){tx, y, bw * pct / 100, bh}, SDL_MapRGB(screen->format, 255, 255, 255));
++	} else if (s.received) {
++		snprintf(line, sizeof(line), I18N_enabled() ? "Получено файлов: %d" : "Files received: %d", s.received);
++		text_at(font.small, line, COLOR_GRAY, tx, y, tw);
++		y += text_h(font.small);
++		snprintf(line, sizeof(line), "%s → %s", s.last, s.last_dir[0] ? s.last_dir : "/");
++		text_at(font.small, line, COLOR_WHITE, tx, y, tw);
++	} else {
++		text_at(font.small,
++				L("Games go to their console, music to Music, videos to Videos, books to Books.",
++				  "Игры сами попадут в папку своей консоли, музыка — в Music, видео — в Videos, книги — в Books."),
++				COLOR_GRAY, tx, y, tw);
++	}
++	UI_renderButtonHintBar(screen, (char*[]){"B", "EXIT", NULL});
++	GFX_flip(screen);
++}
++
++static void message(const char* msg) {
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, "File Transfer");
++	text_at(font.large, msg, COLOR_WHITE, SCALE1(PADDING * 2), screen->h / 2 - SCALE1(PILL_SIZE), screen->w - SCALE1(PADDING * 4));
++	GFX_flip(screen);
++	SDL_Delay(2500);
++}
++
++int main(int argc, char* argv[]) {
++	(void)argc;
++	(void)argv;
++	screen = GFX_init(MODE_MAIN);
++	PWR_pinToCores(CPU_CORE_EFFICIENCY);
++	InitSettings();
++	PAD_init();
++	PWR_init();
++	PWR_disableSleep();
++	PWR_disableAutosleep();
++	pthread_mutex_init(&st.lock, NULL);
++
++	IndicatorType ind = INDICATOR_NONE;
++	char ip[64];
++	if (!Wifi_ensureConnected(screen, ind) || !wlan_ip(ip, sizeof(ip))) {
++		if (Wifi_isConnected())
++			message(L("No network address yet. Try again in a moment.", "Сеть ещё не получила адрес. Попробуйте через минуту."));
++	} else {
++		const char* root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
++		if (FdServer_start(root, "TrimUI Brick Pro", &st) != 0) {
++			message(L("Could not start the server.", "Не удалось запустить передачу файлов."));
++		} else {
++			char url[96];
++			if (st.web_port == 80)
++				snprintf(url, sizeof(url), "http://%s", ip);
++			else
++				snprintf(url, sizeof(url), "http://%s:%d", ip, st.web_port);
++			FdQr qr;
++			FdQr_encode(url, &qr);
++			bool dirty = true;
++			char shown[300] = "";
++			int shown_pct = -1, shown_n = -1;
++			while (1) {
++				GFX_startFrame();
++				PAD_poll();
++				PWR_update(&dirty, &ind, NULL, NULL);
++				if (UI_statusBarChanged())
++					dirty = true;
++				if (PAD_justPressed(BTN_B))
++					break;
++				pthread_mutex_lock(&st.lock);
++				int pct = st.cur_total > 0 ? (int)(st.cur_done * 100 / st.cur_total) : -1;
++				if (strcmp(shown, st.current) || pct != shown_pct || st.received != shown_n) {
++					snprintf(shown, sizeof(shown), "%s", st.current);
++					shown_pct = pct;
++					shown_n = st.received;
++					dirty = true;
++				}
++				pthread_mutex_unlock(&st.lock);
++				if (dirty) {
++					draw(url, &qr);
++					dirty = false;
++				} else
++					GFX_sync();
++			}
++			FdServer_stop();
++			if (st.received) {
++				// new games: let the launcher re-read the lists
++				unlink(EMULIST_CACHE_PATH);
++				unlink(ROMINDEX_CACHE_PATH);
++			}
++		}
++	}
++
++	QuitSettings();
++	PWR_quit();
++	PAD_quit();
++	GFX_quit();
++	return 0;
++}
+diff --git a/workspace/all/filedrop/gen_page.py b/workspace/all/filedrop/gen_page.py
+new file mode 100644
+index 0000000..169afac
+--- /dev/null
++++ b/workspace/all/filedrop/gen_page.py
+@@ -0,0 +1,12 @@
++#!/usr/bin/env python3
++# Regenerates fd_page.h from page.html (run after editing the page).
++import os
++here = os.path.dirname(os.path.abspath(__file__))
++s = open(os.path.join(here, 'page.html'), 'rb').read()
++out = ['// Generated from page.html by gen_page.py. Do not edit.\n#ifndef FD_PAGE_H\n#define FD_PAGE_H\nstatic const char FD_PAGE_HTML[] =\n']
++for line in s.split(b'\n'):
++    l = line + b'\n'
++    esc = ''.join('\\\\' if c == 92 else '\\"' if c == 34 else '\\n' if c == 10 else chr(c) if 32 <= c < 127 else '\\%03o' % c for c in l)
++    out.append('\t"' + esc + '"\n')
++out.append(';\n#endif\n')
++open(os.path.join(here, 'fd_page.h'), 'w').write(''.join(out))
+diff --git a/workspace/all/filedrop/page.html b/workspace/all/filedrop/page.html
+new file mode 100644
+index 0000000..9360b26
+--- /dev/null
++++ b/workspace/all/filedrop/page.html
+@@ -0,0 +1,118 @@
++<!DOCTYPE html>
++<html lang="ru">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Передача файлов · Brick Pro</title>
++<style>
++:root{--bg:#0f1117;--card:#181b24;--line:#262a36;--text:#e8eaf0;--mute:#8a90a2;--acc:#4f8cff;--bad:#ff5d5d;--ok:#3ccf8e}
++*{box-sizing:border-box}
++body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
++header{position:sticky;top:0;z-index:2;background:rgba(15,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
++.wrap{max-width:860px;margin:0 auto;padding:14px 16px}
++h1{font-size:18px;margin:0 0 2px}
++.sub{color:var(--mute);font-size:13px}
++.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
++.bar i{display:block;height:100%;background:var(--acc);width:0}
++.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
++.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
++.chip.on{border-color:var(--acc);color:#fff;background:#1e2a44}
++.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:14px 0 10px;color:var(--mute)}
++.crumbs a{color:var(--text);text-decoration:none;cursor:pointer}
++.crumbs a:hover{color:var(--acc)}
++.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
++.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line)}
++.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
++#drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);margin-bottom:12px}
++#drop.hot{border-color:var(--acc);color:var(--text);background:#141c2e}
++ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
++li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
++li:first-child{border-top:0}
++li .ic{width:22px;text-align:center;flex:none}
++li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++li.d .nm{cursor:pointer;font-weight:600}
++li .sz{color:var(--mute);font-size:13px;flex:none}
++li .act{display:flex;gap:4px;flex:none}
++li .act button,li .act a{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px;padding:4px 6px;text-decoration:none}
++li .act button:hover{color:var(--bad)}li .act a:hover{color:var(--acc)}
++.empty{padding:26px;text-align:center;color:var(--mute)}
++#queue{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
++#queue .row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
++#queue .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#222838;border:1px solid var(--line);padding:8px 14px;border-radius:10px;display:none;z-index:5}
++</style>
++</head>
++<body>
++<header><div class="wrap">
++  <h1>🎮 Передача файлов</h1>
++  <div class="sub" id="space">Карта памяти</div>
++  <div class="bar"><i id="spacebar"></i></div>
++  <div class="chips" id="chips"></div>
++</div></header>
++<main class="wrap">
++  <div class="crumbs" id="crumbs"></div>
++  <div class="tools">
++    <button class="btn main" onclick="pick.click()">⬆ Загрузить файлы</button>
++    <button class="btn" onclick="newFolder()">＋ Папка</button>
++    <input type="file" id="pick" multiple hidden>
++  </div>
++  <div id="drop">Перетащите файлы сюда — они попадут в открытую папку</div>
++  <ul id="list"><li class="empty">Загрузка…</li></ul>
++</main>
++<div id="queue"><div class="row"><span id="qname"></span><span id="qpct"></span></div><div class="bar"><i id="qbar"></i></div><div class="sub" id="qleft"></div></div>
++<div id="toast"></div>
++<script>
++const SHORT=[["Игры","Roms"],["BIOS","Bios"],["Музыка","Music"],["Видео","Videos"],["Картинки","Images"],["Книги","Books"],["Загрузки","Downloads"],["Вся карта",""]];
++let cur="";
++const $=id=>document.getElementById(id);
++function fmt(b){const u=["Б","КБ","МБ","ГБ","ТБ"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i?b.toFixed(b<10?1:0):b)+" "+u[i]}
++function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
++function q(o){return Object.entries(o).map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}
++function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
++function icon(n){const e=n.split(".").pop().toLowerCase();
++ if(["mp3","flac","ogg","m4a","wav","aac","opus"].includes(e))return"🎵";
++ if(["mp4","mkv","avi","mov","webm","m4v"].includes(e))return"🎬";
++ if(["jpg","jpeg","png","gif","webp","bmp"].includes(e))return"🖼";
++ if(["fb2","epub","txt","pdf","mobi"].includes(e))return"📖";
++ if(["zip","7z","rar"].includes(e))return"🗜";return"🎮"}
++function chips(){$("chips").innerHTML=SHORT.map(([t,p])=>`<button class="chip${(cur===p||(p&&cur.startsWith(p+"/")))?" on":""}" data-p="${p}">${t}</button>`).join("");
++ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(b.dataset.p))}
++async function go(p){cur=p;chips();
++ const parts=p?p.split("/"):[];let acc="";
++ $("crumbs").innerHTML=`<a data-p="">Карта</a>`+parts.map(x=>{acc+=(acc?"/":"")+x;return ` › <a data-p="${esc(acc)}">${esc(x)}</a>`}).join("");
++ document.querySelectorAll(".crumbs a").forEach(a=>a.onclick=()=>go(a.dataset.p));
++ let r;try{r=await fetch("/api/list?"+q({path:p}))}catch(e){$("list").innerHTML='<li class="empty">Приставка не отвечает. Приложение «Передача файлов» открыто?</li>';return}
++ if(r.status==404){ if(p){ $("list").innerHTML='<li class="empty">Такой папки пока нет — загрузите файлы, и она появится</li>'; } return }
++ const j=await r.json();
++ if(j.total){$("space").textContent=`Свободно ${fmt(j.free)} из ${fmt(j.total)}`;$("spacebar").style.width=(100-j.free*100/j.total)+"%"}
++ if(!j.items.length){$("list").innerHTML='<li class="empty">Папка пуста</li>';return}
++ $("list").innerHTML=j.items.map(i=>i.dir
++  ?`<li class="d"><span class="ic">📁</span><span class="nm" data-n="${esc(i.name)}">${esc(i.name)}</span><span class="act"><button title="Удалить пустую папку" data-del="${esc(i.name)}">✕</button></span></li>`
++  :`<li><span class="ic">${icon(i.name)}</span><span class="nm">${esc(i.name)}</span><span class="sz">${fmt(i.size)}</span><span class="act"><a title="Скачать" href="/api/download?${q({path:p,name:i.name})}">⬇</a><button title="Удалить" data-del="${esc(i.name)}">✕</button></span></li>`).join("");
++ document.querySelectorAll("li.d .nm").forEach(e=>e.onclick=()=>go((p?p+"/":"")+e.dataset.n));
++ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(b.dataset.del))}
++async function del(n){if(!confirm(`Удалить «${n}»?`))return;
++ const r=await fetch("/api/delete?"+q({path:cur,name:n}),{method:"POST"});
++ if(r.ok)toast("Удалено");else{const j=await r.json().catch(()=>({}));toast(j.error=="notempty"?"Папка не пустая — сначала удалите файлы внутри":"Не получилось удалить")}
++ go(cur)}
++async function newFolder(){const n=prompt("Название новой папки");if(!n)return;
++ const r=await fetch("/api/mkdir?"+q({path:cur,name:n.trim()}),{method:"POST"});
++ if(r.ok)go(cur);else toast("Не получилось создать папку")}
++let queue=[],busy=false,doneN=0;
++function upload(files){if(!cur){toast("Откройте папку, куда положить файлы");return}
++ for(const f of files)queue.push({f,dir:cur});if(!busy)next()}
++function next(){const it=queue.shift();if(!it){busy=false;$("queue").style.display="none";toast(`Готово: ${doneN} ${doneN%10==1&&doneN%100!=11?"файл":(doneN%10>=2&&doneN%10<=4&&(doneN%100<10||doneN%100>=20))?"файла":"файлов"}`);doneN=0;go(cur);return}
++ busy=true;$("queue").style.display="block";$("qname").textContent=it.f.name;$("qleft").textContent=queue.length?`ещё в очереди: ${queue.length}`:"";
++ const x=new XMLHttpRequest();x.open("PUT","/api/upload?"+q({path:it.dir,name:it.f.name}));
++ const t0=Date.now();
++ x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=e.loaded*100/e.total;$("qbar").style.width=p+"%";const s=e.loaded/Math.max(1,(Date.now()-t0)/1000);$("qpct").textContent=`${p.toFixed(0)}% · ${fmt(s)}/с`};
++ x.onload=()=>{if(x.status==200)doneN++;else toast(x.status==413?"Не хватает места на карте":"Ошибка при загрузке "+it.f.name);next()};
++ x.onerror=()=>{toast("Связь прервалась");next()};x.send(it.f)}
++$("pick").onchange=e=>{upload(e.target.files);e.target.value=""};
++const d=$("drop");["dragenter","dragover"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();d.classList.add("hot")}));
++["dragleave","drop"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev=="drop"||e.target===d)d.classList.remove("hot")}));
++document.addEventListener("drop",e=>{if(e.dataTransfer.files.length)upload(e.dataTransfer.files)});
++go("Roms");
++</script>
++</body>
++</html>
 diff --git a/workspace/all/gametime/Makefile b/workspace/all/gametime/Makefile
 index 25363ba..49a7b66 100644
 --- a/workspace/all/gametime/Makefile
@@ -9182,7 +11103,7 @@ index a1ec2a3..f0d72ad 100644
  			label_layout.ws[i] = w;
  			x += w + (i + 1 < tab_count ? TAB_LABEL_GAP : 0);
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..be66e29 100644
+index 3eed737..d39a0e1 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -9211,10 +11132,12 @@ index 3eed737..be66e29 100644
  	if (camel_split && textWidth(f, buf) > max_w)
  		Tiles_camelSplit(buf, sizeof(buf));
  	GFX_wrapText(f, buf, max_w, max_lines);
-@@ -1120,11 +1121,23 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1120,25 @@ const char* Tiles_toolIcon(const char* pak_name) {
+ 		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
- 	};
++		{"File Transfer", "menu_icon_transfer.png"},
++	};
 +	// NX Redux RU tools have Cyrillic names, which looseMatch (ASCII letters
 +	// and digits only) cannot tell apart: match those exactly first.
 +	static const struct {
@@ -9222,7 +11145,7 @@ index 3eed737..be66e29 100644
 +		const char* icon;
 +	} ru_map[] = {
 +		{"Русские названия игр", "menu_icon_rugames.png"},
-+	};
+ 	};
  	if (!pak_name)
  		return NULL;
  	size_t len = strlen(pak_name);
@@ -9467,10 +11390,18 @@ index 3dd9144..d1a18a3 100644
  	GFX_wrapText(font.small, text, w, 0);
  	PAD_reset();
 diff --git a/workspace/all/settings/settings_updater.c b/workspace/all/settings/settings_updater.c
-index 1d35ffc..5874333 100644
+index 1d35ffc..afdf7bd 100644
 --- a/workspace/all/settings/settings_updater.c
 +++ b/workspace/all/settings/settings_updater.c
-@@ -37,8 +37,15 @@
+@@ -28,6 +28,7 @@
+ #include "ui_menubar.h"
+ #include "wget_fetch.h"
+ #include "updater_url.h"
++#include "i18n.h"
+ #include <ctype.h>
+ #include <signal.h>
+ #include <strings.h>
+@@ -37,8 +38,15 @@
  // Configuration
  // ============================================
  
@@ -9488,6 +11419,143 @@ index 1d35ffc..5874333 100644
  // Web endpoint that 302-redirects to /releases/tag/<TAG>; unlike
  // api.github.com it is not subject to the 60 req/hour per-IP rate limit.
  #define UPDATER_WEB_LATEST_URL \
+@@ -167,6 +175,50 @@ static int run_command(char* const argv[]) {
+ 	return -1;
+ }
+ 
++// Like run_command, but reads 7-Zip's progress (-bsp1: "NN%" on stdout) and
++// maps it into *pct as lo..hi, so the install page can show a real bar.
++static int run_command_progress(char* const argv[], volatile int* pct, int lo, int hi) {
++	int fds[2];
++	if (pipe(fds) != 0)
++		return run_command(argv);
++	pid_t pid = fork();
++	if (pid < 0) {
++		close(fds[0]);
++		close(fds[1]);
++		return -1;
++	}
++	if (pid == 0) {
++		freopen("/dev/null", "w", stderr);
++		dup2(fds[1], STDOUT_FILENO);
++		close(fds[0]);
++		close(fds[1]);
++		execvp(argv[0], argv);
++		_exit(127);
++	}
++	close(fds[1]);
++	char buf[512];
++	int num = -1;
++	ssize_t r;
++	while ((r = read(fds[0], buf, sizeof(buf))) > 0) {
++		for (ssize_t i = 0; i < r; i++) {
++			char c = buf[i];
++			if (c >= '0' && c <= '9')
++				num = (num < 0 ? 0 : num * 10) + (c - '0');
++			else {
++				if (c == '%' && num >= 0 && num <= 100)
++					*pct = lo + num * (hi - lo) / 100;
++				num = -1;
++			}
++		}
++	}
++	close(fds[0]);
++	int status;
++	waitpid(pid, &status, 0);
++	if (WIFEXITED(status))
++		return WEXITSTATUS(status);
++	return -1;
++}
++
+ // ============================================
+ // Background auto-check thread
+ // ============================================
+@@ -256,6 +308,7 @@ static void process_auto_check_result(void) {
+ typedef struct {
+ 	volatile int done;
+ 	volatile int success;
++	volatile int pct; // 0..100 over both passes
+ 	char error[256];
+ } ExtractContext;
+ 
+@@ -269,15 +322,16 @@ static void* extract_thread(void* arg) {
+ 	// so that part only adds what is missing (-aos). The system parts -
+ 	// MinUI.zip, the pakz, the stock-launcher shim and the shader sources -
+ 	// are always replaced (-aoa) in a second pass.
+-	char* user_argv[] = {UPDATER_7Z, "x", DOWNLOAD_PATH, out_arg, "-aos",
++	char* user_argv[] = {UPDATER_7Z, "x", DOWNLOAD_PATH, out_arg, "-aos", "-bsp1", "-bso0",
+ 						 "-x!MinUI.zip", "-x!*.pakz", "-x!trimui", "-x!README.txt",
+ 						 "-x!Shaders/glsl", NULL};
+-	char* system_argv[] = {UPDATER_7Z, "x", DOWNLOAD_PATH, out_arg, "-aoa",
++	char* system_argv[] = {UPDATER_7Z, "x", DOWNLOAD_PATH, out_arg, "-aoa", "-bsp1", "-bso0",
+ 						   "MinUI.zip", "*.pakz", "trimui", "README.txt", "Shaders/glsl", NULL};
+ 
+-	int ret = run_command(user_argv);
++	// the card skeleton is small; MinUI.zip (the system) is most of the bytes
++	int ret = run_command_progress(user_argv, &ctx->pct, 0, 15);
+ 	if (ret == 0)
+-		ret = run_command(system_argv);
++		ret = run_command_progress(system_argv, &ctx->pct, 15, 100);
+ 	if (ret != 0) {
+ 		// Don't leave the zip in the card root: a retry downloads it again,
+ 		// and Windows Explorer prompts for a "multi-volume set" on a bad zip.
+@@ -626,10 +680,12 @@ static void do_install(SDL_Surface* screen, ReleaseInfo* release) {
+ 		int eta_sec = dl_ctx.eta;
+ 
+ 		char dl_status[256];
++		bool ru = I18N_enabled();
+ 		if (progress_pct > 0)
+-			snprintf(dl_status, sizeof(dl_status), "%s (%d%%)", release->tag_name, progress_pct);
++			snprintf(dl_status, sizeof(dl_status), ru ? "Шаг 1 из 3 · скачивание %s — %d%%" : "Step 1 of 3 · downloading %s — %d%%",
++					 release->tag_name, progress_pct);
+ 		else
+-			snprintf(dl_status, sizeof(dl_status), "%s - Connecting...", release->tag_name);
++			snprintf(dl_status, sizeof(dl_status), ru ? "Шаг 1 из 3 · подключение…" : "Step 1 of 3 · connecting…");
+ 
+ 		char speed_str[32] = "";
+ 		char eta_str[32] = "";
+@@ -668,7 +724,9 @@ static void do_install(SDL_Surface* screen, ReleaseInfo* release) {
+ 
+ 	// --- Verify integrity before extracting over the system partition ---
+ 	{
+-		render_update_page(screen, "Verifying Update", "Checking download...", -1, NULL, NULL, 0);
++		render_update_page(screen, "Verifying Update",
++						   I18N_enabled() ? "Шаг 2 из 3 · проверка скачанного файла" : "Step 2 of 3 · checking the download",
++						   -1, NULL, NULL, 0);
+ 		int vr = verify_update_hash(DOWNLOAD_PATH, release->expected_sha256);
+ 		if (vr < 0) { // -1 = mismatch (corrupted download); 0 = nothing to check
+ 			unlink(DOWNLOAD_PATH);
+@@ -693,8 +751,12 @@ static void do_install(SDL_Surface* screen, ReleaseInfo* release) {
+ 	while (!ex.done) {
+ 		GFX_startFrame();
+ 		PAD_poll();
+-		render_update_page(screen, "Installing Update",
+-						   "Please do not power off...", -1, NULL, NULL, 0);
++		char st[160];
++		bool ru = I18N_enabled();
++		snprintf(st, sizeof(st), ru ? "Шаг 3 из 3 · установка — %d%%" : "Step 3 of 3 · installing — %d%%", ex.pct);
++		// the detail line sits under the bar: keep the warning in sight the whole time
++		render_update_page(screen, "Installing Update", st, ex.pct,
++						   ru ? "Не выключайте приставку" : "Do not power off", NULL, 0);
+ 	}
+ 	__sync_synchronize();
+ 	pthread_join(tid, NULL);
+@@ -709,9 +771,12 @@ static void do_install(SDL_Surface* screen, ReleaseInfo* release) {
+ 	// --- Reboot ---
+ 	PWR_enableSleep();
+ 	PWR_enableAutosleep();
+-	render_update_page(screen, "Update Complete",
+-					   "Rebooting...", -1, NULL, NULL, 0);
+-	sleep(2);
++	for (int left = 3; left > 0; left--) {
++		char st[128];
++		snprintf(st, sizeof(st), I18N_enabled() ? "Готово. Перезагрузка через %d…" : "Done. Rebooting in %d…", left);
++		render_update_page(screen, "Update Complete", st, 100, NULL, NULL, 0);
++		sleep(1);
++	}
+ 	system("reboot");
+ }
+ 
 diff --git a/workspace/all/show2/show2.cpp b/workspace/all/show2/show2.cpp
 index 9537c8d..127c147 100644
 --- a/workspace/all/show2/show2.cpp
