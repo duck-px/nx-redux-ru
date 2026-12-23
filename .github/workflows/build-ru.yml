@@ -18,13 +18,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # the build publishes its firmware as a Release of this repository
 
 env:
   PLATFORM: tg5040
   UPSTREAM: nx-redux/nx-handheld
   REF: v2.5.1
   DEVICE: brickpro
+  # This build's version: the original's tag plus "-ru" and the run number, so each build is newer than the last.
+  # The firmware stores it (version.txt) and its updater compares it with this repository's latest Release.
+  RU_TAG: v2.5.1-ru${{ github.run_number }}
 
 jobs:
   core-matrix:
@@ -198,10 +201,31 @@ jobs:
             brick)    DEV="brick=tg5040,768p,1024x768" ;;
             smartpro) DEV="smartpro=tg5040,720p,1280x720" ;;
           esac
-          make package DEVICES="$DEV" BUILD_TAG=${{ env.REF }} RELEASE_NAME=NXRedux-${{ env.REF }}-RU
+          make package DEVICES="$DEV" BUILD_TAG=${{ env.RU_TAG }} RELEASE_NAME=NXRedux-${{ env.RU_TAG }}
 
       - name: Upload firmware
         uses: actions/upload-artifact@v6.0.0
         with:
           name: NXRedux-RU
           path: releases/*.zip
+
+      - name: Publish Release
+        # The asset keeps the original's naming (NXRedux-<tag>-<device>.zip): the on-device updater builds its
+        # download URL from the tag alone.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<EOF
+          Русская версия NX Redux 2.5.1, сборка ${RU_TAG}.
+
+          **Установка:** распакуйте zip в корень SD-карты с заменой файлов и включите приставку.
+          **Обновление:** Настройки → Об устройстве → Обновление — приставка скачает эту версию сама.
+
+          Подробности — в README репозитория.
+          EOF
+          gh release create "$RU_TAG" releases/*.zip \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "NX Redux 2.5.1 на русском · ${RU_TAG#v2.5.1-}" \
+            --notes-file notes.md \
+            --latest
