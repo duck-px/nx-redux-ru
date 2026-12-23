@@ -3613,6 +3613,719 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
+new file mode 100755
+index 0000000..fb2b516
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
+@@ -0,0 +1,17 @@
++#!/bin/sh
++# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
++# runs it once. No network.
++set -u
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++fail() { echo "ERROR: $1"; exit 1; }
++echo "@20 Копирую инструмент..."
++mkdir -p "$TOOLS_PAK" || fail "cannot create the pak"
++for f in launch.sh apply.sh apply.awk names.tsv; do
++	cp -f "$CATALOG_DIR/pak/$f" "$TOOLS_PAK/$f" || fail "copy failed ($f)"
++done
++chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
++echo "@50 Ищу игры..."
++n=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++echo "@100 Готово"
++echo "Добавлено русских названий: ${n:-0}"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
+new file mode 100644
+index 0000000..6066924
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
+@@ -0,0 +1,8 @@
++name=Русские названия игр
++category=TOOL
++platforms=tg5040 tg5050
++version_source=internal
++version=2026-12-23
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте инструмент «Русские названия игр», чтобы досчитать их.
++size_mb=1
++done_msg=Готово. Названия игр теперь на русском. Для новых игр откройте «Русские названия игр» в Инструментах.
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
+new file mode 100644
+index 0000000..3a2ce4a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
+@@ -0,0 +1,45 @@
++# NX Redux RU: Russian game titles for map.txt.
++# Input (stdin): one directory entry per line, from `ls -1p` (dirs end in /).
++# -v dict=<names.tsv> -v map=<dir>/map.txt
++# Output: "<entry>\t<Russian name>" for each entry that the dictionary knows
++# and that map.txt does not name yet (the user's own aliases are never touched).
++function norm(s) {
++	s = tolower(s)
++	gsub(/&/, " and ", s)
++	gsub(/['`’]/, "", s)
++	gsub(/\([^)]*\)/, " ", s)
++	gsub(/\[[^]]*\]/, " ", s)
++	gsub(/[^a-z0-9]+/, " ", s)
++	s = " " s " "
++	while (sub(/ the /, " ", s)) ;
++	gsub(/^ +| +$/, "", s)
++	return s
++}
++BEGIN {
++	FS = "\t"
++	while ((getline line < dict) > 0) {
++		if (line == "" || substr(line, 1, 1) == "#") continue
++		n = split(line, f, "\t")
++		if (n < 2) continue
++		k = norm(f[1])
++		if (k != "" && !(k in ru)) ru[k] = f[2]
++	}
++	close(dict)
++	while ((getline line < map) > 0) {
++		split(line, f, "\t")
++		have[f[1]] = 1
++	}
++	close(map)
++}
++{
++	name = $0
++	isdir = 0
++	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
++	if (name == "" || substr(name, 1, 1) == "." || name in have) next
++	low = tolower(name)
++	if (!isdir && low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|m3u8|dat)$/) next
++	base = name
++	if (!isdir && match(base, /\.[A-Za-z0-9]+$/) && RLENGTH <= 6) base = substr(base, 1, RSTART - 1)
++	k = norm(base)
++	if (k in ru) print name "\t" ru[k]
++}
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
+new file mode 100755
+index 0000000..1d6360d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
++#   apply.sh apply   - add names for games that have none yet
++#   apply.sh remove  - take back exactly the lines this tool added
++# Every added line is recorded in the manifest, so removal never touches the
++# names the user typed with Rename Rom. Busybox sh + awk. Prints a summary.
++set -u
++HERE="$(cd "$(dirname "$0")" && pwd)"
++SD="${SDCARD_PATH:-/mnt/SDCARD}"
++ROMS="$SD/Roms"
++STATE="$SD/.userdata/shared/xtras"
++MANIFEST="$STATE/ru-names.manifest"
++mkdir -p "$STATE"
++TAB="$(printf '\t')"
++
++bust_caches() {
++	for d in "$SD"/.userdata/*/; do
++		rm -f "$d/emulist_cache.txt" "$d/romindex_cache.txt" 2>/dev/null
++	done
++}
++
++if [ "${1:-apply}" = "remove" ]; then
++	[ -f "$MANIFEST" ] || { echo "0"; exit 0; }
++	removed=0
++	for dir in $(cut -f1 "$MANIFEST" | sort -u | tr ' ' '\001'); do
++		dir="$(echo "$dir" | tr '\001' ' ')"
++		m="$dir/map.txt"
++		[ -f "$m" ] || continue
++		grep -F "$dir$TAB" "$MANIFEST" | while IFS= read -r l; do printf '%s\n' "${l#"$dir$TAB"}"; done > "$m.ru-del"
++		cnt=$(wc -l < "$m.ru-del")
++		grep -vxF -f "$m.ru-del" "$m" > "$m.ru-new"
++		rm -f "$m.ru-del"
++		if [ -s "$m.ru-new" ]; then mv -f "$m.ru-new" "$m"; else rm -f "$m.ru-new" "$m"; fi
++		removed=$((removed + cnt))
++	done
++	rm -f "$MANIFEST"
++	bust_caches
++	sync
++	echo "$removed"
++	exit 0
++fi
++
++added=0
++for dir in "$ROMS"/*/; do
++	[ -d "$dir" ] || continue
++	dir="${dir%/}"
++	m="$dir/map.txt"
++	new="$(ls -1p "$dir" 2>/dev/null | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk")"
++	[ -n "$new" ] || continue
++	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
++	printf '%s\n' "$new" >> "$m"
++	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
++	added=$((added + $(printf '%s\n' "$new" | wc -l)))
++done
++bust_caches
++sync
++echo "$added"
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
+new file mode 100755
+index 0000000..33fee60
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
++# newly copied games. Existing names (including your own) are kept.
++cd "$(dirname "$0")"
++exec >"$LOGS_PATH/ru-names.txt" 2>&1
++SHOW="show2.elf"
++command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
++[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++n=$(sh ./apply.sh apply)
++killall -9 show2.elf >/dev/null 2>&1
++if [ -n "$SHOW" ]; then
++	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
++		--hint="Свои названия не меняются" --timeout=3
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
+new file mode 100644
+index 0000000..b8b0492
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
+@@ -0,0 +1,411 @@
++# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
++# --- NES / Dendy ---
++Super Mario Bros.	Супер Марио Брос.
++Super Mario Bros. 2	Супер Марио Брос. 2
++Super Mario Bros. 3	Супер Марио Брос. 3
++Battle City	Танчики (Battle City)
++Tank 1990	Танчики 1990
++Duck Hunt	Охота на уток
++Tetris	Тетрис
++Contra	Контра
++Super C	Супер Контра
++Chip 'n Dale - Rescue Rangers	Чип и Дейл спешат на помощь
++Chip 'n Dale - Rescue Rangers 2	Чип и Дейл спешат на помощь 2
++DuckTales	Утиные истории
++DuckTales 2	Утиные истории 2
++Teenage Mutant Ninja Turtles	Черепашки-ниндзя
++Teenage Mutant Ninja Turtles II - The Arcade Game	Черепашки-ниндзя 2
++Teenage Mutant Ninja Turtles III - The Manhattan Project	Черепашки-ниндзя 3: Манхэттенский проект
++Teenage Mutant Ninja Turtles - Tournament Fighters	Черепашки-ниндзя: Турнир бойцов
++Darkwing Duck	Чёрный Плащ
++TaleSpin	Чудеса на виражах
++Bomberman	Бомбермен
++Bomberman II	Бомбермен 2
++Pac-Man	Пакман
++Galaxian	Галаксиан
++Galaga	Галага
++Ice Climber	Ледолаз
++Excitebike	Экстрим на мотоцикле (Excitebike)
++Balloon Fight	Воздушные шары (Balloon Fight)
++Circus Charlie	Цирк Чарли
++Road Fighter	Гонщик (Road Fighter)
++Lode Runner	Лоде Раннер
++Mappy	Мышка-полицейский (Mappy)
++Popeye	Моряк Попай
++Donkey Kong	Донки Конг
++Donkey Kong Jr.	Донки Конг-младший
++Mario Bros.	Братья Марио
++Kung Fu	Кунг-фу
++Spartan X	Кунг-фу (Spartan X)
++Double Dragon	Двойной дракон
++Double Dragon II - The Revenge	Двойной дракон 2: Месть
++Double Dragon III - The Sacred Stones	Двойной дракон 3: Священные камни
++Battletoads	Боевые жабы
++Battletoads & Double Dragon	Боевые жабы и Двойной дракон
++Ninja Gaiden	Ниндзя Гайден
++Mega Man	Мегамен
++Mega Man 2	Мегамен 2
++Mega Man 3	Мегамен 3
++Mega Man 4	Мегамен 4
++Mega Man 5	Мегамен 5
++Mega Man 6	Мегамен 6
++Castlevania	Кастлвания
++Castlevania II - Simon's Quest	Кастлвания 2: Поиски Саймона
++Castlevania III - Dracula's Curse	Кастлвания 3: Проклятие Дракулы
++Metroid	Метроид
++Legend of Zelda, The	Легенда о Зельде
++Zelda II - The Adventure of Link	Зельда 2: Приключения Линка
++Kirby's Adventure	Приключения Кирби
++Adventure Island	Остров приключений
++Adventure Island II	Остров приключений 2
++Adventure Island 3	Остров приключений 3
++Jackal	Шакал
++Top Gun	Лучший стрелок
++Rush'n Attack	Зелёный берет
++Green Beret	Зелёный берет
++City Connection	Прыгающая машинка (City Connection)
++Bump 'n' Jump	Прыг-скок (Bump 'n' Jump)
++Snow Bros.	Снежные братья
++Little Nemo - The Dream Master	Маленький Немо: Повелитель снов
++Felix the Cat	Кот Феликс
++Tom & Jerry	Том и Джерри
++Tom & Jerry - The Ultimate Game of Cat and Mouse!	Том и Джерри
++Jungle Book, The	Книга джунглей
++Aladdin	Аладдин
++Lion King, The	Король Лев
++Gargoyle's Quest II	Квест горгульи 2
++Robocop	Робокоп
++RoboCop	Робокоп
++RoboCop 2	Робокоп 2
++RoboCop 3	Робокоп 3
++Terminator 2 - Judgment Day	Терминатор 2: Судный день
++Jurassic Park	Парк юрского периода
++Home Alone	Один дома
++Home Alone 2 - Lost in New York	Один дома 2: Затерянный в Нью-Йорке
++Prince of Persia	Принц Персии
++Bucky O'Hare	Баки О'Хэр
++Mighty Final Fight	Могучий последний бой
++Captain Tsubasa	Капитан Цубаса
++Captain Tsubasa Vol. II - Super Striker	Капитан Цубаса 2
++Goal!	Гол!
++Goal! Two	Гол! 2
++Tecmo World Cup Soccer	Чемпионат мира по футболу (Tecmo)
++Ice Hockey	Хоккей
++Golf	Гольф
++Tennis	Теннис
++Track & Field	Лёгкая атлетика
++Pinball	Пинбол
++Arkanoid	Арканоид
++Dr. Mario	Доктор Марио
++Puzzle	Пазл
++Yoshi	Йоши
++Yoshi's Cookie	Печеньки Йоши
++Wrecking Crew	Бригада разрушителей
++Rescue Rangers	Чип и Дейл спешат на помощь
++Mickey Mousecapade	Приключения Микки Мауса
++Duck Tales	Утиные истории
++Gremlins 2 - The New Batch	Гремлины 2
++Ghostbusters	Охотники за привидениями
++Ghostbusters II	Охотники за привидениями 2
++Smurfs, The	Смурфики
++Flintstones, The - The Rescue of Dino & Hoppy	Флинтстоуны: Спасение Дино и Хоппи
++Jetsons, The - Cogswell's Caper!	Джетсоны
++Addams Family, The	Семейка Аддамс
++Simpsons, The - Bart vs. the Space Mutants	Симпсоны: Барт против космических мутантов
++Pirates!	Пираты!
++Moon Crystal	Лунный кристалл
++Shadow of the Ninja	Тень ниндзя
++Vice - Project Doom	Вайс: Проект «Судный день»
++Journey to Silius	Путешествие на Силиус
++Blaster Master	Мастер бластера
++Ducktales	Утиные истории
++# --- Sega Mega Drive / Genesis ---
++Sonic the Hedgehog	Ёжик Соник
++Sonic the Hedgehog 2	Ёжик Соник 2
++Sonic the Hedgehog 3	Ёжик Соник 3
++Sonic & Knuckles	Соник и Наклз
++Sonic 3D Blast	Соник 3D
++Sonic Spinball	Соник Спинбол
++Dr. Robotnik's Mean Bean Machine	Злобная фасолевая машина доктора Роботника
++Streets of Rage	Улицы гнева
++Streets of Rage 2	Улицы гнева 2
++Streets of Rage 3	Улицы гнева 3
++Golden Axe	Золотая секира
++Golden Axe II	Золотая секира 2
++Golden Axe III	Золотая секира 3
++Comix Zone	Комикс Зон
++Earthworm Jim	Червяк Джим
++Earthworm Jim 2	Червяк Джим 2
++Mortal Kombat	Мортал Комбат
++Mortal Kombat II	Мортал Комбат 2
++Mortal Kombat 3	Мортал Комбат 3
++Ultimate Mortal Kombat 3	Мортал Комбат 3 Ultimate
++Street Fighter II' - Special Champion Edition	Уличный боец 2: Специальное чемпионское издание
++Super Street Fighter II	Супер Уличный боец 2
++Toy Story	История игрушек
++Lion King, The	Король Лев
++Aladdin	Аладдин
++Jungle Book, The	Книга джунглей
++Pocahontas	Покахонтас
++Mickey Mania - The Timeless Adventures of Mickey Mouse	Микки Мания
++Castle of Illusion Starring Mickey Mouse	Замок иллюзий с Микки Маусом
++World of Illusion Starring Mickey Mouse and Donald Duck	Мир иллюзий: Микки Маус и Дональд Дак
++QuackShot Starring Donald Duck	Дональд Дак: Кряк-шот
++Rock n' Roll Racing	Рок-н-ролл гонки
++Road Rash	Дорожная ярость
++Road Rash II	Дорожная ярость 2
++Road Rash 3	Дорожная ярость 3
++Desert Strike - Return to the Gulf	Удар в пустыне
++Jungle Strike	Удар в джунглях
++Urban Strike	Удар по городу
++Vectorman	Вектормен
++Vectorman 2	Вектормен 2
++Ecco the Dolphin	Дельфин Экко
++Ecco - The Tides of Time	Дельфин Экко: Приливы времени
++Shinobi III - Return of the Ninja Master	Шиноби 3: Возвращение мастера ниндзя
++Revenge of Shinobi, The	Месть Шиноби
++Beyond Oasis	По ту сторону оазиса
++Story of Thor, The	История Тора
++Phantasy Star IV	Фэнтези Стар 4
++Shining Force	Сияющая сила
++Shining Force II	Сияющая сила 2
++Gunstar Heroes	Герои Ганстар
++Contra - Hard Corps	Контра: Хард Корпс
++Castlevania - Bloodlines	Кастлвания: Кровные узы
++Batman Returns	Бэтмен возвращается
++Spider-Man	Человек-паук
++Spider-Man and Venom - Maximum Carnage	Человек-паук и Веном: Максимальная резня
++X-Men	Люди Икс
++X-Men 2 - Clone Wars	Люди Икс 2: Войны клонов
++Teenage Mutant Ninja Turtles - The Hyperstone Heist	Черепашки-ниндзя: Похищение гиперкамня
++Tiny Toon Adventures - Buster's Hidden Treasure	Приключения мультяшек: Сокровища Бастера
++Tiny Toon Adventures - Acme All-Stars	Приключения мультяшек: Звёзды Акме
++Taz-Mania	Таз-Мания
++Cool Spot	Крутое пятно
++Zombies Ate My Neighbors	Зомби съели моих соседей
++Battletoads	Боевые жабы
++Micro Machines	Микромашинки
++Micro Machines 2 - Turbo Tournament	Микромашинки 2: Турбо-турнир
++Alex Kidd in the Enchanted Castle	Алекс Кидд в заколдованном замке
++Chip 'n Dale	Чип и Дейл
++Flintstones, The	Флинтстоуны
++Ren & Stimpy Show, The - Stimpy's Invention	Шоу Рена и Стимпи
++Pinocchio	Пиноккио
++Lost Vikings, The	Потерявшиеся викинги
++Dune II - The Battle for Arrakis	Дюна 2: Битва за Арракис
++Mutant League Football	Лига мутантов: Футбол
++FIFA Soccer 95	ФИФА 95
++FIFA Soccer 96	ФИФА 96
++FIFA 97	ФИФА 97
++FIFA 98 - Road to World Cup	ФИФА 98: Дорога на чемпионат мира
++NHL '94	НХЛ 94
++NHL 97	НХЛ 97
++# --- SNES ---
++Super Mario World	Супер Марио Ворлд
++Super Mario World 2 - Yoshi's Island	Супер Марио Ворлд 2: Остров Йоши
++Super Mario Kart	Супер Марио Карт
++Super Mario All-Stars	Супер Марио: Все звёзды
++Super Mario RPG - Legend of the Seven Stars	Супер Марио РПГ: Легенда семи звёзд
++Legend of Zelda, The - A Link to the Past	Легенда о Зельде: Связь с прошлым
++Super Metroid	Супер Метроид
++Donkey Kong Country	Страна Донки Конга
++Donkey Kong Country 2 - Diddy's Kong Quest	Страна Донки Конга 2: Приключение Дидди
++Donkey Kong Country 3 - Dixie Kong's Double Trouble!	Страна Донки Конга 3: Двойные неприятности Дикси
++Chrono Trigger	Хроно Триггер
++Final Fantasy II	Последняя фантазия 2
++Final Fantasy III	Последняя фантазия 3
++Final Fantasy VI	Последняя фантазия 6
++Secret of Mana	Тайна Маны
++EarthBound	ЭртБаунд
++Kirby Super Star	Кирби: Суперзвезда
++Kirby's Dream Land 3	Страна грёз Кирби 3
++Mega Man X	Мегамен Икс
++Mega Man X2	Мегамен Икс 2
++Mega Man X3	Мегамен Икс 3
++Super Castlevania IV	Супер Кастлвания 4
++Contra III - The Alien Wars	Контра 3: Войны с пришельцами
++Street Fighter II - The World Warrior	Уличный боец 2: Воин мира
++Super Street Fighter II - The New Challengers	Супер Уличный боец 2: Новые соперники
++Street Fighter II Turbo	Уличный боец 2 Турбо
++Teenage Mutant Ninja Turtles IV - Turtles in Time	Черепашки-ниндзя 4: Черепашки во времени
++F-Zero	Эф-Зеро
++Star Fox	Звёздный лис
++Pilotwings	Крылья пилота
++Super Punch-Out!!	Супер Панч-Аут!!
++Super Bomberman	Супер Бомбермен
++Super Bomberman 2	Супер Бомбермен 2
++Tetris Attack	Тетрис Атака
++Prince of Persia	Принц Персии
++Lion King, The	Король Лев
++Aladdin	Аладдин
++Goof Troop	Команда Гуфи
++Rock n' Roll Racing	Рок-н-ролл гонки
++Lost Vikings, The	Потерявшиеся викинги
++Killer Instinct	Инстинкт убийцы
++ActRaiser	Актрейзер
++Ogre Battle - The March of the Black Queen	Битва огров: Марш Чёрной королевы
++Harvest Moon	Урожайная луна
++Super Ghouls'n Ghosts	Супер Упыри и призраки
++Demon's Crest	Герб демона
++Breath of Fire	Дыхание огня
++Breath of Fire II	Дыхание огня 2
++Illusion of Gaia	Иллюзия Гайи
++Terranigma	Терранигма
++Earthworm Jim	Червяк Джим
++Earthworm Jim 2	Червяк Джим 2
++Mortal Kombat	Мортал Комбат
++Mortal Kombat II	Мортал Комбат 2
++Ultimate Mortal Kombat 3	Мортал Комбат 3 Ultimate
++# --- Game Boy / Game Boy Color ---
++Tetris	Тетрис
++Super Mario Land	Супер Марио Ленд
++Super Mario Land 2 - 6 Golden Coins	Супер Марио Ленд 2: 6 золотых монет
++Wario Land - Super Mario Land 3	Варио Ленд: Супер Марио Ленд 3
++Wario Land II	Варио Ленд 2
++Wario Land 3	Варио Ленд 3
++Kirby's Dream Land	Страна грёз Кирби
++Kirby's Dream Land 2	Страна грёз Кирби 2
++Legend of Zelda, The - Link's Awakening	Легенда о Зельде: Пробуждение Линка
++Legend of Zelda, The - Link's Awakening DX	Легенда о Зельде: Пробуждение Линка DX
++Legend of Zelda, The - Oracle of Ages	Легенда о Зельде: Оракул эпох
++Legend of Zelda, The - Oracle of Seasons	Легенда о Зельде: Оракул сезонов
++Metroid II - Return of Samus	Метроид 2: Возвращение Самус
++Pokemon - Red Version	Покемон: Красная версия
++Pokemon - Blue Version	Покемон: Синяя версия
++Pokemon - Yellow Version - Special Pikachu Edition	Покемон: Жёлтая версия — издание Пикачу
++Pokemon - Gold Version	Покемон: Золотая версия
++Pokemon - Silver Version	Покемон: Серебряная версия
++Pokemon - Crystal Version	Покемон: Кристальная версия
++Pokemon Pinball	Покемон Пинбол
++Pokemon Trading Card Game	Покемон: Коллекционная карточная игра
++Dr. Mario	Доктор Марио
++Donkey Kong Land	Земля Донки Конга
++Mega Man - Dr. Wily's Revenge	Мегамен: Месть доктора Вайли
++Castlevania - The Adventure	Кастлвания: Приключение
++Castlevania II - Belmont's Revenge	Кастлвания 2: Месть Бельмонта
++Gargoyle's Quest	Квест горгульи
++Mario Golf	Марио Гольф
++Mario Tennis	Марио Теннис
++Shantae	Шантэ
++Harvest Moon GBC	Урожайная луна GBC
++Dragon Warrior Monsters	Монстры Воина дракона
++Bomberman Quest	Квест Бомбермена
++# --- Game Boy Advance ---
++Pokemon - Ruby Version	Покемон: Рубиновая версия
++Pokemon - Sapphire Version	Покемон: Сапфировая версия
++Pokemon - Emerald Version	Покемон: Изумрудная версия
++Pokemon - FireRed Version	Покемон: Огненно-красная версия
++Pokemon - LeafGreen Version	Покемон: Листово-зелёная версия
++Pokemon Mystery Dungeon - Red Rescue Team	Покемон: Таинственное подземелье — Красная команда спасателей
++Legend of Zelda, The - The Minish Cap	Легенда о Зельде: Шапка минишей
++Legend of Zelda, The - A Link to the Past & Four Swords	Легенда о Зельде: Связь с прошлым и Четыре меча
++Metroid Fusion	Метроид Фьюжн
++Metroid - Zero Mission	Метроид: Нулевая миссия
++Super Mario Advance	Супер Марио Эдванс
++Super Mario Advance 2 - Super Mario World	Супер Марио Эдванс 2: Супер Марио Ворлд
++Super Mario Advance 3 - Yoshi's Island	Супер Марио Эдванс 3: Остров Йоши
++Super Mario Advance 4 - Super Mario Bros. 3	Супер Марио Эдванс 4: Супер Марио Брос. 3
++Mario Kart - Super Circuit	Марио Карт: Супер трасса
++Mario & Luigi - Superstar Saga	Марио и Луиджи: Сага суперзвёзд
++Mario vs. Donkey Kong	Марио против Донки Конга
++Kirby - Nightmare in Dream Land	Кирби: Кошмар в Стране грёз
++Kirby & The Amazing Mirror	Кирби и Волшебное зеркало
++WarioWare, Inc. - Mega Microgame$!	ВариоВэр: Мега-микроигры!
++Wario Land 4	Варио Ленд 4
++Castlevania - Circle of the Moon	Кастлвания: Круг луны
++Castlevania - Harmony of Dissonance	Кастлвания: Гармония диссонанса
++Castlevania - Aria of Sorrow	Кастлвания: Ария скорби
++Golden Sun	Золотое солнце
++Golden Sun - The Lost Age	Золотое солнце: Утраченная эпоха
++Advance Wars	Войны Эдванс
++Advance Wars 2 - Black Hole Rising	Войны Эдванс 2: Восход Чёрной дыры
++Fire Emblem	Огненная эмблема
++Fire Emblem - The Sacred Stones	Огненная эмблема: Священные камни
++Final Fantasy Tactics Advance	Последняя фантазия: Тактика Эдванс
++Mega Man Zero	Мегамен Зеро
++Mega Man Battle Network	Мегамен: Боевая сеть
++Sonic Advance	Соник Эдванс
++Sonic Advance 2	Соник Эдванс 2
++Sonic Advance 3	Соник Эдванс 3
++Minish Cap	Легенда о Зельде: Шапка минишей
++Harvest Moon - Friends of Mineral Town	Урожайная луна: Друзья Минерал-тауна
++Tony Hawk's Pro Skater 2	Тони Хоук: Про Скейтер 2
++Mother 3	Мама 3
++Drill Dozer	Бурильщица
++Astro Boy - Omega Factor	Астробой: Фактор Омега
++Ninja Five-O	Ниндзя Файв-О
++Gunstar Super Heroes	Герои Ганстар: Супергерои
++# --- PlayStation ---
++Crash Bandicoot	Крэш Бандикут
++Crash Bandicoot 2 - Cortex Strikes Back	Крэш Бандикут 2: Кортекс наносит ответный удар
++Crash Bandicoot - Warped	Крэш Бандикут 3: Искривление
++Crash Team Racing	Гонки команды Крэша
++Spyro the Dragon	Дракончик Спайро
++Spyro 2 - Ripto's Rage!	Спайро 2: Ярость Рипто
++Spyro - Year of the Dragon	Спайро: Год дракона
++Final Fantasy VII	Последняя фантазия 7
++Final Fantasy VIII	Последняя фантазия 8
++Final Fantasy IX	Последняя фантазия 9
++Final Fantasy Tactics	Последняя фантазия: Тактика
++Resident Evil	Обитель зла
++Resident Evil 2	Обитель зла 2
++Resident Evil 3 - Nemesis	Обитель зла 3: Немезида
++Resident Evil - Director's Cut	Обитель зла: Режиссёрская версия
++Silent Hill	Сайлент Хилл
++Metal Gear Solid	Метал Гир Солид
++Castlevania - Symphony of the Night	Кастлвания: Симфония ночи
++Tekken	Теккен
++Tekken 2	Теккен 2
++Tekken 3	Теккен 3
++Gran Turismo	Гран Туризмо
++Gran Turismo 2	Гран Туризмо 2
++Tony Hawk's Pro Skater	Тони Хоук: Про Скейтер
++Tony Hawk's Pro Skater 2	Тони Хоук: Про Скейтер 2
++Driver	Водитель
++Driver 2	Водитель 2
++Need for Speed - High Stakes	Жажда скорости: Высокие ставки
++Need for Speed III - Hot Pursuit	Жажда скорости 3: Горячая погоня
++Need for Speed - Porsche Unleashed	Жажда скорости: Порше
++Medal of Honor	Медаль за отвагу
++Medal of Honor - Underground	Медаль за отвагу: Подполье
++Syphon Filter	Сифон Фильтр
++Syphon Filter 2	Сифон Фильтр 2
++Twisted Metal 2	Скрученный металл 2
++Twisted Metal 4	Скрученный металл 4
++Ape Escape	Побег обезьян
++MediEvil	Средневековье (MediEvil)
++Oddworld - Abe's Oddysee	Странный мир: Одиссея Эйба
++Oddworld - Abe's Exoddus	Странный мир: Исход Эйба
++Rayman	Рэйман
++Legacy of Kain - Soul Reaver	Наследие Каина: Похититель душ
++Parasite Eve	Ева-паразит
++Vagrant Story	История скитальца
++Chrono Cross	Хроно Кросс
++Breath of Fire III	Дыхание огня 3
++Breath of Fire IV	Дыхание огня 4
++Suikoden	Суйкоден
++Suikoden II	Суйкоден 2
++Harvest Moon - Back to Nature	Урожайная луна: Назад к природе
++Digimon World	Мир Дигимонов
++Pepsiman	Пепсимен
++PaRappa the Rapper	Рэпер ПаРаппа
++Crash Bash	Крэш Бэш
++Spider-Man	Человек-паук
++Spider-Man 2 - Enter Electro	Человек-паук 2: Явление Электро
++Mortal Kombat 4	Мортал Комбат 4
++Mortal Kombat Trilogy	Мортал Комбат Трилогия
++Street Fighter Alpha 3	Уличный боец Альфа 3
++Dino Crisis	Дино Кризис
++Dino Crisis 2	Дино Кризис 2
++Worms	Червячки
++Worms Armageddon	Червячки: Армагеддон
++FIFA 2000	ФИФА 2000
++Ridge Racer	Ридж Рейсер
++Ridge Racer Type 4	Ридж Рейсер 4
++Wipeout	Вайпаут
++Wipeout 2097	Вайпаут 2097
++Croc - Legend of the Gobbos	Крок: Легенда о Гоббо
++Jumping Flash!	Прыгающая вспышка!
++Bloody Roar	Кровавый рёв
++Bloody Roar II	Кровавый рёв 2
++Die Hard Trilogy	Крепкий орешек: Трилогия
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
+new file mode 100755
+index 0000000..cae1602
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
+@@ -0,0 +1,16 @@
++#!/bin/sh
++# Xtras catalog: remove Russian game titles - only the lines this tool added.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++echo "@20 Убираю русские названия..."
++if [ -f "$TOOLS_PAK/apply.sh" ]; then
++	SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" remove >/dev/null
++elif [ -f "$CATALOG_DIR/pak/apply.sh" ]; then
++	SDCARD_PATH="$SDCARD_PATH" sh "$CATALOG_DIR/pak/apply.sh" remove >/dev/null
++fi
++echo "@80 Удаляю инструмент..."
++rm -rf "$TOOLS_PAK"
++rm -f "$XTRAS_STATE_DIR/ru-names.version"
++echo "@100 Готово"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh
+new file mode 100755
+index 0000000..7167003
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh
+@@ -0,0 +1,30 @@
++#!/bin/sh
++# Xtras catalog: Russian radio pack (NX Redux RU). Merges stations into the
++# music player's stations.txt: keeps every station already there, skips URLs
++# that are already listed, stops at the player's limit of 32. No network.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++DIR="$SDCARD_PATH/.userdata/shared/music-player/radio"
++F="$DIR/stations.txt"
++ADDED="$XTRAS_STATE_DIR/ru-radio.added"
++MAX=32
++mkdir -p "$DIR" "$XTRAS_STATE_DIR" || { echo "ERROR: cannot create $DIR"; exit 1; }
++echo "@20 Добавляю станции..."
++# No file yet = the player shows its single built-in station; keep it.
++[ -f "$F" ] || printf '%s\n' "Hitz FM|https://stream.rcs.revma.com/488kt4sbv4uvv|Pop|More the Hitz, One the Time" > "$F"
++if [ -s "$F" ] && [ "$(tail -c1 "$F" | wc -l)" -eq 0 ]; then echo >> "$F"; fi
++n=0
++while IFS= read -r line; do
++	[ -n "$line" ] || continue
++	cnt=$(grep -c . "$F")
++	[ "$cnt" -lt "$MAX" ] || break
++	url="$(echo "$line" | cut -d'|' -f2)"
++	grep -qF "|$url|" "$F" && continue
++	printf '%s\n' "$line" >> "$F"
++	printf '%s\n' "$line" >> "$ADDED"
++	n=$((n + 1))
++done < "$CATALOG_DIR/stations-ru.txt"
++sync
++echo "@100 Готово"
++echo "Добавлено станций: $n"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt
+new file mode 100644
+index 0000000..599c272
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt
+@@ -0,0 +1,8 @@
++name=Русские радиостанции
++category=TOOL
++platforms=tg5040 tg5050
++version_source=internal
++version=2026-12-23
++desc=Добавляет в Музыку → Радио 26 русских станций: Русское Радио, Европа Плюс, Ретро FM, Авторадио, Наше Радио, Маяк, каналы Record (90-е, 80-е, Synthwave, Lo-Fi) и другие. Ваши станции сохраняются; всего в списке помещается 32 станции. Нужен Wi-Fi.
++size_mb=1
++done_msg=Готово. Откройте Музыку → Радио.
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt
+new file mode 100644
+index 0000000..5c1a26a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt
+@@ -0,0 +1,26 @@
++Русское Радио|https://rusradio.hostingradio.ru/rusradio128.mp3|Поп|Всё будет хорошо!
++Европа Плюс|http://ep128.hostingradio.ru:8030/ep128|Поп|Больше хитов
++Европа Плюс Light|http://europaplus.hostingradio.ru:8014/ep-light128.mp3|Поп|Лёгкие хиты
++Ретро FM|http://europaplus.hostingradio.ru:8014/retro320.mp3|Ретро|Лучшая музыка 70-х, 80-х, 90-х
++Авторадио|https://pub0301.101.ru:8443/stream/air/mp3/256/100|Ретро|Хиты для тех, кто в пути
++Дорожное радио|https://dorognoe.hostingradio.ru:8000/dorognoe|Поп|Дорожное радио
++Наше Радио|http://nashe1.hostingradio.ru/nashe-256|Рок|Русский рок
++Новое Радио|http://icecast.newradio.cdnvideo.ru/newradio3|Поп|Только новые хиты
++Радио Шансон|http://chanson.hostingradio.ru:8041/chanson128.mp3|Шансон|Радио Шансон
++Радио Ваня|http://icecast-radiovanya.cdnvideo.ru/radiovanya|Поп|Радио Ваня
++Ностальгия FM|http://nostalgiafm.hostingradio.ru:8000/nostalgiafm.mp3|Ретро|Песни СССР
++Jazz FM|http://nashe1.hostingradio.ru/jazz-128.mp3|Джаз|Джаз
++Маяк|https://icecast-vgtrk.cdnvideo.ru/mayakfm_aac_64kbps|Разговорное|Радио Маяк
++Вести ФМ|http://icecast.vgtrk.cdnvideo.ru/vestifm_mp3_128kbps|Новости|Новости круглосуточно
++Record|https://radiorecord.hostingradio.ru/rr_main96.aacp|Танцевальная|Радио Record
++Record · Russian Mix|https://radiorecord.hostingradio.ru/rus96.aacp|Танцевальная|Русские ремиксы
++Record · Russian Hits|https://radiorecord.hostingradio.ru/russianhits64.aacp|Поп|Русские хиты
++Record · Супердискотека 90-х|https://radiorecord.hostingradio.ru/sd9096.aacp|Ретро|Хиты 90-х
++Record · 80-е|https://radiorecord.hostingradio.ru/198096.aacp|Ретро|Хиты 80-х
++Record · Synthwave|https://radiorecord.hostingradio.ru/synth96.aacp|Синтвейв|Звук 80-х
++Retrowave.One|https://waveretro.ru:8443/stream|Синтвейв|Ретровейв
++Record · Chill-Out|https://radiorecord.hostingradio.ru/chil96.aacp|Чилаут|Для отдыха
++Record · Lo-Fi|https://radiorecord.hostingradio.ru/lofi96.aacp|Лоу-фай|Для учёбы и игр
++Record · Deep|https://radiorecord.hostingradio.ru/deep96.aacp|Электроника|Дип-хаус
++Record · Trancemission|https://radiorecord.hostingradio.ru/tm96.aacp|Транс|Транс
++Record · Rock|https://radiorecord.hostingradio.ru/rock96.aacp|Рок|Рок
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh
+new file mode 100755
+index 0000000..44eff4c
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++# Xtras catalog: remove the Russian radio pack - only the stations it added.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++F="$SDCARD_PATH/.userdata/shared/music-player/radio/stations.txt"
++ADDED="$XTRAS_STATE_DIR/ru-radio.added"
++echo "@30 Убираю станции..."
++if [ -f "$F" ] && [ -f "$ADDED" ]; then
++	grep -vxF -f "$ADDED" "$F" > "$F.tmp"
++	mv -f "$F.tmp" "$F"
++fi
++rm -f "$ADDED" "$XTRAS_STATE_DIR/ru-radio.version"
++sync
++echo "@100 Готово"
++exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh
 index b7db62b..6b2d4e2 100755
 --- a/skeleton/SYSTEM/tg5050/paks/Emus/32X.pak/options.sh
@@ -4449,6 +5162,719 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
+new file mode 100755
+index 0000000..fb2b516
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
+@@ -0,0 +1,17 @@
++#!/bin/sh
++# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
++# runs it once. No network.
++set -u
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++fail() { echo "ERROR: $1"; exit 1; }
++echo "@20 Копирую инструмент..."
++mkdir -p "$TOOLS_PAK" || fail "cannot create the pak"
++for f in launch.sh apply.sh apply.awk names.tsv; do
++	cp -f "$CATALOG_DIR/pak/$f" "$TOOLS_PAK/$f" || fail "copy failed ($f)"
++done
++chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
++echo "@50 Ищу игры..."
++n=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
++echo "@100 Готово"
++echo "Добавлено русских названий: ${n:-0}"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
+new file mode 100644
+index 0000000..6066924
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
+@@ -0,0 +1,8 @@
++name=Русские названия игр
++category=TOOL
++platforms=tg5040 tg5050
++version_source=internal
++version=2026-12-23
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 400 названий) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте инструмент «Русские названия игр», чтобы досчитать их.
++size_mb=1
++done_msg=Готово. Названия игр теперь на русском. Для новых игр откройте «Русские названия игр» в Инструментах.
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
+new file mode 100644
+index 0000000..3a2ce4a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
+@@ -0,0 +1,45 @@
++# NX Redux RU: Russian game titles for map.txt.
++# Input (stdin): one directory entry per line, from `ls -1p` (dirs end in /).
++# -v dict=<names.tsv> -v map=<dir>/map.txt
++# Output: "<entry>\t<Russian name>" for each entry that the dictionary knows
++# and that map.txt does not name yet (the user's own aliases are never touched).
++function norm(s) {
++	s = tolower(s)
++	gsub(/&/, " and ", s)
++	gsub(/['`’]/, "", s)
++	gsub(/\([^)]*\)/, " ", s)
++	gsub(/\[[^]]*\]/, " ", s)
++	gsub(/[^a-z0-9]+/, " ", s)
++	s = " " s " "
++	while (sub(/ the /, " ", s)) ;
++	gsub(/^ +| +$/, "", s)
++	return s
++}
++BEGIN {
++	FS = "\t"
++	while ((getline line < dict) > 0) {
++		if (line == "" || substr(line, 1, 1) == "#") continue
++		n = split(line, f, "\t")
++		if (n < 2) continue
++		k = norm(f[1])
++		if (k != "" && !(k in ru)) ru[k] = f[2]
++	}
++	close(dict)
++	while ((getline line < map) > 0) {
++		split(line, f, "\t")
++		have[f[1]] = 1
++	}
++	close(map)
++}
++{
++	name = $0
++	isdir = 0
++	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
++	if (name == "" || substr(name, 1, 1) == "." || name in have) next
++	low = tolower(name)
++	if (!isdir && low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|m3u8|dat)$/) next
++	base = name
++	if (!isdir && match(base, /\.[A-Za-z0-9]+$/) && RLENGTH <= 6) base = substr(base, 1, RSTART - 1)
++	k = norm(base)
++	if (k in ru) print name "\t" ru[k]
++}
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
+new file mode 100755
+index 0000000..1d6360d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
++#   apply.sh apply   - add names for games that have none yet
++#   apply.sh remove  - take back exactly the lines this tool added
++# Every added line is recorded in the manifest, so removal never touches the
++# names the user typed with Rename Rom. Busybox sh + awk. Prints a summary.
++set -u
++HERE="$(cd "$(dirname "$0")" && pwd)"
++SD="${SDCARD_PATH:-/mnt/SDCARD}"
++ROMS="$SD/Roms"
++STATE="$SD/.userdata/shared/xtras"
++MANIFEST="$STATE/ru-names.manifest"
++mkdir -p "$STATE"
++TAB="$(printf '\t')"
++
++bust_caches() {
++	for d in "$SD"/.userdata/*/; do
++		rm -f "$d/emulist_cache.txt" "$d/romindex_cache.txt" 2>/dev/null
++	done
++}
++
++if [ "${1:-apply}" = "remove" ]; then
++	[ -f "$MANIFEST" ] || { echo "0"; exit 0; }
++	removed=0
++	for dir in $(cut -f1 "$MANIFEST" | sort -u | tr ' ' '\001'); do
++		dir="$(echo "$dir" | tr '\001' ' ')"
++		m="$dir/map.txt"
++		[ -f "$m" ] || continue
++		grep -F "$dir$TAB" "$MANIFEST" | while IFS= read -r l; do printf '%s\n' "${l#"$dir$TAB"}"; done > "$m.ru-del"
++		cnt=$(wc -l < "$m.ru-del")
++		grep -vxF -f "$m.ru-del" "$m" > "$m.ru-new"
++		rm -f "$m.ru-del"
++		if [ -s "$m.ru-new" ]; then mv -f "$m.ru-new" "$m"; else rm -f "$m.ru-new" "$m"; fi
++		removed=$((removed + cnt))
++	done
++	rm -f "$MANIFEST"
++	bust_caches
++	sync
++	echo "$removed"
++	exit 0
++fi
++
++added=0
++for dir in "$ROMS"/*/; do
++	[ -d "$dir" ] || continue
++	dir="${dir%/}"
++	m="$dir/map.txt"
++	new="$(ls -1p "$dir" 2>/dev/null | awk -v dict="$HERE/names.tsv" -v map="$m" -f "$HERE/apply.awk")"
++	[ -n "$new" ] || continue
++	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
++	printf '%s\n' "$new" >> "$m"
++	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
++	added=$((added + $(printf '%s\n' "$new" | wc -l)))
++done
++bust_caches
++sync
++echo "$added"
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
+new file mode 100755
+index 0000000..33fee60
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
++# newly copied games. Existing names (including your own) are kept.
++cd "$(dirname "$0")"
++exec >"$LOGS_PATH/ru-names.txt" 2>&1
++SHOW="show2.elf"
++command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
++[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++n=$(sh ./apply.sh apply)
++killall -9 show2.elf >/dev/null 2>&1
++if [ -n "$SHOW" ]; then
++	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
++		--hint="Свои названия не меняются" --timeout=3
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
+new file mode 100644
+index 0000000..b8b0492
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
+@@ -0,0 +1,411 @@
++# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
++# --- NES / Dendy ---
++Super Mario Bros.	Супер Марио Брос.
++Super Mario Bros. 2	Супер Марио Брос. 2
++Super Mario Bros. 3	Супер Марио Брос. 3
++Battle City	Танчики (Battle City)
++Tank 1990	Танчики 1990
++Duck Hunt	Охота на уток
++Tetris	Тетрис
++Contra	Контра
++Super C	Супер Контра
++Chip 'n Dale - Rescue Rangers	Чип и Дейл спешат на помощь
++Chip 'n Dale - Rescue Rangers 2	Чип и Дейл спешат на помощь 2
++DuckTales	Утиные истории
++DuckTales 2	Утиные истории 2
++Teenage Mutant Ninja Turtles	Черепашки-ниндзя
++Teenage Mutant Ninja Turtles II - The Arcade Game	Черепашки-ниндзя 2
++Teenage Mutant Ninja Turtles III - The Manhattan Project	Черепашки-ниндзя 3: Манхэттенский проект
++Teenage Mutant Ninja Turtles - Tournament Fighters	Черепашки-ниндзя: Турнир бойцов
++Darkwing Duck	Чёрный Плащ
++TaleSpin	Чудеса на виражах
++Bomberman	Бомбермен
++Bomberman II	Бомбермен 2
++Pac-Man	Пакман
++Galaxian	Галаксиан
++Galaga	Галага
++Ice Climber	Ледолаз
++Excitebike	Экстрим на мотоцикле (Excitebike)
++Balloon Fight	Воздушные шары (Balloon Fight)
++Circus Charlie	Цирк Чарли
++Road Fighter	Гонщик (Road Fighter)
++Lode Runner	Лоде Раннер
++Mappy	Мышка-полицейский (Mappy)
++Popeye	Моряк Попай
++Donkey Kong	Донки Конг
++Donkey Kong Jr.	Донки Конг-младший
++Mario Bros.	Братья Марио
++Kung Fu	Кунг-фу
++Spartan X	Кунг-фу (Spartan X)
++Double Dragon	Двойной дракон
++Double Dragon II - The Revenge	Двойной дракон 2: Месть
++Double Dragon III - The Sacred Stones	Двойной дракон 3: Священные камни
++Battletoads	Боевые жабы
++Battletoads & Double Dragon	Боевые жабы и Двойной дракон
++Ninja Gaiden	Ниндзя Гайден
++Mega Man	Мегамен
++Mega Man 2	Мегамен 2
++Mega Man 3	Мегамен 3
++Mega Man 4	Мегамен 4
++Mega Man 5	Мегамен 5
++Mega Man 6	Мегамен 6
++Castlevania	Кастлвания
++Castlevania II - Simon's Quest	Кастлвания 2: Поиски Саймона
++Castlevania III - Dracula's Curse	Кастлвания 3: Проклятие Дракулы
++Metroid	Метроид
++Legend of Zelda, The	Легенда о Зельде
++Zelda II - The Adventure of Link	Зельда 2: Приключения Линка
++Kirby's Adventure	Приключения Кирби
++Adventure Island	Остров приключений
++Adventure Island II	Остров приключений 2
++Adventure Island 3	Остров приключений 3
++Jackal	Шакал
++Top Gun	Лучший стрелок
++Rush'n Attack	Зелёный берет
++Green Beret	Зелёный берет
++City Connection	Прыгающая машинка (City Connection)
++Bump 'n' Jump	Прыг-скок (Bump 'n' Jump)
++Snow Bros.	Снежные братья
++Little Nemo - The Dream Master	Маленький Немо: Повелитель снов
++Felix the Cat	Кот Феликс
++Tom & Jerry	Том и Джерри
++Tom & Jerry - The Ultimate Game of Cat and Mouse!	Том и Джерри
++Jungle Book, The	Книга джунглей
++Aladdin	Аладдин
++Lion King, The	Король Лев
++Gargoyle's Quest II	Квест горгульи 2
++Robocop	Робокоп
++RoboCop	Робокоп
++RoboCop 2	Робокоп 2
++RoboCop 3	Робокоп 3
++Terminator 2 - Judgment Day	Терминатор 2: Судный день
++Jurassic Park	Парк юрского периода
++Home Alone	Один дома
++Home Alone 2 - Lost in New York	Один дома 2: Затерянный в Нью-Йорке
++Prince of Persia	Принц Персии
++Bucky O'Hare	Баки О'Хэр
++Mighty Final Fight	Могучий последний бой
++Captain Tsubasa	Капитан Цубаса
++Captain Tsubasa Vol. II - Super Striker	Капитан Цубаса 2
++Goal!	Гол!
++Goal! Two	Гол! 2
++Tecmo World Cup Soccer	Чемпионат мира по футболу (Tecmo)
++Ice Hockey	Хоккей
++Golf	Гольф
++Tennis	Теннис
++Track & Field	Лёгкая атлетика
++Pinball	Пинбол
++Arkanoid	Арканоид
++Dr. Mario	Доктор Марио
++Puzzle	Пазл
++Yoshi	Йоши
++Yoshi's Cookie	Печеньки Йоши
++Wrecking Crew	Бригада разрушителей
++Rescue Rangers	Чип и Дейл спешат на помощь
++Mickey Mousecapade	Приключения Микки Мауса
++Duck Tales	Утиные истории
++Gremlins 2 - The New Batch	Гремлины 2
++Ghostbusters	Охотники за привидениями
++Ghostbusters II	Охотники за привидениями 2
++Smurfs, The	Смурфики
++Flintstones, The - The Rescue of Dino & Hoppy	Флинтстоуны: Спасение Дино и Хоппи
++Jetsons, The - Cogswell's Caper!	Джетсоны
++Addams Family, The	Семейка Аддамс
++Simpsons, The - Bart vs. the Space Mutants	Симпсоны: Барт против космических мутантов
++Pirates!	Пираты!
++Moon Crystal	Лунный кристалл
++Shadow of the Ninja	Тень ниндзя
++Vice - Project Doom	Вайс: Проект «Судный день»
++Journey to Silius	Путешествие на Силиус
++Blaster Master	Мастер бластера
++Ducktales	Утиные истории
++# --- Sega Mega Drive / Genesis ---
++Sonic the Hedgehog	Ёжик Соник
++Sonic the Hedgehog 2	Ёжик Соник 2
++Sonic the Hedgehog 3	Ёжик Соник 3
++Sonic & Knuckles	Соник и Наклз
++Sonic 3D Blast	Соник 3D
++Sonic Spinball	Соник Спинбол
++Dr. Robotnik's Mean Bean Machine	Злобная фасолевая машина доктора Роботника
++Streets of Rage	Улицы гнева
++Streets of Rage 2	Улицы гнева 2
++Streets of Rage 3	Улицы гнева 3
++Golden Axe	Золотая секира
++Golden Axe II	Золотая секира 2
++Golden Axe III	Золотая секира 3
++Comix Zone	Комикс Зон
++Earthworm Jim	Червяк Джим
++Earthworm Jim 2	Червяк Джим 2
++Mortal Kombat	Мортал Комбат
++Mortal Kombat II	Мортал Комбат 2
++Mortal Kombat 3	Мортал Комбат 3
++Ultimate Mortal Kombat 3	Мортал Комбат 3 Ultimate
++Street Fighter II' - Special Champion Edition	Уличный боец 2: Специальное чемпионское издание
++Super Street Fighter II	Супер Уличный боец 2
++Toy Story	История игрушек
++Lion King, The	Король Лев
++Aladdin	Аладдин
++Jungle Book, The	Книга джунглей
++Pocahontas	Покахонтас
++Mickey Mania - The Timeless Adventures of Mickey Mouse	Микки Мания
++Castle of Illusion Starring Mickey Mouse	Замок иллюзий с Микки Маусом
++World of Illusion Starring Mickey Mouse and Donald Duck	Мир иллюзий: Микки Маус и Дональд Дак
++QuackShot Starring Donald Duck	Дональд Дак: Кряк-шот
++Rock n' Roll Racing	Рок-н-ролл гонки
++Road Rash	Дорожная ярость
++Road Rash II	Дорожная ярость 2
++Road Rash 3	Дорожная ярость 3
++Desert Strike - Return to the Gulf	Удар в пустыне
++Jungle Strike	Удар в джунглях
++Urban Strike	Удар по городу
++Vectorman	Вектормен
++Vectorman 2	Вектормен 2
++Ecco the Dolphin	Дельфин Экко
++Ecco - The Tides of Time	Дельфин Экко: Приливы времени
++Shinobi III - Return of the Ninja Master	Шиноби 3: Возвращение мастера ниндзя
++Revenge of Shinobi, The	Месть Шиноби
++Beyond Oasis	По ту сторону оазиса
++Story of Thor, The	История Тора
++Phantasy Star IV	Фэнтези Стар 4
++Shining Force	Сияющая сила
++Shining Force II	Сияющая сила 2
++Gunstar Heroes	Герои Ганстар
++Contra - Hard Corps	Контра: Хард Корпс
++Castlevania - Bloodlines	Кастлвания: Кровные узы
++Batman Returns	Бэтмен возвращается
++Spider-Man	Человек-паук
++Spider-Man and Venom - Maximum Carnage	Человек-паук и Веном: Максимальная резня
++X-Men	Люди Икс
++X-Men 2 - Clone Wars	Люди Икс 2: Войны клонов
++Teenage Mutant Ninja Turtles - The Hyperstone Heist	Черепашки-ниндзя: Похищение гиперкамня
++Tiny Toon Adventures - Buster's Hidden Treasure	Приключения мультяшек: Сокровища Бастера
++Tiny Toon Adventures - Acme All-Stars	Приключения мультяшек: Звёзды Акме
++Taz-Mania	Таз-Мания
++Cool Spot	Крутое пятно
++Zombies Ate My Neighbors	Зомби съели моих соседей
++Battletoads	Боевые жабы
++Micro Machines	Микромашинки
++Micro Machines 2 - Turbo Tournament	Микромашинки 2: Турбо-турнир
++Alex Kidd in the Enchanted Castle	Алекс Кидд в заколдованном замке
++Chip 'n Dale	Чип и Дейл
++Flintstones, The	Флинтстоуны
++Ren & Stimpy Show, The - Stimpy's Invention	Шоу Рена и Стимпи
++Pinocchio	Пиноккио
++Lost Vikings, The	Потерявшиеся викинги
++Dune II - The Battle for Arrakis	Дюна 2: Битва за Арракис
++Mutant League Football	Лига мутантов: Футбол
++FIFA Soccer 95	ФИФА 95
++FIFA Soccer 96	ФИФА 96
++FIFA 97	ФИФА 97
++FIFA 98 - Road to World Cup	ФИФА 98: Дорога на чемпионат мира
++NHL '94	НХЛ 94
++NHL 97	НХЛ 97
++# --- SNES ---
++Super Mario World	Супер Марио Ворлд
++Super Mario World 2 - Yoshi's Island	Супер Марио Ворлд 2: Остров Йоши
++Super Mario Kart	Супер Марио Карт
++Super Mario All-Stars	Супер Марио: Все звёзды
++Super Mario RPG - Legend of the Seven Stars	Супер Марио РПГ: Легенда семи звёзд
++Legend of Zelda, The - A Link to the Past	Легенда о Зельде: Связь с прошлым
++Super Metroid	Супер Метроид
++Donkey Kong Country	Страна Донки Конга
++Donkey Kong Country 2 - Diddy's Kong Quest	Страна Донки Конга 2: Приключение Дидди
++Donkey Kong Country 3 - Dixie Kong's Double Trouble!	Страна Донки Конга 3: Двойные неприятности Дикси
++Chrono Trigger	Хроно Триггер
++Final Fantasy II	Последняя фантазия 2
++Final Fantasy III	Последняя фантазия 3
++Final Fantasy VI	Последняя фантазия 6
++Secret of Mana	Тайна Маны
++EarthBound	ЭртБаунд
++Kirby Super Star	Кирби: Суперзвезда
++Kirby's Dream Land 3	Страна грёз Кирби 3
++Mega Man X	Мегамен Икс
++Mega Man X2	Мегамен Икс 2
++Mega Man X3	Мегамен Икс 3
++Super Castlevania IV	Супер Кастлвания 4
++Contra III - The Alien Wars	Контра 3: Войны с пришельцами
++Street Fighter II - The World Warrior	Уличный боец 2: Воин мира
++Super Street Fighter II - The New Challengers	Супер Уличный боец 2: Новые соперники
++Street Fighter II Turbo	Уличный боец 2 Турбо
++Teenage Mutant Ninja Turtles IV - Turtles in Time	Черепашки-ниндзя 4: Черепашки во времени
++F-Zero	Эф-Зеро
++Star Fox	Звёздный лис
++Pilotwings	Крылья пилота
++Super Punch-Out!!	Супер Панч-Аут!!
++Super Bomberman	Супер Бомбермен
++Super Bomberman 2	Супер Бомбермен 2
++Tetris Attack	Тетрис Атака
++Prince of Persia	Принц Персии
++Lion King, The	Король Лев
++Aladdin	Аладдин
++Goof Troop	Команда Гуфи
++Rock n' Roll Racing	Рок-н-ролл гонки
++Lost Vikings, The	Потерявшиеся викинги
++Killer Instinct	Инстинкт убийцы
++ActRaiser	Актрейзер
++Ogre Battle - The March of the Black Queen	Битва огров: Марш Чёрной королевы
++Harvest Moon	Урожайная луна
++Super Ghouls'n Ghosts	Супер Упыри и призраки
++Demon's Crest	Герб демона
++Breath of Fire	Дыхание огня
++Breath of Fire II	Дыхание огня 2
++Illusion of Gaia	Иллюзия Гайи
++Terranigma	Терранигма
++Earthworm Jim	Червяк Джим
++Earthworm Jim 2	Червяк Джим 2
++Mortal Kombat	Мортал Комбат
++Mortal Kombat II	Мортал Комбат 2
++Ultimate Mortal Kombat 3	Мортал Комбат 3 Ultimate
++# --- Game Boy / Game Boy Color ---
++Tetris	Тетрис
++Super Mario Land	Супер Марио Ленд
++Super Mario Land 2 - 6 Golden Coins	Супер Марио Ленд 2: 6 золотых монет
++Wario Land - Super Mario Land 3	Варио Ленд: Супер Марио Ленд 3
++Wario Land II	Варио Ленд 2
++Wario Land 3	Варио Ленд 3
++Kirby's Dream Land	Страна грёз Кирби
++Kirby's Dream Land 2	Страна грёз Кирби 2
++Legend of Zelda, The - Link's Awakening	Легенда о Зельде: Пробуждение Линка
++Legend of Zelda, The - Link's Awakening DX	Легенда о Зельде: Пробуждение Линка DX
++Legend of Zelda, The - Oracle of Ages	Легенда о Зельде: Оракул эпох
++Legend of Zelda, The - Oracle of Seasons	Легенда о Зельде: Оракул сезонов
++Metroid II - Return of Samus	Метроид 2: Возвращение Самус
++Pokemon - Red Version	Покемон: Красная версия
++Pokemon - Blue Version	Покемон: Синяя версия
++Pokemon - Yellow Version - Special Pikachu Edition	Покемон: Жёлтая версия — издание Пикачу
++Pokemon - Gold Version	Покемон: Золотая версия
++Pokemon - Silver Version	Покемон: Серебряная версия
++Pokemon - Crystal Version	Покемон: Кристальная версия
++Pokemon Pinball	Покемон Пинбол
++Pokemon Trading Card Game	Покемон: Коллекционная карточная игра
++Dr. Mario	Доктор Марио
++Donkey Kong Land	Земля Донки Конга
++Mega Man - Dr. Wily's Revenge	Мегамен: Месть доктора Вайли
++Castlevania - The Adventure	Кастлвания: Приключение
++Castlevania II - Belmont's Revenge	Кастлвания 2: Месть Бельмонта
++Gargoyle's Quest	Квест горгульи
++Mario Golf	Марио Гольф
++Mario Tennis	Марио Теннис
++Shantae	Шантэ
++Harvest Moon GBC	Урожайная луна GBC
++Dragon Warrior Monsters	Монстры Воина дракона
++Bomberman Quest	Квест Бомбермена
++# --- Game Boy Advance ---
++Pokemon - Ruby Version	Покемон: Рубиновая версия
++Pokemon - Sapphire Version	Покемон: Сапфировая версия
++Pokemon - Emerald Version	Покемон: Изумрудная версия
++Pokemon - FireRed Version	Покемон: Огненно-красная версия
++Pokemon - LeafGreen Version	Покемон: Листово-зелёная версия
++Pokemon Mystery Dungeon - Red Rescue Team	Покемон: Таинственное подземелье — Красная команда спасателей
++Legend of Zelda, The - The Minish Cap	Легенда о Зельде: Шапка минишей
++Legend of Zelda, The - A Link to the Past & Four Swords	Легенда о Зельде: Связь с прошлым и Четыре меча
++Metroid Fusion	Метроид Фьюжн
++Metroid - Zero Mission	Метроид: Нулевая миссия
++Super Mario Advance	Супер Марио Эдванс
++Super Mario Advance 2 - Super Mario World	Супер Марио Эдванс 2: Супер Марио Ворлд
++Super Mario Advance 3 - Yoshi's Island	Супер Марио Эдванс 3: Остров Йоши
++Super Mario Advance 4 - Super Mario Bros. 3	Супер Марио Эдванс 4: Супер Марио Брос. 3
++Mario Kart - Super Circuit	Марио Карт: Супер трасса
++Mario & Luigi - Superstar Saga	Марио и Луиджи: Сага суперзвёзд
++Mario vs. Donkey Kong	Марио против Донки Конга
++Kirby - Nightmare in Dream Land	Кирби: Кошмар в Стране грёз
++Kirby & The Amazing Mirror	Кирби и Волшебное зеркало
++WarioWare, Inc. - Mega Microgame$!	ВариоВэр: Мега-микроигры!
++Wario Land 4	Варио Ленд 4
++Castlevania - Circle of the Moon	Кастлвания: Круг луны
++Castlevania - Harmony of Dissonance	Кастлвания: Гармония диссонанса
++Castlevania - Aria of Sorrow	Кастлвания: Ария скорби
++Golden Sun	Золотое солнце
++Golden Sun - The Lost Age	Золотое солнце: Утраченная эпоха
++Advance Wars	Войны Эдванс
++Advance Wars 2 - Black Hole Rising	Войны Эдванс 2: Восход Чёрной дыры
++Fire Emblem	Огненная эмблема
++Fire Emblem - The Sacred Stones	Огненная эмблема: Священные камни
++Final Fantasy Tactics Advance	Последняя фантазия: Тактика Эдванс
++Mega Man Zero	Мегамен Зеро
++Mega Man Battle Network	Мегамен: Боевая сеть
++Sonic Advance	Соник Эдванс
++Sonic Advance 2	Соник Эдванс 2
++Sonic Advance 3	Соник Эдванс 3
++Minish Cap	Легенда о Зельде: Шапка минишей
++Harvest Moon - Friends of Mineral Town	Урожайная луна: Друзья Минерал-тауна
++Tony Hawk's Pro Skater 2	Тони Хоук: Про Скейтер 2
++Mother 3	Мама 3
++Drill Dozer	Бурильщица
++Astro Boy - Omega Factor	Астробой: Фактор Омега
++Ninja Five-O	Ниндзя Файв-О
++Gunstar Super Heroes	Герои Ганстар: Супергерои
++# --- PlayStation ---
++Crash Bandicoot	Крэш Бандикут
++Crash Bandicoot 2 - Cortex Strikes Back	Крэш Бандикут 2: Кортекс наносит ответный удар
++Crash Bandicoot - Warped	Крэш Бандикут 3: Искривление
++Crash Team Racing	Гонки команды Крэша
++Spyro the Dragon	Дракончик Спайро
++Spyro 2 - Ripto's Rage!	Спайро 2: Ярость Рипто
++Spyro - Year of the Dragon	Спайро: Год дракона
++Final Fantasy VII	Последняя фантазия 7
++Final Fantasy VIII	Последняя фантазия 8
++Final Fantasy IX	Последняя фантазия 9
++Final Fantasy Tactics	Последняя фантазия: Тактика
++Resident Evil	Обитель зла
++Resident Evil 2	Обитель зла 2
++Resident Evil 3 - Nemesis	Обитель зла 3: Немезида
++Resident Evil - Director's Cut	Обитель зла: Режиссёрская версия
++Silent Hill	Сайлент Хилл
++Metal Gear Solid	Метал Гир Солид
++Castlevania - Symphony of the Night	Кастлвания: Симфония ночи
++Tekken	Теккен
++Tekken 2	Теккен 2
++Tekken 3	Теккен 3
++Gran Turismo	Гран Туризмо
++Gran Turismo 2	Гран Туризмо 2
++Tony Hawk's Pro Skater	Тони Хоук: Про Скейтер
++Tony Hawk's Pro Skater 2	Тони Хоук: Про Скейтер 2
++Driver	Водитель
++Driver 2	Водитель 2
++Need for Speed - High Stakes	Жажда скорости: Высокие ставки
++Need for Speed III - Hot Pursuit	Жажда скорости 3: Горячая погоня
++Need for Speed - Porsche Unleashed	Жажда скорости: Порше
++Medal of Honor	Медаль за отвагу
++Medal of Honor - Underground	Медаль за отвагу: Подполье
++Syphon Filter	Сифон Фильтр
++Syphon Filter 2	Сифон Фильтр 2
++Twisted Metal 2	Скрученный металл 2
++Twisted Metal 4	Скрученный металл 4
++Ape Escape	Побег обезьян
++MediEvil	Средневековье (MediEvil)
++Oddworld - Abe's Oddysee	Странный мир: Одиссея Эйба
++Oddworld - Abe's Exoddus	Странный мир: Исход Эйба
++Rayman	Рэйман
++Legacy of Kain - Soul Reaver	Наследие Каина: Похититель душ
++Parasite Eve	Ева-паразит
++Vagrant Story	История скитальца
++Chrono Cross	Хроно Кросс
++Breath of Fire III	Дыхание огня 3
++Breath of Fire IV	Дыхание огня 4
++Suikoden	Суйкоден
++Suikoden II	Суйкоден 2
++Harvest Moon - Back to Nature	Урожайная луна: Назад к природе
++Digimon World	Мир Дигимонов
++Pepsiman	Пепсимен
++PaRappa the Rapper	Рэпер ПаРаппа
++Crash Bash	Крэш Бэш
++Spider-Man	Человек-паук
++Spider-Man 2 - Enter Electro	Человек-паук 2: Явление Электро
++Mortal Kombat 4	Мортал Комбат 4
++Mortal Kombat Trilogy	Мортал Комбат Трилогия
++Street Fighter Alpha 3	Уличный боец Альфа 3
++Dino Crisis	Дино Кризис
++Dino Crisis 2	Дино Кризис 2
++Worms	Червячки
++Worms Armageddon	Червячки: Армагеддон
++FIFA 2000	ФИФА 2000
++Ridge Racer	Ридж Рейсер
++Ridge Racer Type 4	Ридж Рейсер 4
++Wipeout	Вайпаут
++Wipeout 2097	Вайпаут 2097
++Croc - Legend of the Gobbos	Крок: Легенда о Гоббо
++Jumping Flash!	Прыгающая вспышка!
++Bloody Roar	Кровавый рёв
++Bloody Roar II	Кровавый рёв 2
++Die Hard Trilogy	Крепкий орешек: Трилогия
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
+new file mode 100755
+index 0000000..cae1602
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
+@@ -0,0 +1,16 @@
++#!/bin/sh
++# Xtras catalog: remove Russian game titles - only the lines this tool added.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++echo "@20 Убираю русские названия..."
++if [ -f "$TOOLS_PAK/apply.sh" ]; then
++	SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" remove >/dev/null
++elif [ -f "$CATALOG_DIR/pak/apply.sh" ]; then
++	SDCARD_PATH="$SDCARD_PATH" sh "$CATALOG_DIR/pak/apply.sh" remove >/dev/null
++fi
++echo "@80 Удаляю инструмент..."
++rm -rf "$TOOLS_PAK"
++rm -f "$XTRAS_STATE_DIR/ru-names.version"
++echo "@100 Готово"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh
+new file mode 100755
+index 0000000..7167003
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/install.sh
+@@ -0,0 +1,30 @@
++#!/bin/sh
++# Xtras catalog: Russian radio pack (NX Redux RU). Merges stations into the
++# music player's stations.txt: keeps every station already there, skips URLs
++# that are already listed, stops at the player's limit of 32. No network.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++DIR="$SDCARD_PATH/.userdata/shared/music-player/radio"
++F="$DIR/stations.txt"
++ADDED="$XTRAS_STATE_DIR/ru-radio.added"
++MAX=32
++mkdir -p "$DIR" "$XTRAS_STATE_DIR" || { echo "ERROR: cannot create $DIR"; exit 1; }
++echo "@20 Добавляю станции..."
++# No file yet = the player shows its single built-in station; keep it.
++[ -f "$F" ] || printf '%s\n' "Hitz FM|https://stream.rcs.revma.com/488kt4sbv4uvv|Pop|More the Hitz, One the Time" > "$F"
++if [ -s "$F" ] && [ "$(tail -c1 "$F" | wc -l)" -eq 0 ]; then echo >> "$F"; fi
++n=0
++while IFS= read -r line; do
++	[ -n "$line" ] || continue
++	cnt=$(grep -c . "$F")
++	[ "$cnt" -lt "$MAX" ] || break
++	url="$(echo "$line" | cut -d'|' -f2)"
++	grep -qF "|$url|" "$F" && continue
++	printf '%s\n' "$line" >> "$F"
++	printf '%s\n' "$line" >> "$ADDED"
++	n=$((n + 1))
++done < "$CATALOG_DIR/stations-ru.txt"
++sync
++echo "@100 Готово"
++echo "Добавлено станций: $n"
++exit 0
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt
+new file mode 100644
+index 0000000..599c272
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/meta.txt
+@@ -0,0 +1,8 @@
++name=Русские радиостанции
++category=TOOL
++platforms=tg5040 tg5050
++version_source=internal
++version=2026-12-23
++desc=Добавляет в Музыку → Радио 26 русских станций: Русское Радио, Европа Плюс, Ретро FM, Авторадио, Наше Радио, Маяк, каналы Record (90-е, 80-е, Synthwave, Lo-Fi) и другие. Ваши станции сохраняются; всего в списке помещается 32 станции. Нужен Wi-Fi.
++size_mb=1
++done_msg=Готово. Откройте Музыку → Радио.
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt
+new file mode 100644
+index 0000000..5c1a26a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/stations-ru.txt
+@@ -0,0 +1,26 @@
++Русское Радио|https://rusradio.hostingradio.ru/rusradio128.mp3|Поп|Всё будет хорошо!
++Европа Плюс|http://ep128.hostingradio.ru:8030/ep128|Поп|Больше хитов
++Европа Плюс Light|http://europaplus.hostingradio.ru:8014/ep-light128.mp3|Поп|Лёгкие хиты
++Ретро FM|http://europaplus.hostingradio.ru:8014/retro320.mp3|Ретро|Лучшая музыка 70-х, 80-х, 90-х
++Авторадио|https://pub0301.101.ru:8443/stream/air/mp3/256/100|Ретро|Хиты для тех, кто в пути
++Дорожное радио|https://dorognoe.hostingradio.ru:8000/dorognoe|Поп|Дорожное радио
++Наше Радио|http://nashe1.hostingradio.ru/nashe-256|Рок|Русский рок
++Новое Радио|http://icecast.newradio.cdnvideo.ru/newradio3|Поп|Только новые хиты
++Радио Шансон|http://chanson.hostingradio.ru:8041/chanson128.mp3|Шансон|Радио Шансон
++Радио Ваня|http://icecast-radiovanya.cdnvideo.ru/radiovanya|Поп|Радио Ваня
++Ностальгия FM|http://nostalgiafm.hostingradio.ru:8000/nostalgiafm.mp3|Ретро|Песни СССР
++Jazz FM|http://nashe1.hostingradio.ru/jazz-128.mp3|Джаз|Джаз
++Маяк|https://icecast-vgtrk.cdnvideo.ru/mayakfm_aac_64kbps|Разговорное|Радио Маяк
++Вести ФМ|http://icecast.vgtrk.cdnvideo.ru/vestifm_mp3_128kbps|Новости|Новости круглосуточно
++Record|https://radiorecord.hostingradio.ru/rr_main96.aacp|Танцевальная|Радио Record
++Record · Russian Mix|https://radiorecord.hostingradio.ru/rus96.aacp|Танцевальная|Русские ремиксы
++Record · Russian Hits|https://radiorecord.hostingradio.ru/russianhits64.aacp|Поп|Русские хиты
++Record · Супердискотека 90-х|https://radiorecord.hostingradio.ru/sd9096.aacp|Ретро|Хиты 90-х
++Record · 80-е|https://radiorecord.hostingradio.ru/198096.aacp|Ретро|Хиты 80-х
++Record · Synthwave|https://radiorecord.hostingradio.ru/synth96.aacp|Синтвейв|Звук 80-х
++Retrowave.One|https://waveretro.ru:8443/stream|Синтвейв|Ретровейв
++Record · Chill-Out|https://radiorecord.hostingradio.ru/chil96.aacp|Чилаут|Для отдыха
++Record · Lo-Fi|https://radiorecord.hostingradio.ru/lofi96.aacp|Лоу-фай|Для учёбы и игр
++Record · Deep|https://radiorecord.hostingradio.ru/deep96.aacp|Электроника|Дип-хаус
++Record · Trancemission|https://radiorecord.hostingradio.ru/tm96.aacp|Транс|Транс
++Record · Rock|https://radiorecord.hostingradio.ru/rock96.aacp|Рок|Рок
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh
+new file mode 100755
+index 0000000..44eff4c
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-radio/uninstall.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++# Xtras catalog: remove the Russian radio pack - only the stations it added.
++set -u
++: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
++F="$SDCARD_PATH/.userdata/shared/music-player/radio/stations.txt"
++ADDED="$XTRAS_STATE_DIR/ru-radio.added"
++echo "@30 Убираю станции..."
++if [ -f "$F" ] && [ -f "$ADDED" ]; then
++	grep -vxF -f "$ADDED" "$F" > "$F.tmp"
++	mv -f "$F.tmp" "$F"
++fi
++rm -f "$ADDED" "$XTRAS_STATE_DIR/ru-radio.version"
++sync
++echo "@100 Готово"
++exit 0
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
 index e5913f0..0539aa2 100644
 --- a/workspace/all/cheatdb/Makefile
@@ -6811,6 +8237,213 @@ index a9e1735..d78bdaa 100644
  	if (!f) {
  		LOG_warn("UIFont_get: can't open %s at %dpx: %s\n", path, px, TTF_GetError());
  		return NULL;
+diff --git a/workspace/all/common/ui/ui_keyboard.c b/workspace/all/common/ui/ui_keyboard.c
+index 591e15a..6313418 100644
+--- a/workspace/all/common/ui/ui_keyboard.c
++++ b/workspace/all/common/ui/ui_keyboard.c
+@@ -5,6 +5,7 @@
+ #include "ui_draw.h"
+ #include "ui_buttonhintbar.h"
+ #include "kb_utf8.h"
++#include "i18n.h"
+ #include "api.h"
+ #include "config.h"
+ #include "defines.h"
+@@ -15,21 +16,23 @@
+ #include <string.h>
+ 
+ #define KB_ROWS 6
+-#define KB_COLS 10
++#define KB_COLS 12 // the Russian layout's letter rows are 12 keys wide
+ #define KB_MAX_INPUT 128
+ // cur_row value for the input line itself: UP from the top key row (or DOWN
+ // from the bottom one) lands there, and LEFT/RIGHT then move the caret
+ #define KB_INPUT_ROW -1
+ 
+ // Stock binary layout: number row, three QWERTY rows, symbols row,
+-// then the wide Space / Confirm row.
++// then the wide Space / Confirm row (and the language key with the Russian UI).
++// A key is a whole UTF-8 character (or a named key), so the Russian rows work like the Latin ones.
++#define KB_LANG_KEY "RU/EN"
+ static const char* kb_lower[KB_ROWS][KB_COLS] = {
+ 	{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"},
+ 	{"q", "w", "e", "r", "t", "y", "u", "i", "o", "p"},
+ 	{"a", "s", "d", "f", "g", "h", "j", "k", "l", ";"},
+ 	{"z", "x", "c", "v", "b", "n", "m", ",", ".", "/"},
+ 	{"`", "'", "-", "=", "[", "]", "\\", NULL, NULL, NULL},
+-	{"Space", "Confirm", NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}};
++	{"Space", "Confirm", KB_LANG_KEY, NULL}};
+ 
+ static const char* kb_upper[KB_ROWS][KB_COLS] = {
+ 	{"!", "@", "#", "$", "%", "^", "&", "*", "(", ")"},
+@@ -37,9 +40,49 @@ static const char* kb_upper[KB_ROWS][KB_COLS] = {
+ 	{"A", "S", "D", "F", "G", "H", "J", "K", "L", ":"},
+ 	{"Z", "X", "C", "V", "B", "N", "M", "<", ">", "?"},
+ 	{"~", "\"", "_", "+", "{", "}", "|", NULL, NULL, NULL},
+-	{"Space", "Confirm", NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}};
++	{"Space", "Confirm", KB_LANG_KEY, NULL}};
++
++// Russian ЙЦУКЕН (with Ё at the end of the middle row, as on most phone keyboards)
++static const char* kb_ru_lower[KB_ROWS][KB_COLS] = {
++	{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"},
++	{"й", "ц", "у", "к", "е", "н", "г", "ш", "щ", "з", "х", "ъ"},
++	{"ф", "ы", "в", "а", "п", "р", "о", "л", "д", "ж", "э", "ё"},
++	{"я", "ч", "с", "м", "и", "т", "ь", "б", "ю", ".", ",", "-"},
++	{"!", "?", ":", ";", "(", ")", "\"", "'", "/", NULL},
++	{"Space", "Confirm", KB_LANG_KEY, NULL}};
++
++static const char* kb_ru_upper[KB_ROWS][KB_COLS] = {
++	{"!", "\"", "№", ";", "%", ":", "?", "*", "(", ")"},
++	{"Й", "Ц", "У", "К", "Е", "Н", "Г", "Ш", "Щ", "З", "Х", "Ъ"},
++	{"Ф", "Ы", "В", "А", "П", "Р", "О", "Л", "Д", "Ж", "Э", "Ё"},
++	{"Я", "Ч", "С", "М", "И", "Т", "Ь", "Б", "Ю", ".", ",", "_"},
++	{"+", "=", "@", "#", "&", "<", ">", "[", "]", NULL},
++	{"Space", "Confirm", KB_LANG_KEY, NULL}};
++
++// Language of the keys: kept between openings in this process (a Wi-Fi password and the next search may differ, but
++// a run of renames rarely does). Latin first: passwords and most ROM names are Latin.
++static int kb_russian = 0;
++
++typedef const char* KbLayout[KB_COLS];
++static const KbLayout* kb_layout(int shift) {
++	if (kb_russian && I18N_enabled())
++		return shift ? kb_ru_upper : kb_ru_lower;
++	return shift ? kb_upper : kb_lower;
++}
++
++// Bottom row: Space and Confirm, plus the language key only with the Russian UI.
++static int kb_last_row_len(const char* layout[KB_ROWS][KB_COLS]) {
++	int n = 0;
++	while (n < KB_COLS && layout[KB_ROWS - 1][n])
++		n++;
++	if (!I18N_enabled() && n > 2)
++		n = 2;
++	return n;
++}
+ 
+ static int kb_row_len(const char* layout[KB_ROWS][KB_COLS], int row) {
++	if (row == KB_ROWS - 1)
++		return kb_last_row_len(layout);
+ 	int n = 0;
+ 	while (n < KB_COLS && layout[row][n])
+ 		n++;
+@@ -48,7 +91,7 @@ static int kb_row_len(const char* layout[KB_ROWS][KB_COLS], int row) {
+ 
+ static void kb_draw(SDL_Surface* screen, const char* title, const char* input,
+ 					int caret, int cur_row, int cur_col, int shift) {
+-	const char*(*layout)[KB_COLS] = shift ? kb_upper : kb_lower;
++	const char*(*layout)[KB_COLS] = (const char*(*)[KB_COLS])kb_layout(shift);
+ 
+ 	SDL_FillRect(screen, NULL, SDL_MapRGB(screen->format, 0, 0, 0));
+ 
+@@ -100,7 +143,9 @@ static void kb_draw(SDL_Surface* screen, const char* title, const char* input,
+ 		char head[KB_MAX_INPUT + 1];
+ 		snprintf(head, sizeof(head), "%.*s", caret, input);
+ 		int head_w = 0;
++		I18N_pause(); // typed text is shown as typed
+ 		GFX_measureText(font.large, head, &head_w, NULL);
++		I18N_resume();
+ 		caret_x = head_w;
+ 	}
+ 	// the focused input line is drawn like a focused key: theme pill behind,
+@@ -112,7 +157,9 @@ static void kb_draw(SDL_Surface* screen, const char* title, const char* input,
+ 						   (input_h + pad) / 2, THEME_COLOR1);
+ 	}
+ 	SDL_Color input_color = input_focused ? focused_color : COLOR_WHITE;
++	I18N_pause(); // typed text is shown as typed ("Home" stays "Home")
+ 	text = input[0] ? GFX_renderText(font.large, input, input_color) : NULL;
++	I18N_resume();
+ 	int text_w = text ? text->w : 0;
+ 	int max_w = kb_w;
+ 	int view_w = text_w + caret_w; // room for the caret after the last char
+@@ -146,8 +193,11 @@ static void kb_draw(SDL_Surface* screen, const char* title, const char* input,
+ 			// Space / Confirm: one wide key centered in each half.
+ 			for (int col = 0; col < len; col++) {
+ 				const char* key = layout[row][col];
+-				int cx = kb_left + (col == 0 ? kb_w / 4 : (kb_w * 3) / 4);
++				// wide keys centred in equal parts of the row (Space | Confirm, or Space | Confirm | RU/EN)
++				int cx = kb_left + kb_w * (2 * col + 1) / (2 * len);
+ 				bool focused = (row == cur_row && col == cur_col);
++				if (strcmp(key, KB_LANG_KEY) == 0)
++					key = kb_russian ? "EN" : "RU"; // the language it switches to
+ 				text = GFX_renderText(font.large, key,
+ 									  focused ? focused_color : COLOR_WHITE);
+ 				if (focused) {
+@@ -207,17 +257,23 @@ char* UIKeyboard_openEx(const char* prompt, int flags) {
+ 	return UIKeyboard_openWith(prompt, NULL, flags);
+ }
+ 
+-// Insert one ASCII key at the caret; false when the input is full.
+-static bool kb_insert(char* input, int* len, int* caret, char c) {
+-	if (*len >= KB_MAX_INPUT)
++// Insert one key (a whole UTF-8 character) at the caret; false when the input is full.
++static bool kb_insert_str(char* input, int* len, int* caret, const char* key) {
++	int n = (int)strlen(key);
++	if (n <= 0 || *len + n > KB_MAX_INPUT)
+ 		return false;
+-	memmove(input + *caret + 1, input + *caret, *len - *caret + 1);
+-	input[*caret] = c;
+-	(*len)++;
+-	(*caret)++;
++	memmove(input + *caret + n, input + *caret, *len - *caret + 1);
++	memcpy(input + *caret, key, n);
++	*len += n;
++	*caret += n;
+ 	return true;
+ }
+ 
++static bool kb_insert(char* input, int* len, int* caret, char c) {
++	char key[2] = {c, '\0'};
++	return kb_insert_str(input, len, caret, key);
++}
++
+ char* UIKeyboard_openWith(const char* prompt, const char* initial, int flags) {
+ 	SDL_Surface* screen = GFX_getScreen();
+ 	if (!screen) {
+@@ -250,7 +306,7 @@ char* UIKeyboard_openWith(const char* prompt, const char* initial, int flags) {
+ 		GFX_startFrame();
+ 		PAD_poll();
+ 
+-		const char*(*layout)[KB_COLS] = shift ? kb_upper : kb_lower;
++		const char*(*layout)[KB_COLS] = (const char*(*)[KB_COLS])kb_layout(shift);
+ 
+ 		// START cancel is a tap (release within 250 ms, no volume key in
+ 		// between): START + volume is the color-temp combo that PWR_update
+@@ -304,6 +360,16 @@ char* UIKeyboard_openWith(const char* prompt, const char* initial, int flags) {
+ 		} else if (PAD_justPressed(BTN_X)) {
+ 			shift = !shift;
+ 			dirty = true;
++		} else if (PAD_justPressed(BTN_SELECT) && I18N_enabled()) {
++			// SELECT switches the language, like the RU/EN key (rows of the two layouts differ in length)
++			kb_russian = !kb_russian;
++			const char*(*nl)[KB_COLS] = (const char*(*)[KB_COLS])kb_layout(shift);
++			if (cur_row != KB_INPUT_ROW) {
++				int rl = kb_row_len(nl, cur_row);
++				if (cur_col >= rl)
++					cur_col = rl - 1;
++			}
++			dirty = true;
+ 		} else if (PAD_justRepeated(BTN_L1)) {
+ 			if (caret > 0) {
+ 				caret = KbUtf8_prev(input, caret);
+@@ -336,13 +402,16 @@ char* UIKeyboard_openWith(const char* prompt, const char* initial, int flags) {
+ 			if (strcmp(key, "Space") == 0) {
+ 				if (kb_insert(input, &len, &caret, ' '))
+ 					dirty = true;
++			} else if (strcmp(key, KB_LANG_KEY) == 0) {
++				kb_russian = !kb_russian;
++				dirty = true;
+ 			} else if (strcmp(key, "Confirm") == 0) {
+ 				PAD_reset();
+ 				if (len == 0)
+ 					return NULL; // empty input = cancel (matches old wrapper)
+ 				return strdup(input);
+ 			} else {
+-				if (kb_insert(input, &len, &caret, key[0]))
++				if (kb_insert_str(input, &len, &caret, key))
+ 					dirty = true;
+ 			}
+ 		}
 diff --git a/workspace/all/common/ui/ui_list.c b/workspace/all/common/ui/ui_list.c
 index d72d65a..a6d86bc 100644
 --- a/workspace/all/common/ui/ui_list.c
@@ -7600,6 +9233,87 @@ index 3dd9144..d1a18a3 100644
  	int w = screen->w - SCALE1(PADDING * 2);
  	GFX_wrapText(font.small, text, w, 0);
  	PAD_reset();
+diff --git a/workspace/all/settings/settings_updater.c b/workspace/all/settings/settings_updater.c
+index 1d35ffc..5874333 100644
+--- a/workspace/all/settings/settings_updater.c
++++ b/workspace/all/settings/settings_updater.c
+@@ -37,8 +37,15 @@
+ // Configuration
+ // ============================================
+ 
+-#define UPDATER_REPO_OWNER "nx-redux"
+-#define UPDATER_REPO_NAME "nx-handheld"
++// Russian build: updates come from the Russian translation's releases (duck-px/nx-redux-ru), whose assets follow
++// the same NXRedux-<tag>-<device>.zip naming. The original's would replace the translation with the English UI.
++// Both can be overridden at build time (-DUPDATER_REPO_OWNER=\"...\").
++#ifndef UPDATER_REPO_OWNER
++#define UPDATER_REPO_OWNER "duck-px"
++#endif
++#ifndef UPDATER_REPO_NAME
++#define UPDATER_REPO_NAME "nx-redux-ru"
++#endif
+ // Web endpoint that 302-redirects to /releases/tag/<TAG>; unlike
+ // api.github.com it is not subject to the 60 req/hour per-IP rate limit.
+ #define UPDATER_WEB_LATEST_URL \
+diff --git a/workspace/all/show2/show2.cpp b/workspace/all/show2/show2.cpp
+index 9537c8d..127c147 100644
+--- a/workspace/all/show2/show2.cpp
++++ b/workspace/all/show2/show2.cpp
+@@ -86,6 +86,15 @@ private:
+     SDL_Surface* logo = nullptr;
+     SDL_Surface* scaled_logo = nullptr;
+     TTF_Font* font = nullptr;
++    TTF_Font* cyr_font = nullptr;
++
++    TTF_Font* pickFont(const std::string& t) {
++        if (cyr_font)
++            for (unsigned char c : t)
++                if (c == 0xD0 || c == 0xD1)
++                    return cyr_font;
++        return font;
++    }
+     Config config;
+     uint32_t bg_color_sdl = 0;
+     SDL_Color font_color;
+@@ -193,6 +202,9 @@ public:
+                 if (!font) {
+                     std::cerr << "Failed to load embedded font: " << TTF_GetError() << std::endl;
+                 }
++                // NX Redux RU: the embedded font has no Cyrillic; Russian
++                // status lines use the system Cyrillic fallback when present.
++                cyr_font = TTF_OpenFont("/mnt/SDCARD/.system/res/font1-cyrillic.ttf", config.font_size);
+             } else {
+                 std::cerr << "Failed to create RWops for embedded font" << std::endl;
+             }
+@@ -406,7 +418,7 @@ private:
+ 
+         // Draw text at percentage-based Y position
+         if (font && !current_text.empty()) {
+-            SDL_Surface* text_surface = TTF_RenderUTF8_Blended(font, current_text.c_str(), font_color);
++            SDL_Surface* text_surface = TTF_RenderUTF8_Blended(pickFont(current_text), current_text.c_str(), font_color);
+             if (text_surface) {
+                 int text_y = (screen->h * current_text_y_pct) / 100;
+                 SDL_Rect text_dst = {
+@@ -426,7 +438,7 @@ private:
+         // exactly as they did before. renderProgress() calls this function,
+         // so both display modes are covered.
+         if (font && !config.hint.empty()) {
+-            SDL_Surface* hint_surface = TTF_RenderUTF8_Blended(font, config.hint.c_str(), font_color);
++            SDL_Surface* hint_surface = TTF_RenderUTF8_Blended(pickFont(config.hint), config.hint.c_str(), font_color);
+             if (hint_surface) {
+                 int hint_y = (screen->h * current_text_y_pct) / 100
+                              + config.font_size + HINT_GAP;
+@@ -555,6 +567,10 @@ private:
+             logo = nullptr;
+         }
+ 
++        if (cyr_font) {
++            TTF_CloseFont(cyr_font);
++            cyr_font = nullptr;
++        }
+         if (font) {
+             TTF_CloseFont(font);
+             TTF_Quit();
 diff --git a/workspace/all/sync/Makefile b/workspace/all/sync/Makefile
 index 022802f..be4ea8c 100644
 --- a/workspace/all/sync/Makefile
