@@ -1,13 +1,16 @@
 diff --git a/Makefile b/Makefile
-index bc29e47..5a3259a 100644
+index bc29e47..ae79072 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -178,6 +178,9 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+@@ -178,6 +178,12 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
  	cp ./workspace/all/extras/build/$(PLATFORM)/extras.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/
  	cp ./workspace/all/cheatdb/build/$(PLATFORM)/cheatdb.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Xtras.pak/catalog/cheatdb/pak/
  
 +	# File Transfer (NX Redux RU): browser upload + LocalSend receiver
 +	cp ./workspace/all/filedrop/build/$(PLATFORM)/filedrop.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/File\ Transfer.pak/
++	# Game Check / Card Cleanup / What to Play (NX Redux RU) share one binary
++	cp ./workspace/all/cardtools/build/$(PLATFORM)/cardtools.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Game\ Check.pak/
++	cp ./workspace/all/themes/build/$(PLATFORM)/themes.elf ./build/SYSTEM/$(PLATFORM)/paks/Tools/Themes.pak/
 +
  	# Netplay pre-launch wizard (run bare off PATH by netplay-prelaunch.sh and the
  	# DC/N64 netplay helpers);
@@ -408,10 +411,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..2b9f5bd
+index 0000000..c864be9
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1457 @@
+@@ -0,0 +1,1468 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1869,6 +1872,17 @@ index 0000000..2b9f5bd
 +true	да
 +false	нет
 +File Transfer	Передача файлов
++LED Sync	Подсветка в такт
++Lights pulse with the music	Подсветка мигает и меняет цвет под музыку
++Game Check	Проверка игр и BIOS
++Card Cleanup	Уборка карты
++What to Play	Во что поиграть?
++ANOTHER	ДРУГАЯ
++Themes	Темы
++PREVIEW	ПРОСМОТР
++Clock	Часы
++DIM	ПРИГЛУШИТЬ
++BRIGHT	ЯРЧЕ
 diff --git a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json b/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
 index 2646ac9..8b77fd2 100644
 --- a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
@@ -2792,6 +2806,333 @@ y64xR8Hj_2b1O{42Ox+2=FYo6W`n61<zf6I-xE-Y4m972Hy(@zs{%d<z_WuAn8oQwY
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_cleanup.png b/skeleton/SYSTEM/res/menu/menu_icon_cleanup.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2fe0139670104f3d20012807d504440d179f2ec
+GIT binary patch
+literal 4407
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_clock.png b/skeleton/SYSTEM/res/menu/menu_icon_clock.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..854bd31eeb2fa7b2689ac54c9a32b9a7369700d4
+GIT binary patch
+literal 5121
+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
+bteu65tI$VM)-($N006)>4Ag5?5fT3b85O9s
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_dice.png b/skeleton/SYSTEM/res/menu/menu_icon_dice.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..6ecf2b70414584512cfa1a02464c2f4dadb914ed
+GIT binary patch
+literal 2857
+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
+F{{s!NU^M^$
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_gamecheck.png b/skeleton/SYSTEM/res/menu/menu_icon_gamecheck.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2ec470829a0f667c8937450c1a94c64bc71e886
+GIT binary patch
+literal 2661
+zcmZwI`#;l*1IO{tmeu4obZ{KEF_+5SX|8c-ESIdP;}p4cm_*T<6gD$*Imu?`lE##K
+z7b&-s6LTq-Xfzs9?u^qkOoq99AN~A2KfGVhKjEEz+7m5vQ1u`H05Yy8QC<K5kbVrh
+z9{_+3`=DL`IB4jKay)y>f2q*7l5p;)PFBLr4{l{n9c#`387O$upu6*j6DBV3AeTG0
+z%id_$<SjU%<U-DzrQ%C6(r6loGX5&ocvqKd7@uY?q1hBDO6KEc8w&$G8j5bL7lilM
+zcV4)$8(6|)?D@w%w`N&)GHzs;4W}n1?Th|2cYSF*_COP$S|L?@{XfxgnAy>3QCzG?
+zj`;5g6s}#71u+m;RTmQ6FBi*eEia3#$^ez6$*k)QrM#1|4@>nCXEr7bf3jg@vV1v4
+zoN~gR;wH9S;Wv9#f8E6;n!ny+UH3f;+ELvvhb~HZLt6_mp$Q(Gv6m?!Z;~yu_q8=&
+z?`OITq>RX)z)?JhQ=Fxq&ts5fOBOdpKXJ-A>d_^8Qs_p-$*sgv<&#@6t0JSxbmQ#t
+zns3GP_5ir`b;9E|_JMEA^|#YOlGP^_+dust1FJU#9`iZ_;EQ7U$ap6wUvhyGFy2g?
+z`=a9HOIB4P{o?ZdsZfxGzjCFy?D<NU0!Lw}256bT6IR%NuW@`ch$nGOVv<etS2Yj!
+z<x$`a+e$bfd}C%*f5|DmxEzRWYnw`zcRU5cXX+(Gn}GR{oAP*2U;k6>1#nth#E*6u
+z{^;9TZRk(;|FxUXgj3IY>2}rllJX;b$-Ul}34)z^k<`ugl%y*Wm09km?--Ltte*U<
+zS>J+HZZ)suVm=ywKEMAWaBna#QQUQSYJFmxe<3kyU$s;qiwbpj;s-6gn~-<Rm##7<
+z?X($G2=}xW!)ZjsqDhtPv@XrxWRbjfJ%}^g1axLUxOGL#o{pjl)m=4n@#nT|LvU~u
+zjID13dk}3SY8u*<Hhh{Gu)Tfy2<@TOI>r^K4LubN%1Giw+K4Qwwo=VwwryEx72=8o
+zOCPgZL94E+Z*-s=lW^TP%Y_N>#pCCH-UuownD`TNtKZV=E&XUEwnVB}TD+6s*5tvN
+z@UFr7WM>}R2p&ZX@{CF5uRq73ZDf+qG>7l(6F3_<xVNulS=SCgOx47MBSe<fv;+)n
+zNAK--Q*Jd?Y0g-;MO-YzZkAOfn!y>(JE41EsrIo~3Ay;Nt??o$={DQM{#<-4PQ7+X
+z`X-1kt5cXcT}O#S8_qBmR=D`)i~5=87QiDi;vKn@TUgva-EyX+=5TCvsU_D<sOqHL
+zx-ue2@ZpHj9$R*+OyfoOFmEW<Vs8Kv^{f5HiikE&w+SDf^Or5`Ti~%8U7HM+6xidt
+zwF!x>8z?!Odu+5sS=A_VM>A(_x^8<Wrgjh#Wrf@k(2?`Zxd|24o|5Zug*9N71jB>u
+zkVR_*caFZx2H}(PhbTXG#bBw)n{LaC0HxEhXreqmK4$tfLt*`ptEGD^j;=;xEJ(t=
+zdBby#Mee2V%jLiZ=bwxTvJqrR%{fWuU{GIHKqw1C<yFg<PjtP>Mzp73y4k6f;Cvkx
+zyAVYR^`Lg?Fh_So2i3Ib6BIt!P5AY-zsXx2=B%tsLfE7IM5ds9abbh7?5BnJpqKcq
+z8@?I65hi$<Gdb%~-LY=ys-f$s5f#D2eG_U&eAhrDKqI_bKW%PHI8nXrXWmqf2bVF_
+z6I}zGpxHJ&JA5s9X?j?frO91G`|h_HdUtIs&O$NXkEpH<w>m*h+0)#L*ANr9Te7Rt
+z%_(SmfzFJGkfl!;L%jfG>xsvWn)&XOqzqLT!xGtATa?7Q*uk@+Aa9EhDd*tL@p)-p
+z;|y~KGSgOqvmWl+Sx)_9&(xP&^<(JbWuxKtJxQVun`wdkWW3iSNmBaAfah}ZdkS_F
+z_wpcmZtV6nnwsiW{lc+`qA#TU0u_jEJc70|{8Tji^C-h^O+skQr01n^Q@!q)_ZnAr
+z)n?P1p5qM8NKC5O%4HcoyDvPZL0|h9L0*Cu?d*y;uiG9VPdxkr<Gc!c+a79iWftuV
+z`6Dgz<a}HP^lzo=H`>dy?3VlS_V%H}>GR0j)YOBTNJ1dDugL4s9{~EZ0TZj(ty3>S
+zaX~Gsx+Zv(WXtzXjPP#<22)c7Xew{BM*$Vq)rQ)dE=nUH;`;om&VMggD5O9uJ9Xvu
+zF4BnR+OIl@OaQZ>)nAQLAf5W^U3TjDaUm!sSdwU>*govmWcG0;XN$n1#M`^<<qMQj
+zF4uDH@^RrdXFBv=Bh-82Bpm2Slj;DRy5Q8LfOX_5%`Qs+?wU9&FL83S_2<J$xh^s2
+z+{vDad~J{M-sq9bI2;=B^}NT>gXO+Lp3ICatSw(1Iqqw|+D2s7w<OtpFbp+20|C}w
+zDS@n`8(`j3f>t=D6#u+kfQ|uKXZ+fLmj`v#j0ilZ;)GiLjkPmh$~X8uX%V0do%l%4
+zf39V!alb(^+t5{pH3xDhL=xP+W7<`oZ8-hD=z{jLl6esJ()L}cRsK6Ki9q>DSr|y&
+z`{*E-xR-PI)t`OU!MAb|q|XY}=p+~e_R@qe>fz~FzrFAFBqR(Rm1ATK_>iFMA(D*G
+zjt`=SzFKf!j@~%rt_a-fRT<2H=BsIwUqJG1Lj-rZd{JJVw4L-_z`b>q8ZxaCGs*5h
+zddsJFv=%897|}eUb*T|1Pw(S4e^+ZDH|n|LL1RjNIaW$-)Gs!^G;bZBWp3~y7@!1B
+zL)2JKurMF_Tg@0*a*|z{HS}(<3>Y{-Y0yclHvW{7g&{+Q`?+ES?OXV<7Y1BylAnaE
+zMq!T4NKR+QP3DXs`=5Y<XQBtHn`4Sq_0-g?DuMphudY41rtO4Ghd8k&9eKy#spuiM
+z0e6}E_t5p#&RPV)kt4$?-~QS%q*#hKTa^dVv0Bf`#}2kCp3oHDY^l3_b;htn58ZP9
+z2@t`#Dzn<5-aI!}+CPDP5ANn!hZpd_<&2x&8-xs4{rH{#;~2zrt)_xKbvC@W0KDM)
+zOk8romkT3(eD~tXc(#B()vz5BD;^hz3zYlVo8nic3E%az@3m*S;eL61`UFrtvlkuv
+z5=rOIH)cGcSv7C355eLhyHvq7qcQB=fsz1Q%H)v+U&M~F?O(*_3@fWj^EQ0bu_-Kj
+z{viiD?D2)I^Ra(<_^hCHG^LEEs^MxR6?pDAy{PW}eL`8q^~U{$k(Tc)q=^>OhBJRw
+z=>pxD`Pm`QyQH)HBiPWX0X@Vsj{YB>HVJ)6k7FL?N_DSv^U_C|7!13C5^e*xm_jaJ
+zV4g5~o`vih_`R{f8w$khRFn<cnB?Kvo(fk}S*{QCbG*vdo*cH(ELQ+FmLbJTg1Inq
+zM|$zu<vOekf4?9X8K=hxBqng;zGp?2A8K`pI&T!f`><i!OG6JSo7DrmCa?J;^&E8F
+zGYIC*aWRwrN@76L>3v9GC<qVw)l>Pmng7I2+R=&ZvupOa0RRBN)!7qO?G#A<ACMm`
+AGynhq
+
+literal 0
+HcmV?d00001
+
 diff --git a/skeleton/SYSTEM/res/menu/menu_icon_rugames.png b/skeleton/SYSTEM/res/menu/menu_icon_rugames.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..e8d639264e4c4fe0bcd396cca1f4289a026ee983
@@ -2852,6 +3193,112 @@ zCE&^TD-0$lsD2=^o_VlE14|^Xr7iFr>5@59&VTIg4~`V(=2FVDzGrJvAOnGz*iMDG
 z_MkEphf#m0qmyv1nc)0FBCoNxIY$}(!8toMWv@}WU50im+Itt~n<_OA`MBDDbv-zH
 z7j{&cfxffD(S3;TlcN37Dt*bzc68g)Z|Y$^<Wh)L%4CU>!y;Y-blc}nkc7P?=Ewi&
 YD~9gydEs_7sR00hjg`G+g}FEGKeh!s=l}o!
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_themes.png b/skeleton/SYSTEM/res/menu/menu_icon_themes.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f01bb1fe930fb43bb270d41849b04f6748a4c570
+GIT binary patch
+literal 5017
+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
+L(NV5aw2u4_-EMeG
 
 literal 0
 HcmV?d00001
@@ -3744,6 +4191,50 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
+index 833c477..3b8f7c4 100755
+--- a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
++++ b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
+@@ -98,6 +98,17 @@ syslogd -S
+ export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
+ export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
+ 
++# NX Redux RU: animated boot screen until the launcher is up (killed with the
++# other show2 below). Off with .userdata/shared/boot-anim-off (Themes app).
++if [ ! -f "$SHARED_USERDATA_PATH/boot-anim-off" ] && [ ! -f /tmp/nx_boot_anim ]; then
++	touch /tmp/nx_boot_anim
++	BOOT_LOGO="$SYSTEM_PATH/res/logo.png"
++	[ -f "$SDCARD_PATH/.media/splash_logo.png" ] && BOOT_LOGO="$SDCARD_PATH/.media/splash_logo.png"
++	BOOT_HINT="Загрузка…"
++	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_HINT="Loading…"
++	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
++fi
++
+ 
+ # leds_off
+ echo 0 > /sys/class/led_anim/max_scale
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Card Cleanup.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Card Cleanup.pak/launch.sh
+new file mode 100755
+index 0000000..5dc6e17
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Card Cleanup.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Card Cleanup (NX Redux RU): uses the Game Check pak binary.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf clean > "$LOGS_PATH/card-cleanup.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Clock.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Clock.pak/launch.sh
+new file mode 100755
+index 0000000..b798d4c
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Clock.pak/launch.sh
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Clock (NX Redux RU): big desk clock; uses the Themes pak binary.
++cd "$(dirname "$0")/../Themes.pak"
++export SDL_NOMOUSE=1
++./themes.elf clock > "$LOGS_PATH/clock.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/File Transfer.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/File Transfer.pak/launch.sh
 new file mode 100755
 index 0000000..0331fac
@@ -3756,6 +4247,39 @@ index 0000000..0331fac
 +export SDL_NOMOUSE=1
 +export HOME=/mnt/SDCARD
 +./filedrop.elf > "$LOGS_PATH/file-transfer.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Game Check.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Game Check.pak/launch.sh
+new file mode 100755
+index 0000000..4186171
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Game Check.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Game Check (NX Redux RU): BIOS and game files.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++./cardtools.elf check > "$LOGS_PATH/game-check.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Themes.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Themes.pak/launch.sh
+new file mode 100755
+index 0000000..f4218b3
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Themes.pak/launch.sh
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Themes (NX Redux RU): ready-made looks and light colours.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++./themes.elf > "$LOGS_PATH/themes.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/What to Play.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/What to Play.pak/launch.sh
+new file mode 100755
+index 0000000..6c184dd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/What to Play.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# What to Play (NX Redux RU): a random game; A starts it.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
 index 0000000..97a46ab
@@ -5357,6 +5881,50 @@ index e50e590..1d4af93 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
+index 29b3b21..2859f9e 100755
+--- a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
++++ b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
+@@ -59,6 +59,17 @@ echo 0 > /sys/class/motor/level
+ export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
+ export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
+ 
++# NX Redux RU: animated boot screen until the launcher is up (killed with the
++# other show2 below). Off with .userdata/shared/boot-anim-off (Themes app).
++if [ ! -f "$SHARED_USERDATA_PATH/boot-anim-off" ] && [ ! -f /tmp/nx_boot_anim ]; then
++	touch /tmp/nx_boot_anim
++	BOOT_LOGO="$SYSTEM_PATH/res/logo.png"
++	[ -f "$SDCARD_PATH/.media/splash_logo.png" ] && BOOT_LOGO="$SDCARD_PATH/.media/splash_logo.png"
++	BOOT_HINT="Загрузка…"
++	[ -f "$SHARED_USERDATA_PATH/lang-en" ] && BOOT_HINT="Loading…"
++	show2.elf --mode=daemon --image="$BOOT_LOGO" --logoheight=144 --text="$BOOT_HINT" --progress=-1 --bgcolor=0x000000 > /dev/null 2>&1 &
++fi
++
+ 
+ echo before leds `cat /proc/uptime` >> /tmp/nextui_boottime
+ 
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Card Cleanup.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Card Cleanup.pak/launch.sh
+new file mode 100755
+index 0000000..5dc6e17
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Card Cleanup.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Card Cleanup (NX Redux RU): uses the Game Check pak binary.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf clean > "$LOGS_PATH/card-cleanup.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Clock.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Clock.pak/launch.sh
+new file mode 100755
+index 0000000..b798d4c
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Clock.pak/launch.sh
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Clock (NX Redux RU): big desk clock; uses the Themes pak binary.
++cd "$(dirname "$0")/../Themes.pak"
++export SDL_NOMOUSE=1
++./themes.elf clock > "$LOGS_PATH/clock.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/File Transfer.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/File Transfer.pak/launch.sh
 new file mode 100755
 index 0000000..0331fac
@@ -5369,6 +5937,39 @@ index 0000000..0331fac
 +export SDL_NOMOUSE=1
 +export HOME=/mnt/SDCARD
 +./filedrop.elf > "$LOGS_PATH/file-transfer.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Game Check.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Game Check.pak/launch.sh
+new file mode 100755
+index 0000000..4186171
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Game Check.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Game Check (NX Redux RU): BIOS and game files.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++./cardtools.elf check > "$LOGS_PATH/game-check.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Themes.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Themes.pak/launch.sh
+new file mode 100755
+index 0000000..f4218b3
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Themes.pak/launch.sh
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# Themes (NX Redux RU): ready-made looks and light colours.
++cd "$(dirname "$0")"
++export SDL_NOMOUSE=1
++./themes.elf > "$LOGS_PATH/themes.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/What to Play.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/What to Play.pak/launch.sh
+new file mode 100755
+index 0000000..6c184dd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/What to Play.pak/launch.sh	
+@@ -0,0 +1,5 @@
++#!/bin/sh
++# What to Play (NX Redux RU): a random game; A starts it.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
 index 0000000..97a46ab
@@ -6135,25 +6736,1359 @@ index 0000000..44eff4c
 +echo "@100 Готово"
 +exit 0
 diff --git a/workspace/Makefile b/workspace/Makefile
-index a7d766c..a4b794a 100644
+index a7d766c..6830322 100644
 --- a/workspace/Makefile
 +++ b/workspace/Makefile
-@@ -56,6 +56,7 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
+@@ -56,6 +56,9 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
  	cd ./all/emu-options/ && make
  	cd ./all/extras/ && make
  	cd ./all/cheatdb/ && make
 +	cd ./all/filedrop/ && make
++	cd ./all/cardtools/ && make
++	cd ./all/themes/ && make
  	cd ./all/osdctl/ && make
  	cd ./all/osdmusic/ && make
  	cd ./all/osdwait/ && make
-@@ -115,6 +116,7 @@ endif
+@@ -115,6 +118,9 @@ endif
  	cd ./all/emu-options/ && make clean
  	cd ./all/extras/ && make clean
  	cd ./all/cheatdb/ && make clean
 +	cd ./all/filedrop/ && make clean
++	cd ./all/cardtools/ && make clean
++	cd ./all/themes/ && make clean
  	cd ./all/osdctl/ && make clean
  	cd ./all/osdmusic/ && make clean
  	cd ./all/osdwait/ && make clean
+diff --git a/workspace/all/cardtools/Makefile b/workspace/all/cardtools/Makefile
+new file mode 100644
+index 0000000..cc7d7ac
+--- /dev/null
++++ b/workspace/all/cardtools/Makefile
+@@ -0,0 +1,34 @@
++###########################################################
++ifeq (,$(PLATFORM))
++PLATFORM=$(UNION_PLATFORM)
++endif
++ifeq (,$(PLATFORM))
++	$(error please specify PLATFORM, eg. PLATFORM=trimui make)
++endif
++ifeq (,$(CROSS_COMPILE))
++	$(error missing CROSS_COMPILE for this toolchain)
++endif
++###########################################################
++include ../../$(PLATFORM)/platform/Makefile.env
++SDL?=SDL
++###########################################################
++TARGET = cardtools
++INCDIR = -I. -I../common/ -I../include -I../../$(PLATFORM)/platform/
++include ../common/ui/ui.mk
++SOURCE = cardtools.c ct_core.c md5.c \
++         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
++         ../common/config.c ../common/scaler.c ../common/wifi.c \
++         ../common/wget_fetch.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
++         ../../$(PLATFORM)/platform/platform.c
++
++CC = $(CROSS_COMPILE)gcc
++CFLAGS  += $(OPT)
++CFLAGS  += $(INCDIR) -I../../$(PLATFORM)/libmsettings -DPLATFORM=\"$(PLATFORM)\" -std=gnu99
++LDFLAGS	 += -L../../$(PLATFORM)/libmsettings -lmsettings -lSDL2_image -lSDL2_ttf -lm -ldl -lz -lpthread
++PRODUCT= build/$(PLATFORM)/$(TARGET).elf
++
++all:
++	mkdir -p build/$(PLATFORM)
++	$(CC) $(SOURCE) -o $(PRODUCT) $(CFLAGS) $(LDFLAGS)
++clean:
++	rm -rf build/
+diff --git a/workspace/all/cardtools/cardtools.c b/workspace/all/cardtools/cardtools.c
+new file mode 100644
+index 0000000..2f64339
+--- /dev/null
++++ b/workspace/all/cardtools/cardtools.c
+@@ -0,0 +1,365 @@
++// Card tools (NX Redux RU), one binary for three Apps entries:
++//   cardtools.elf check  - BIOS and game check
++//   cardtools.elf clean  - card cleanup
++//   cardtools.elf pick   - "What to play?": a random game, A starts it
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++
++#include <msettings.h>
++
++#include "defines.h"
++#include "api.h"
++#include "i18n.h"
++#include "ui_buttonhintbar.h"
++#include "ui_confirmdialog.h"
++#include "ui_list.h"
++#include "ui_menubar.h"
++#include "ui_message.h"
++#include "ct_core.h"
++
++#define L(en, ru) (ct_ru ? (ru) : (en))
++
++static SDL_Surface* screen;
++static const char* root;
++static const char* logs;
++
++static void busy(const char* title, const char* msg) {
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, title);
++	SDL_Surface* t = GFX_renderText(font.large, msg, COLOR_WHITE);
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(screen->w - t->w) / 2, screen->h / 2 - t->h / 2, 0, 0});
++		SDL_FreeSurface(t);
++	}
++	GFX_flip(screen);
++}
++
++// A scrolling list of report rows. A on a deletable row offers to delete it
++// (the row then goes). Returns when B is pressed.
++static void show_report(const char* title, CtReport* r) {
++	int sel = 0, scroll = 0;
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (UI_statusBarChanged())
++			dirty = true;
++		if (r->n && PAD_navigateMenu(&sel, r->n))
++			dirty = true;
++		else if (PAD_justPressed(BTN_B))
++			return;
++		else if (PAD_justPressed(BTN_A) && r->n && r->rows[sel].deletable) {
++			char q[400];
++			snprintf(q, sizeof(q), L("Delete \"%s\"?", "Удалить «%s»?"), r->rows[sel].label);
++			if (UI_confirmModal(screen, q, r->rows[sel].value, NULL, true, true)) {
++				if (unlink(r->rows[sel].path) == 0) {
++					sync();
++					memmove(&r->rows[sel], &r->rows[sel + 1], (size_t)(r->n - sel - 1) * sizeof(CtRow));
++					r->n--;
++					if (sel >= r->n && sel > 0)
++						sel--;
++					UI_showMessage(screen, L("Deleted", "Удалено"), 1200);
++				} else
++					UI_showMessage(screen, L("Could not delete", "Не удалось удалить"), 1800);
++			}
++			dirty = true;
++		}
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, title);
++			ListLayout layout = UI_calcListLayout(screen);
++			UISettingsItem* items = calloc((size_t)(r->n ? r->n : 1), sizeof(UISettingsItem));
++			for (int i = 0; i < r->n; i++) {
++				items[i].label = r->rows[i].label;
++				items[i].value = r->rows[i].value;
++				items[i].swatch = -1;
++				items[i].desc = r->rows[i].desc;
++			}
++			if (r->n)
++				UI_renderSettingsPage(screen, &layout, items, r->n, sel, &scroll, NULL);
++			free(items);
++			if (r->n && r->rows[sel].deletable)
++				UI_renderButtonHintBar(screen, (char*[]){"A", "DELETE", "B", "BACK", NULL});
++			else
++				UI_renderButtonHintBar(screen, (char*[]){"B", "BACK", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++}
++
++static void mode_check(void) {
++	const char* title = "Game Check";
++	busy(title, L("Checking BIOS and games…", "Проверяю BIOS и игры…"));
++	CtReport bios = {0}, games = {0}, all = {0};
++	int bp = Ct_checkBios(root, &bios);
++	int scanned = 0;
++	int gp = Ct_checkGames(root, &games, &scanned);
++
++	// summary first, then problems, then the rest
++	CtRow head;
++	memset(&head, 0, sizeof(head));
++	snprintf(head.label, sizeof(head.label), "%s", L("Games checked", "Проверено игр"));
++	snprintf(head.value, sizeof(head.value), "%d", scanned);
++	snprintf(head.desc, sizeof(head.desc), "%s",
++			 bp + gp == 0 ? L("Everything is in order.", "Всё в порядке.")
++						  : L("Problems are listed first. A on a broken file deletes it.",
++							  "Сначала показаны проблемы. A на испорченном файле удаляет его."));
++	all.cap = 1 + bios.n + games.n + 2;
++	all.rows = calloc((size_t)all.cap, sizeof(CtRow));
++	all.rows[all.n++] = head;
++	for (int lvl = CT_BAD; lvl >= CT_OK; lvl--) {
++		for (int i = 0; i < games.n; i++)
++			if (games.rows[i].level == lvl)
++				all.rows[all.n++] = games.rows[i];
++		for (int i = 0; i < bios.n; i++)
++			if (bios.rows[i].level == lvl)
++				all.rows[all.n++] = bios.rows[i];
++	}
++	if (!games.n) {
++		CtRow ok;
++		memset(&ok, 0, sizeof(ok));
++		snprintf(ok.label, sizeof(ok.label), "%s", L("Game files", "Файлы игр"));
++		snprintf(ok.value, sizeof(ok.value), "%s", L("No problems", "Без проблем"));
++		snprintf(ok.desc, sizeof(ok.desc), "%s",
++				 L("No empty, unfinished or misplaced games, no broken disc sets.",
++				   "Нет пустых, недокачанных и разложенных не туда игр, у дисков хватает файлов."));
++		all.rows[all.n++] = ok;
++	}
++	if (!bios.n) {
++		CtRow ok;
++		memset(&ok, 0, sizeof(ok));
++		snprintf(ok.label, sizeof(ok.label), "BIOS");
++		snprintf(ok.value, sizeof(ok.value), "%s", L("Nothing needed", "Ничего не нужно"));
++		snprintf(ok.desc, sizeof(ok.desc), "%s",
++				 L("None of your consoles needs a BIOS file.", "Для ваших консолей файлы BIOS не требуются."));
++		all.rows[all.n++] = ok;
++	}
++	show_report(title, &all);
++	Ct_free(&all);
++	Ct_free(&bios);
++	Ct_free(&games);
++}
++
++static void mode_clean(void) {
++	const char* title = "Card Cleanup";
++	int sel = 0, scroll = 0;
++	bool dirty = true, rescan = true;
++	CtJunk junk[CT_JUNK_N];
++	char values[CT_JUNK_N + 1][96];
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		if (rescan) {
++			busy(title, L("Looking for clutter…", "Ищу лишнее…"));
++			Ct_scanJunk(root, logs, junk);
++			for (int i = 0; i < CT_JUNK_N; i++) {
++				char sz[32];
++				Ct_fmtSize(junk[i].bytes, sz, sizeof(sz));
++				if (junk[i].files)
++					snprintf(values[i], sizeof(values[i]), "%d · %s", junk[i].files, sz);
++				else
++					snprintf(values[i], sizeof(values[i]), "%s", L("Clean", "Чисто"));
++			}
++			rescan = false;
++			dirty = true;
++		}
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (UI_statusBarChanged())
++			dirty = true;
++		if (PAD_navigateMenu(&sel, CT_JUNK_N + 1))
++			dirty = true;
++		else if (PAD_justPressed(BTN_B))
++			return;
++		else if (PAD_justPressed(BTN_A)) {
++			if (sel == CT_JUNK_N) {
++				busy(title, L("Finding the biggest files…", "Ищу самые большие файлы…"));
++				CtReport big = {0};
++				Ct_bigFiles(root, &big, 25);
++				show_report("Card Cleanup", &big);
++				Ct_free(&big);
++				rescan = true;
++			} else if (junk[sel].files) {
++				if (UI_confirmModal(screen, Ct_junkLabel(sel), values[sel], NULL, true, true)) {
++					int n = Ct_cleanJunk(root, logs, sel);
++					char m[96];
++					snprintf(m, sizeof(m), L("Removed files: %d", "Удалено файлов: %d"), n);
++					UI_showMessage(screen, m, 1500);
++					rescan = true;
++				}
++			}
++			dirty = true;
++		}
++		if (dirty && !rescan) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, title);
++			ListLayout layout = UI_calcListLayout(screen);
++			UISettingsItem items[CT_JUNK_N + 1];
++			memset(items, 0, sizeof(items));
++			for (int i = 0; i < CT_JUNK_N; i++) {
++				items[i].label = Ct_junkLabel(i);
++				items[i].value = values[i];
++				items[i].swatch = -1;
++				items[i].desc = Ct_junkDesc(i);
++			}
++			items[CT_JUNK_N].label = L("Biggest files", "Самые большие файлы");
++			items[CT_JUNK_N].value = "›";
++			items[CT_JUNK_N].swatch = -1;
++			items[CT_JUNK_N].desc = L("What takes the most space. A on a file deletes it.",
++									  "Что занимает больше всего места. A на файле — удалить.");
++			UI_renderSettingsPage(screen, &layout, items, CT_JUNK_N + 1, sel, &scroll, NULL);
++			UI_renderButtonHintBar(screen, (char*[]){"A", "OK", "B", "BACK", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++}
++
++static bool recently_played(const char* path) {
++	FILE* f = fopen(RECENT_PATH, "r");
++	if (!f)
++		return false;
++	char line[1024];
++	bool hit = false;
++	size_t rl = strlen(root);
++	const char* rel = strncmp(path, root, rl) ? path : path + rl;
++	for (int i = 0; i < 6 && fgets(line, sizeof(line), f); i++) {
++		line[strcspn(line, "\t\r\n")] = 0;
++		if (!strcmp(line, rel) || !strcmp(line, path))
++			hit = true;
++	}
++	fclose(f);
++	return hit;
++}
++
++static void draw_pick(const char* path, SDL_Surface* art) {
++	GFX_clear(screen);
++	UI_renderMenuBar(screen, "What to Play");
++	int W = screen->w, H = screen->h;
++	int top = SCALE1(PILL_SIZE + PADDING * 2), bottom = H - SCALE1(PILL_SIZE + PADDING * 2), pad = SCALE1(PADDING * 2);
++	int box = bottom - top - pad;
++	if (box > W / 2 - pad)
++		box = W / 2 - pad;
++	int tx = pad, tw = W - pad * 2;
++	if (art) {
++		double k = (double)box / (art->w > art->h ? art->w : art->h);
++		SDL_Rect dst = {pad, top + (bottom - top - (int)(art->h * k)) / 2, (int)(art->w * k), (int)(art->h * k)};
++		SDL_BlitScaled(art, NULL, screen, &dst);
++		tx = pad * 2 + box;
++		tw = W - tx - pad;
++	}
++	char name[400], console[300];
++	Ct_gameName(path, name, sizeof(name));
++	Ct_consoleName(path, console, sizeof(console));
++	int y = top + (bottom - top) / 3;
++	SDL_Surface* t = GFX_renderText(font.small, console, COLOR_GRAY);
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){tx, y, 0, 0});
++		y += t->h + SCALE1(4);
++		SDL_FreeSurface(t);
++	}
++	t = GFX_renderTextWrapped(font.large, name, COLOR_WHITE, (uint32_t)tw);
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){tx, y, 0, 0});
++		SDL_FreeSurface(t);
++	}
++	UI_renderButtonHintBar(screen, (char*[]){"A", "PLAY", "X", "ANOTHER", "B", "EXIT", NULL});
++	GFX_flip(screen);
++}
++
++static void mode_pick(void) {
++	busy("What to Play", L("Gathering your games…", "Собираю ваши игры…"));
++	char** games = NULL;
++	int n = Ct_collectGames(root, &games);
++	if (n == 0) {
++		UI_showMessage(screen, L("No games on the card yet.", "На карте пока нет игр."), 2500);
++		return;
++	}
++	srand((unsigned)time(NULL) ^ (unsigned)getpid());
++	int cur = -1;
++	SDL_Surface* art = NULL;
++	bool next = true, dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		if (next) {
++			for (int tries = 0; tries < 8; tries++) {
++				int k = rand() % n;
++				if (n > 1 && k == cur)
++					continue;
++				cur = k;
++				if (!recently_played(games[cur]))
++					break;
++			}
++			if (art)
++				SDL_FreeSurface(art);
++			art = NULL;
++			char ap[1200];
++			if (Ct_artPath(games[cur], ap, sizeof(ap)))
++				art = IMG_Load(ap);
++			next = false;
++			dirty = true;
++		}
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (UI_statusBarChanged())
++			dirty = true;
++		if (PAD_justPressed(BTN_B))
++			break;
++		if (PAD_justPressed(BTN_X) || PAD_justPressed(BTN_RIGHT))
++			next = true;
++		if (PAD_justPressed(BTN_A)) {
++			// the launcher starts it as soon as this tool closes
++			FILE* f = fopen(PENDING_LAUNCH_PATH, "w");
++			if (f) {
++				fprintf(f, "%s\n", games[cur]);
++				fclose(f);
++			}
++			break;
++		}
++		if (dirty) {
++			draw_pick(games[cur], art);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	if (art)
++		SDL_FreeSurface(art);
++	Ct_freeList(games, n);
++}
++
++int main(int argc, char* argv[]) {
++	const char* mode = argc > 1 ? argv[1] : "check";
++	root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
++	logs = getenv("LOGS_PATH");
++	screen = GFX_init(MODE_MAIN);
++	PWR_pinToCores(CPU_CORE_EFFICIENCY);
++	InitSettings();
++	PAD_init();
++	PWR_init();
++	PWR_disableSleep();
++	PWR_disableAutosleep();
++	ct_ru = I18N_enabled() != 0;
++
++	if (!strcmp(mode, "clean"))
++		mode_clean();
++	else if (!strcmp(mode, "pick"))
++		mode_pick();
++	else
++		mode_check();
++
++	QuitSettings();
++	PWR_quit();
++	PAD_quit();
++	GFX_quit();
++	return 0;
++}
+diff --git a/workspace/all/cardtools/ct_core.c b/workspace/all/cardtools/ct_core.c
+new file mode 100644
+index 0000000..eece165
+--- /dev/null
++++ b/workspace/all/cardtools/ct_core.c
+@@ -0,0 +1,749 @@
++// See ct_core.h.
++#define _GNU_SOURCE
++#include "ct_core.h"
++#include "md5.h"
++#include <ctype.h>
++#include <dirent.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <unistd.h>
++
++bool ct_ru = true;
++#define T(en, ru) (ct_ru ? (ru) : (en))
++
++static CtRow* add(CtReport* r, int level, const char* label, const char* value, const char* desc, const char* path) {
++	if (r->n == r->cap) {
++		int cap = r->cap ? r->cap * 2 : 64;
++		CtRow* nr = realloc(r->rows, (size_t)cap * sizeof(CtRow));
++		if (!nr)
++			return NULL;
++		r->rows = nr;
++		r->cap = cap;
++	}
++	CtRow* row = &r->rows[r->n++];
++	memset(row, 0, sizeof(*row));
++	row->level = level;
++	snprintf(row->label, sizeof(row->label), "%s", label ? label : "");
++	snprintf(row->value, sizeof(row->value), "%s", value ? value : "");
++	snprintf(row->desc, sizeof(row->desc), "%s", desc ? desc : "");
++	snprintf(row->path, sizeof(row->path), "%s", path ? path : "");
++	return row;
++}
++void Ct_free(CtReport* r) {
++	free(r->rows);
++	memset(r, 0, sizeof(*r));
++}
++
++void Ct_fmtSize(long long b, char* out, int sz) {
++	const char* u_en[] = {"B", "KB", "MB", "GB", "TB"};
++	const char* u_ru[] = {"Б", "КБ", "МБ", "ГБ", "ТБ"};
++	double v = (double)b;
++	int i = 0;
++	while (v >= 1024 && i < 4)
++		v /= 1024, i++;
++	if (i == 0)
++		snprintf(out, (size_t)sz, "%lld %s", b, ct_ru ? u_ru[0] : u_en[0]);
++	else
++		snprintf(out, (size_t)sz, v < 10 ? "%.1f %s" : "%.0f %s", v, ct_ru ? u_ru[i] : u_en[i]);
++}
++
++// "Game Boy Advance (GBA)" -> "GBA"; "" when no tag
++static void folder_tag(const char* folder, char* tag, int sz) {
++	tag[0] = 0;
++	const char* o = strrchr(folder, '(');
++	const char* c = o ? strchr(o, ')') : NULL;
++	if (o && c && c > o + 1)
++		snprintf(tag, (size_t)sz, "%.*s", (int)(c - o - 1), o + 1);
++}
++static bool is_file(const char* p) {
++	struct stat st;
++	return stat(p, &st) == 0 && S_ISREG(st.st_mode);
++}
++static bool dir_has_entries(const char* p) {
++	DIR* d = opendir(p);
++	if (!d)
++		return false;
++	struct dirent* e;
++	bool any = false;
++	while ((e = readdir(d)))
++		if (e->d_name[0] != '.' && strcmp(e->d_name, "map.txt")) {
++			any = true;
++			break;
++		}
++	closedir(d);
++	return any;
++}
++
++// ------------------------------------------------------------------ BIOS
++enum { B_REQ, B_OPT, B_ANY }; // required / helps / one of the group is needed
++static const struct {
++	const char* tag;
++	const char* file;
++	int kind;
++	const char* md5;
++	const char* what_en;
++	const char* what_ru;
++} BIOS[] = {
++	{"FDS", "disksys.rom", B_REQ, "ca30b50f880eb660a320674ed365ef7a", "Famicom Disk System", "Famicom Disk System"},
++	{"FC", "disksys.rom", B_OPT, "ca30b50f880eb660a320674ed365ef7a", "only for Disk System games", "только для игр Disk System"},
++	{"GB", "gb_bios.bin", B_OPT, "32fbbd84168d3482956eb3c5051637f5", "boot logo, not needed", "заставка при запуске, не обязателен"},
++	{"GBC", "gbc_bios.bin", B_OPT, "dbfce9db9deaa2567f6a84fde55f9680", "boot logo, not needed", "заставка при запуске, не обязателен"},
++	{"GBA", "gba_bios.bin", B_OPT, "a860e8c0b6d573d191e4ec7db1b1e4f6", "better compatibility", "лучше совместимость"},
++	{"MGBA", "gba_bios.bin", B_OPT, "a860e8c0b6d573d191e4ec7db1b1e4f6", "better compatibility", "лучше совместимость"},
++	{"SEGACD", "bios_CD_U.bin", B_ANY, "2efd74e3232ff260e371b99f84024f7f", "USA games", "игры для США"},
++	{"SEGACD", "bios_CD_E.bin", B_ANY, "e66fa1dc5820d254611fdcdba0662372", "European games", "игры для Европы"},
++	{"SEGACD", "bios_CD_J.bin", B_ANY, "278a9397d192149e84e820ac621a8edd", "Japanese games", "игры для Японии"},
++	{"GPGX", "bios_CD_U.bin", B_OPT, "2efd74e3232ff260e371b99f84024f7f", "for Sega CD games", "для игр Sega CD"},
++	{"GPGX", "bios_CD_E.bin", B_OPT, "e66fa1dc5820d254611fdcdba0662372", "for Sega CD games", "для игр Sega CD"},
++	{"GPGX", "bios_CD_J.bin", B_OPT, "278a9397d192149e84e820ac621a8edd", "for Sega CD games", "для игр Sega CD"},
++	{"MD", "bios_CD_U.bin", B_OPT, "2efd74e3232ff260e371b99f84024f7f", "for Sega CD games", "для игр Sega CD"},
++	{"PS", "psxonpsp660.bin", B_OPT, "c53ca5908936d412331790f4426c6c33", "better compatibility", "лучше совместимость"},
++	{"PSX", "scph5501.bin", B_ANY, "490f666e1afb15b7362b406ed1cea246", "USA", "США"},
++	{"PSX", "scph5502.bin", B_ANY, "32736f17079d0b2b7024407c39bd3050", "Europe", "Европа"},
++	{"PSX", "scph5500.bin", B_ANY, "8dd7d5296a650fac7319bce665a6a53c", "Japan", "Япония"},
++	{"PCE", "syscard3.pce", B_OPT, "38179df8f4ac870017db21ebcbf53114", "only for CD games", "только для CD-игр"},
++	{"LYNX", "lynxboot.img", B_REQ, "fcd403db69f54290b51035d82f835e7b", "Atari Lynx", "Atari Lynx"},
++	{"A5200", "5200.rom", B_REQ, "281f20ea4320404ec820fb7ec0693b38", "Atari 5200", "Atari 5200"},
++	{"A7800", "7800 BIOS (U).rom", B_OPT, "0763f1ffb006ddbe32e52d497ee848ae", "boot screen", "заставка"},
++	{"COLECO", "colecovision.rom", B_REQ, "2c66f5911e5b42b8ebe113403548eee7", "ColecoVision", "ColecoVision"},
++	{"PKM", "bios.min", B_OPT, "1e4fb124a3a886865acb574f388c803d", "boot screen", "заставка"},
++	{"FBN", "neogeo.zip", B_OPT, NULL, "only for Neo Geo games", "только для игр Neo Geo"},
++	{"DC", "dc/dc_boot.bin", B_OPT, "e10c53c2f8b90bab96ead2d368858623", "better compatibility", "лучше совместимость"},
++};
++#define NBIOS (int)(sizeof(BIOS) / sizeof(BIOS[0]))
++
++// The Roms folder for a tag that holds games, if any.
++static bool roms_for_tag(const char* root, const char* tag, char* folder, int sz) {
++	char roms[600];
++	snprintf(roms, sizeof(roms), "%s/Roms", root);
++	DIR* d = opendir(roms);
++	if (!d)
++		return false;
++	struct dirent* e;
++	bool found = false;
++	while ((e = readdir(d)) && !found) {
++		char t[32];
++		folder_tag(e->d_name, t, sizeof(t));
++		if (!strcmp(t, tag)) {
++			char p[900];
++			snprintf(p, sizeof(p), "%s/%s", roms, e->d_name);
++			if (dir_has_entries(p)) {
++				snprintf(folder, (size_t)sz, "%s", e->d_name);
++				found = true;
++			}
++		}
++	}
++	closedir(d);
++	return found;
++}
++
++int Ct_checkBios(const char* root, CtReport* r) {
++	int problems = 0;
++	for (int i = 0; i < NBIOS; i++) {
++		char folder[300];
++		if (!roms_for_tag(root, BIOS[i].tag, folder, sizeof(folder)))
++			continue; // no games for it: nothing to check
++		char path[900], label[300], desc[512];
++		snprintf(path, sizeof(path), "%s/Bios/%s/%s", root, BIOS[i].tag, BIOS[i].file);
++		snprintf(label, sizeof(label), "%s — %s", folder, BIOS[i].file);
++		const char* what = ct_ru ? BIOS[i].what_ru : BIOS[i].what_en;
++		if (is_file(path)) {
++			char md5[33];
++			bool known = BIOS[i].md5 && Md5_file(path, md5) == 0 && !strcmp(md5, BIOS[i].md5);
++			if (known || !BIOS[i].md5) {
++				snprintf(desc, sizeof(desc), T("In place (%s).", "На месте (%s)."), what);
++				add(r, CT_OK, label, known ? T("Verified", "Проверен") : T("Found", "Есть"), desc, path);
++			} else {
++				snprintf(desc, sizeof(desc),
++						 T("A version this check does not know. It may still work; if games fail to start, look for the standard dump (%s).",
++						   "Версия, которую проверка не знает. Может работать; если игры не запускаются — найдите стандартный дамп (%s)."),
++						 what);
++				add(r, CT_INFO, label, T("Unknown version", "Версия не опознана"), desc, path);
++			}
++			continue;
++		}
++		// missing: for a group, fine when another file of the group is there
++		int level = CT_INFO;
++		const char* value = T("Missing (optional)", "Нет (не обязателен)");
++		if (BIOS[i].kind == B_REQ) {
++			level = CT_BAD;
++			value = T("Missing — required", "Нет — обязателен");
++		} else if (BIOS[i].kind == B_ANY) {
++			bool other = false;
++			for (int j = 0; j < NBIOS; j++)
++				if (j != i && BIOS[j].kind == B_ANY && !strcmp(BIOS[j].tag, BIOS[i].tag)) {
++					char p2[900];
++					snprintf(p2, sizeof(p2), "%s/Bios/%s/%s", root, BIOS[j].tag, BIOS[j].file);
++					if (is_file(p2))
++						other = true;
++				}
++			if (!other) {
++				level = CT_BAD;
++				value = T("Missing — one is needed", "Нет — нужен хотя бы один");
++			}
++		}
++		snprintf(desc, sizeof(desc), T("Put it in Bios/%s/ (%s). Names are case-sensitive.", "Положите в папку Bios/%s/ (%s). Регистр букв важен."),
++				 BIOS[i].tag, what);
++		add(r, level, label, value, desc, path);
++		if (level == CT_BAD)
++			problems++;
++	}
++	return problems;
++}
++
++// ------------------------------------------------------------------ games
++static const struct {
++	const char* exts;
++	const char* tags; // folders where such a file belongs, the first is suggested
++} EXT_HOME[] = {
++	{".nes.", "|FC|"},
++	{".fds.", "|FDS|FC|"},
++	{".sfc.smc.", "|SFC|SUPA|"},
++	{".gba.", "|GBA|MGBA|"},
++	{".gbc.", "|GBC|GB|SGB|"},
++	{".gb.", "|GB|GBC|SGB|"},
++	{".md.gen.smd.", "|MD|GPGX|"},
++	{".sms.", "|SMS|GPGX|"},
++	{".gg.", "|GG|GPGX|"},
++	{".pce.", "|PCE|"},
++	{".n64.z64.v64.", "|N64|"},
++	{".nds.", "|NDS|"},
++	{".ngp.", "|NGP|NGPC|"},
++	{".ngc.", "|NGPC|NGP|"},
++	{".a26.", "|A2600|"},
++	{".a52.", "|A5200|"},
++	{".a78.", "|A7800|"},
++	{".lnx.", "|LYNX|"},
++	{".vb.", "|VB|"},
++	{".ws.wsc.", "|WSC|"},
++	{".min.", "|PKM|"},
++	{".col.", "|COLECO|"},
++	{".sg.", "|SG1000|"},
++	{".32x.", "|32X|"},
++	{".pbp.", "|PS|PSX|"},
++};
++static const char* home_for(const char* name) {
++	const char* dot = strrchr(name, '.');
++	if (!dot || strlen(dot) > 6)
++		return NULL;
++	char ext[12];
++	snprintf(ext, sizeof(ext), "%s.", dot);
++	for (char* p = ext; *p; p++)
++		*p = (char)tolower((unsigned char)*p);
++	for (size_t i = 0; i < sizeof(EXT_HOME) / sizeof(EXT_HOME[0]); i++)
++		if (strstr(EXT_HOME[i].exts, ext))
++			return EXT_HOME[i].tags;
++	return NULL;
++}
++static bool skip_name(const char* n) {
++	if (n[0] == '.')
++		return true;
++	const char* dot = strrchr(n, '.');
++	if (!dot)
++		return false;
++	static const char* x[] = {".txt", ".png", ".jpg", ".cfg", ".srm", ".sav", ".state", ".xml", ".dat", ".nfo", ".pdf", ".md", NULL};
++	for (int i = 0; x[i]; i++)
++		if (!strcasecmp(dot, x[i]))
++			return true;
++	return false;
++}
++
++// FILE "x.bin" lines of a cue / plain lines of an m3u, checked against the folder
++static void check_refs(const char* dir, const char* file, bool cue, CtReport* r, int* problems, const char* shown) {
++	char p[1200];
++	snprintf(p, sizeof(p), "%s/%s", dir, file);
++	FILE* f = fopen(p, "r");
++	if (!f)
++		return;
++	char line[1024];
++	while (fgets(line, sizeof(line), f)) {
++		line[strcspn(line, "\r\n")] = 0;
++		char ref[1024] = "";
++		if (cue) {
++			char* q = strstr(line, "FILE ");
++			if (!q)
++				continue;
++			q += 5;
++			while (*q == ' ')
++				q++;
++			if (*q == '"') {
++				char* e = strchr(q + 1, '"');
++				if (!e)
++					continue;
++				snprintf(ref, sizeof(ref), "%.*s", (int)(e - q - 1), q + 1);
++			} else {
++				char* e = strchr(q, ' ');
++				snprintf(ref, sizeof(ref), "%.*s", e ? (int)(e - q) : (int)strlen(q), q);
++			}
++		} else {
++			char* q = line;
++			while (*q == ' ' || *q == '\t')
++				q++;
++			if (!*q || *q == '#')
++				continue;
++			snprintf(ref, sizeof(ref), "%s", q);
++		}
++		char rp[2200];
++		if (ref[0] == '/')
++			snprintf(rp, sizeof(rp), "%s", ref);
++		else
++			snprintf(rp, sizeof(rp), "%s/%s", dir, ref);
++		if (!is_file(rp)) {
++			char desc[512];
++			snprintf(desc, sizeof(desc), T("%s points to \"%s\", which is not in this folder. Copy that file here, or fix the name inside the %s.",
++										   "%s ссылается на «%s», а такого файла в папке нет. Докопируйте его или исправьте имя внутри %s."),
++					 file, ref, cue ? ".cue" : ".m3u");
++			add(r, CT_BAD, shown, T("Missing file", "Не хватает файла"), desc, p);
++			(*problems)++;
++		}
++	}
++	fclose(f);
++}
++
++static void walk_games(const char* dir, const char* tag, const char* console, int depth, CtReport* r, int* problems, int* scanned) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (skip_name(e->d_name))
++			continue;
++		char p[1200];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (lstat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			if (depth < 3)
++				walk_games(p, tag, console, depth + 1, r, problems, scanned);
++			continue;
++		}
++		if (!S_ISREG(st.st_mode))
++			continue;
++		(*scanned)++;
++		char shown[400];
++		snprintf(shown, sizeof(shown), "%s — %s", console, e->d_name);
++		const char* dot = strrchr(e->d_name, '.');
++		if (dot && (!strcasecmp(dot, ".part") || !strcasecmp(dot, ".crdownload") || !strcasecmp(dot, ".tmp"))) {
++			CtRow* row = add(r, CT_BAD, shown, T("Unfinished copy", "Недокачанный файл"),
++				T("A copy or download that never finished. Delete it and copy the game again.",
++				  "Копирование или скачивание не закончилось. Удалите файл и скопируйте игру заново."),
++				p);
++			if (row)
++				row->deletable = 1;
++			(*problems)++;
++			continue;
++		}
++		if (st.st_size == 0) {
++			CtRow* row = add(r, CT_BAD, shown, T("Empty file", "Пустой файл"),
++				T("The file is 0 bytes: the copy failed. Copy the game again.", "Файл весит 0 байт — копирование не удалось. Скопируйте игру заново."), p);
++			if (row)
++				row->deletable = 1;
++			(*problems)++;
++			continue;
++		}
++		if (dot && !strcasecmp(dot, ".cue"))
++			check_refs(dir, e->d_name, true, r, problems, shown);
++		else if (dot && !strcasecmp(dot, ".m3u"))
++			check_refs(dir, e->d_name, false, r, problems, shown);
++		const char* homes = home_for(e->d_name);
++		if (homes && tag[0]) {
++			char key[40];
++			snprintf(key, sizeof(key), "|%s|", tag);
++			if (!strstr(homes, key)) {
++				char first[24];
++				const char* a = homes + 1;
++				const char* b = strchr(a, '|');
++				snprintf(first, sizeof(first), "%.*s", (int)(b - a), a);
++				char desc[512];
++				snprintf(desc, sizeof(desc),
++						 T("By its extension this is a game for another console. Move it to the Roms folder that ends in (%s).",
++						   "Судя по расширению, это игра для другой консоли. Перенесите её в папку Roms, название которой заканчивается на (%s)."),
++						 first);
++				add(r, CT_WARN, shown, T("Wrong folder?", "Не та папка?"), desc, p);
++				(*problems)++;
++			}
++		}
++	}
++	closedir(d);
++}
++
++int Ct_checkGames(const char* root, CtReport* r, int* scanned) {
++	int problems = 0;
++	*scanned = 0;
++	char roms[600];
++	snprintf(roms, sizeof(roms), "%s/Roms", root);
++	DIR* d = opendir(roms);
++	if (!d)
++		return 0;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue;
++		char p[900], tag[32], console[300];
++		snprintf(p, sizeof(p), "%s/%s", roms, e->d_name);
++		struct stat st;
++		if (stat(p, &st) != 0 || !S_ISDIR(st.st_mode))
++			continue;
++		folder_tag(e->d_name, tag, sizeof(tag));
++		Ct_consoleName(p, console, sizeof(console));
++		walk_games(p, tag, console, 0, r, &problems, scanned);
++	}
++	closedir(d);
++	return problems;
++}
++
++// ------------------------------------------------------------------ cleanup
++const char* Ct_junkLabel(int cat) {
++	switch (cat) {
++	case CT_JUNK_MAC: return T("Mac and Windows service files", "Служебные файлы Mac и Windows");
++	case CT_JUNK_PART: return T("Unfinished copies", "Недокачанные файлы");
++	case CT_JUNK_UPDATE: return T("Leftover update archive", "Остатки обновления");
++	default: return T("Logs", "Журналы (логи)");
++	}
++}
++const char* Ct_junkDesc(int cat) {
++	switch (cat) {
++	case CT_JUNK_MAC: return T("._ files, .DS_Store, Thumbs.db - made by computers, useless here.", "Файлы ._*, .DS_Store, Thumbs.db — их оставляют компьютеры, приставке они не нужны.");
++	case CT_JUNK_PART: return T(".part and .crdownload files from copies that never finished.", "Файлы .part и .crdownload от копирований, которые не закончились.");
++	case CT_JUNK_UPDATE: return T("An update download left in the card root.", "Скачанный архив обновления, оставшийся в корне карты.");
++	default: return T("Diagnostic logs; they are written again as needed.", "Журналы для отладки; при необходимости запишутся заново.");
++	}
++}
++static int junk_kind(const char* name, bool is_dir) {
++	if (is_dir)
++		return -1;
++	if (!strncmp(name, "._", 2) || !strcmp(name, ".DS_Store") || !strcasecmp(name, "Thumbs.db") || !strcasecmp(name, "desktop.ini"))
++		return CT_JUNK_MAC;
++	const char* dot = strrchr(name, '.');
++	if (dot && (!strcasecmp(dot, ".part") || !strcasecmp(dot, ".crdownload")))
++		return CT_JUNK_PART;
++	return -1;
++}
++// walk the card; act: 0 = count, 1 = delete files of `only`
++static void walk_junk(const char* dir, int depth, CtJunk* out, int act, int only, int* removed) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, ".."))
++			continue;
++		char p[1200];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (lstat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			if (depth < 12)
++				walk_junk(p, depth + 1, out, act, only, removed);
++			continue;
++		}
++		if (!S_ISREG(st.st_mode))
++			continue;
++		int k = junk_kind(e->d_name, false);
++		if (k < 0)
++			continue;
++		if (act) {
++			if (k == only && unlink(p) == 0)
++				(*removed)++;
++		} else {
++			out[k].bytes += st.st_size;
++			out[k].files++;
++		}
++	}
++	closedir(d);
++}
++static void update_leftovers(const char* root, CtJunk* j, bool del, int* removed) {
++	char p[700];
++	snprintf(p, sizeof(p), "%s/.tmp_update.zip", root);
++	struct stat st;
++	if (stat(p, &st) == 0 && S_ISREG(st.st_mode)) {
++		if (del) {
++			if (unlink(p) == 0)
++				(*removed)++;
++		} else {
++			j->bytes += st.st_size;
++			j->files++;
++		}
++	}
++}
++static void logs_walk(const char* logs, CtJunk* j, bool del, int* removed) {
++	if (!logs || !logs[0])
++		return;
++	DIR* d = opendir(logs);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		const char* dot = strrchr(e->d_name, '.');
++		if (e->d_name[0] == '.' || !dot || (strcasecmp(dot, ".txt") && strcasecmp(dot, ".log")))
++			continue;
++		char p[1000];
++		snprintf(p, sizeof(p), "%s/%s", logs, e->d_name);
++		struct stat st;
++		if (stat(p, &st) != 0 || !S_ISREG(st.st_mode))
++			continue;
++		if (del) {
++			if (unlink(p) == 0)
++				(*removed)++;
++		} else {
++			j->bytes += st.st_size;
++			j->files++;
++		}
++	}
++	closedir(d);
++}
++void Ct_scanJunk(const char* root, const char* logs, CtJunk out[CT_JUNK_N]) {
++	memset(out, 0, sizeof(CtJunk) * CT_JUNK_N);
++	int dummy = 0;
++	walk_junk(root, 0, out, 0, 0, &dummy);
++	update_leftovers(root, &out[CT_JUNK_UPDATE], false, &dummy);
++	logs_walk(logs, &out[CT_JUNK_LOGS], false, &dummy);
++}
++int Ct_cleanJunk(const char* root, const char* logs, int cat) {
++	int removed = 0;
++	if (cat == CT_JUNK_MAC || cat == CT_JUNK_PART)
++		walk_junk(root, 0, NULL, 1, cat, &removed);
++	else if (cat == CT_JUNK_UPDATE)
++		update_leftovers(root, NULL, true, &removed);
++	else if (cat == CT_JUNK_LOGS)
++		logs_walk(logs, NULL, true, &removed);
++	sync();
++	return removed;
++}
++
++typedef struct {
++	long long size;
++	char path[900];
++} Big;
++static void walk_big(const char* dir, int depth, Big* top, int max, int* n) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue; // system and hidden folders are not the user's to sort
++		char p[1200];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (lstat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			if (depth < 10)
++				walk_big(p, depth + 1, top, max, n);
++			continue;
++		}
++		if (!S_ISREG(st.st_mode))
++			continue;
++		int pos = *n < max ? (*n)++ : max - 1;
++		if (pos == max - 1 && *n == max && top[pos].size >= st.st_size)
++			continue;
++		top[pos].size = st.st_size;
++		snprintf(top[pos].path, sizeof(top[pos].path), "%s", p);
++		while (pos > 0 && top[pos].size > top[pos - 1].size) {
++			Big t = top[pos];
++			top[pos] = top[pos - 1];
++			top[pos - 1] = t;
++			pos--;
++		}
++	}
++	closedir(d);
++}
++void Ct_bigFiles(const char* root, CtReport* r, int max) {
++	Big* top = calloc((size_t)max, sizeof(Big));
++	int n = 0;
++	if (!top)
++		return;
++	walk_big(root, 0, top, max, &n);
++	size_t rl = strlen(root);
++	for (int i = 0; i < n; i++) {
++		char sz[32];
++		Ct_fmtSize(top[i].size, sz, sizeof(sz));
++		const char* rel = strncmp(top[i].path, root, rl) ? top[i].path : top[i].path + rl + 1;
++		const char* base = strrchr(top[i].path, '/');
++		CtRow* row = add(r, CT_INFO, base ? base + 1 : top[i].path, sz, rel, top[i].path);
++		if (row)
++			row->deletable = 1;
++	}
++	free(top);
++}
++
++// ------------------------------------------------------------------ picker
++void Ct_consoleName(const char* path, char* out, int sz) {
++	// the folder right under Roms, without its (TAG)
++	const char* r = strstr(path, "/Roms/");
++	const char* s = r ? r + 6 : path;
++	const char* e = strchr(s, '/');
++	int n = e ? (int)(e - s) : (int)strlen(s);
++	char f[300];
++	snprintf(f, sizeof(f), "%.*s", n, s);
++	char* o = strrchr(f, '(');
++	if (o && o > f) {
++		*o = 0;
++		size_t l = strlen(f);
++		while (l && f[l - 1] == ' ')
++			f[--l] = 0;
++	}
++	snprintf(out, (size_t)sz, "%s", f);
++}
++
++static void strip_tags(char* s) {
++	char* p;
++	while ((p = strchr(s, '(')) || (p = strchr(s, '['))) {
++		char close = *p == '(' ? ')' : ']';
++		char* e = strchr(p, close);
++		if (!e)
++			break;
++		memmove(p, e + 1, strlen(e + 1) + 1);
++	}
++	size_t l = strlen(s);
++	while (l && (s[l - 1] == ' ' || s[l - 1] == '_'))
++		s[--l] = 0;
++}
++
++void Ct_gameName(const char* path, char* out, int sz) {
++	const char* base = strrchr(path, '/');
++	base = base ? base + 1 : path;
++	char dir[900];
++	snprintf(dir, sizeof(dir), "%.*s", (int)(base - path - 1), path);
++	char map[1000];
++	snprintf(map, sizeof(map), "%s/map.txt", dir);
++	FILE* f = fopen(map, "r");
++	if (f) {
++		char line[1024];
++		size_t bl = strlen(base);
++		while (fgets(line, sizeof(line), f)) {
++			line[strcspn(line, "\r\n")] = 0;
++			if (!strncmp(line, base, bl) && line[bl] == '\t' && line[bl + 1] && line[bl + 1] != '.') {
++				char* name = line + bl + 1;
++				char* tab = strchr(name, '\t');
++				if (tab)
++					*tab = 0;
++				snprintf(out, (size_t)sz, "%s", name);
++				fclose(f);
++				return;
++			}
++		}
++		fclose(f);
++	}
++	char n[600];
++	snprintf(n, sizeof(n), "%s", base);
++	char* dot = strrchr(n, '.');
++	if (dot && dot != n && strlen(dot) <= 6)
++		*dot = 0;
++	strip_tags(n);
++	snprintf(out, (size_t)sz, "%s", n);
++}
++
++bool Ct_artPath(const char* path, char* out, int sz) {
++	const char* base = strrchr(path, '/');
++	if (!base)
++		return false;
++	char dir[900], name[600];
++	snprintf(dir, sizeof(dir), "%.*s", (int)(base - path), path);
++	snprintf(name, sizeof(name), "%s", base + 1);
++	char p[1600];
++	snprintf(p, sizeof(p), "%s/.media/%s.png", dir, name);
++	if (is_file(p)) {
++		snprintf(out, (size_t)sz, "%s", p);
++		return true;
++	}
++	char* dot = strrchr(name, '.');
++	if (dot)
++		*dot = 0;
++	snprintf(p, sizeof(p), "%s/.media/%s.png", dir, name);
++	if (is_file(p)) {
++		snprintf(out, (size_t)sz, "%s", p);
++		return true;
++	}
++	return false;
++}
++
++static bool is_game_file(const char* name) {
++	if (skip_name(name) || !strcmp(name, "map.txt"))
++		return false;
++	const char* dot = strrchr(name, '.');
++	if (!dot)
++		return false;
++	// disc parts are reached through their cue/m3u
++	static const char* parts[] = {".bin", ".img", ".sub", ".ccd", ".wav", ".mp3", ".ogg", ".part", ".crdownload", ".tmp", NULL};
++	for (int i = 0; parts[i]; i++)
++		if (!strcasecmp(dot, parts[i]))
++			return false;
++	return true;
++}
++static void push(char*** list, int* n, int* cap, const char* p) {
++	if (*n == *cap) {
++		*cap = *cap ? *cap * 2 : 256;
++		*list = realloc(*list, (size_t)*cap * sizeof(char*));
++	}
++	(*list)[(*n)++] = strdup(p);
++}
++// One console folder: flat roms, plus folder games (a folder with its own same-named .cue/.m3u).
++static void collect_dir(const char* dir, int depth, char*** list, int* n, int* cap) {
++	DIR* d = opendir(dir);
++	if (!d)
++		return;
++	struct dirent* e;
++	while ((e = readdir(d))) {
++		if (e->d_name[0] == '.')
++			continue;
++		char p[1200];
++		snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
++		struct stat st;
++		if (stat(p, &st) != 0)
++			continue;
++		if (S_ISDIR(st.st_mode)) {
++			char g[1600];
++			snprintf(g, sizeof(g), "%s/%s.m3u", p, e->d_name);
++			if (!is_file(g))
++				snprintf(g, sizeof(g), "%s/%s.cue", p, e->d_name);
++			if (is_file(g))
++				push(list, n, cap, g);
++			else if (depth < 2)
++				collect_dir(p, depth + 1, list, n, cap);
++		} else if (S_ISREG(st.st_mode) && st.st_size > 0 && is_game_file(e->d_name)) {
++			// hidden with a "." name in map.txt
++			char name[400];
++			Ct_gameName(p, name, sizeof(name));
++			if (name[0] != '.')
++				push(list, n, cap, p);
++		}
++	}
++	closedir(d);
++}
++int Ct_collectGames(const char* root, char*** out) {
++	char** list = NULL;
++	int n = 0, cap = 0;
++	char roms[600];
++	snprintf(roms, sizeof(roms), "%s/Roms", root);
++	DIR* d = opendir(roms);
++	if (d) {
++		struct dirent* e;
++		while ((e = readdir(d))) {
++			if (e->d_name[0] == '.')
++				continue;
++			char tag[32];
++			folder_tag(e->d_name, tag, sizeof(tag));
++			if (!strcmp(tag, "PORTS") || !strcmp(tag, "P8") || !strcmp(tag, "PRBOOM"))
++				continue; // apps and engines, not single games
++			char p[900];
++			snprintf(p, sizeof(p), "%s/%s", roms, e->d_name);
++			collect_dir(p, 0, &list, &n, &cap);
++		}
++		closedir(d);
++	}
++	*out = list;
++	return n;
++}
++void Ct_freeList(char** list, int n) {
++	for (int i = 0; i < n; i++)
++		free(list[i]);
++	free(list);
++}
+diff --git a/workspace/all/cardtools/ct_core.h b/workspace/all/cardtools/ct_core.h
+new file mode 100644
+index 0000000..99f2512
+--- /dev/null
++++ b/workspace/all/cardtools/ct_core.h
+@@ -0,0 +1,45 @@
++#ifndef CT_CORE_H
++#define CT_CORE_H
++// Card tools (NX Redux RU): BIOS and game checks, card cleanup, a random game
++// picker. No SDL here, so this part is tested on a PC.
++#include <stdbool.h>
++
++extern bool ct_ru; // texts in Russian (set by the app from the language switch)
++
++enum { CT_OK = 0, CT_INFO, CT_WARN, CT_BAD };
++typedef struct {
++	char label[256];
++	char value[96];
++	char desc[512];
++	char path[768];
++	int level;
++	int deletable; // A offers to delete `path`
++} CtRow;
++typedef struct {
++	CtRow* rows;
++	int n, cap;
++} CtReport;
++void Ct_free(CtReport* r);
++
++int Ct_checkBios(const char* root, CtReport* r);			// returns problems
++int Ct_checkGames(const char* root, CtReport* r, int* scanned); // returns problems
++
++enum { CT_JUNK_MAC = 0, CT_JUNK_PART, CT_JUNK_UPDATE, CT_JUNK_LOGS, CT_JUNK_N };
++typedef struct {
++	long long bytes;
++	int files;
++} CtJunk;
++void Ct_scanJunk(const char* root, const char* logs, CtJunk out[CT_JUNK_N]);
++int Ct_cleanJunk(const char* root, const char* logs, int cat); // files removed
++const char* Ct_junkLabel(int cat);
++const char* Ct_junkDesc(int cat);
++void Ct_bigFiles(const char* root, CtReport* r, int max);
++void Ct_fmtSize(long long b, char* out, int sz);
++
++// Games for the picker (paths under Roms), recently played ones left out when there are enough others.
++int Ct_collectGames(const char* root, char*** out);
++void Ct_freeList(char** list, int n);
++void Ct_gameName(const char* path, char* out, int sz);	  // map.txt name, else the file name without tags
++void Ct_consoleName(const char* path, char* out, int sz); // "Game Boy Advance"
++bool Ct_artPath(const char* path, char* out, int sz);
++#endif
+diff --git a/workspace/all/cardtools/md5.c b/workspace/all/cardtools/md5.c
+new file mode 100644
+index 0000000..8f0e7c5
+--- /dev/null
++++ b/workspace/all/cardtools/md5.c
+@@ -0,0 +1,86 @@
++// MD5 (RFC 1321), for telling known BIOS dumps apart. Not for security.
++#include "md5.h"
++#include <stdio.h>
++#include <string.h>
++
++static const uint32_t K[64] = {
++	0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
++	0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
++	0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
++	0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
++	0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
++	0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
++	0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
++	0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391};
++static const int R[64] = {7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
++						  5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
++						  4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
++						  6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21};
++
++static void block(Md5* m, const unsigned char* p) {
++	uint32_t w[16];
++	for (int i = 0; i < 16; i++)
++		w[i] = (uint32_t)p[i * 4] | ((uint32_t)p[i * 4 + 1] << 8) | ((uint32_t)p[i * 4 + 2] << 16) | ((uint32_t)p[i * 4 + 3] << 24);
++	uint32_t a = m->a, b = m->b, c = m->c, d = m->d;
++	for (int i = 0; i < 64; i++) {
++		uint32_t f;
++		int g;
++		if (i < 16) f = (b & c) | (~b & d), g = i;
++		else if (i < 32) f = (d & b) | (~d & c), g = (5 * i + 1) % 16;
++		else if (i < 48) f = b ^ c ^ d, g = (3 * i + 5) % 16;
++		else f = c ^ (b | ~d), g = (7 * i) % 16;
++		uint32_t t = d;
++		d = c;
++		c = b;
++		uint32_t x = a + f + K[i] + w[g];
++		b = b + ((x << R[i]) | (x >> (32 - R[i])));
++		a = t;
++	}
++	m->a += a, m->b += b, m->c += c, m->d += d;
++}
++void Md5_init(Md5* m) {
++	m->a = 0x67452301, m->b = 0xefcdab89, m->c = 0x98badcfe, m->d = 0x10325476;
++	m->len = 0, m->n = 0;
++}
++void Md5_update(Md5* m, const void* data, size_t len) {
++	const unsigned char* p = data;
++	m->len += len;
++	while (len) {
++		size_t k = 64 - m->n < len ? 64 - m->n : len;
++		memcpy(m->buf + m->n, p, k);
++		m->n += k, p += k, len -= k;
++		if (m->n == 64) {
++			block(m, m->buf);
++			m->n = 0;
++		}
++	}
++}
++void Md5_hex(Md5* m, char out[33]) {
++	uint64_t bits = m->len * 8;
++	unsigned char pad = 0x80, z = 0;
++	Md5_update(m, &pad, 1);
++	while (m->n != 56)
++		Md5_update(m, &z, 1);
++	unsigned char l[8];
++	for (int i = 0; i < 8; i++)
++		l[i] = (unsigned char)(bits >> (8 * i));
++	Md5_update(m, l, 8);
++	uint32_t v[4] = {m->a, m->b, m->c, m->d};
++	for (int i = 0; i < 16; i++)
++		sprintf(out + i * 2, "%02x", (v[i / 4] >> (8 * (i % 4))) & 0xff);
++	out[32] = 0;
++}
++int Md5_file(const char* path, char out[33]) {
++	FILE* f = fopen(path, "rb");
++	if (!f)
++		return -1;
++	Md5 m;
++	Md5_init(&m);
++	unsigned char b[16384];
++	size_t r;
++	while ((r = fread(b, 1, sizeof(b), f)) > 0)
++		Md5_update(&m, b, r);
++	fclose(f);
++	Md5_hex(&m, out);
++	return 0;
++}
+diff --git a/workspace/all/cardtools/md5.h b/workspace/all/cardtools/md5.h
+new file mode 100644
+index 0000000..0550fd4
+--- /dev/null
++++ b/workspace/all/cardtools/md5.h
+@@ -0,0 +1,15 @@
++#ifndef CT_MD5_H
++#define CT_MD5_H
++#include <stddef.h>
++#include <stdint.h>
++typedef struct {
++	uint32_t a, b, c, d;
++	uint64_t len;
++	unsigned char buf[64];
++	size_t n;
++} Md5;
++void Md5_init(Md5* m);
++void Md5_update(Md5* m, const void* data, size_t len);
++void Md5_hex(Md5* m, char out[33]); // finishes
++int Md5_file(const char* path, char out[33]); // 0 on success
++#endif
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
 index e5913f0..0539aa2 100644
 --- a/workspace/all/cheatdb/Makefile
@@ -6907,10 +8842,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..e69c32a
+index 0000000..70f62ad
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1594 @@
+@@ -0,0 +1,1605 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -6947,6 +8882,7 @@ index 0000000..e69c32a
 +	{"A secondary highlight color.", "Дополнительный цвет выделения."},
 +	{"ADD", "ДОБАВИТЬ"},
 +	{"ALBUM ARTIST", "ИСПОЛНИТЕЛЬ АЛЬБОМА"},
++	{"ANOTHER", "ДРУГАЯ"},
 +	{"API requests used today", "Использовано запросов API сегодня"},
 +	{"About", "Об устройстве"},
 +	{"Achievement list not available", "Список достижений недоступен"},
@@ -7009,6 +8945,7 @@ index 0000000..e69c32a
 +	{"B Button", "Кнопка B"},
 +	{"BACK", "НАЗАД"},
 +	{"BIOS skipped: update the other device", "BIOS пропущен: обновите другое устройство"},
++	{"BRIGHT", "ЯРЧЕ"},
 +	{"BRIGHTNESS", "ЯРКОСТЬ"},
 +	{"Backdrop", "Фон-лента"},
 +	{"Backdrop art", "Картинки ленты"},
@@ -7058,6 +8995,7 @@ index 0000000..e69c32a
 +	{"Cancelled", "Отменено"},
 +	{"Cap the sample rate used for Bluetooth audio", "Ограничить частоту звука по Bluetooth"},
 +	{"Capture not available here", "Снимок здесь недоступен"},
++	{"Card Cleanup", "Уборка карты"},
 +	{"Carousel", "Карусель"},
 +	{"Change the device boot logo.", "Сменить логотип при включении."},
 +	{"Channels", "Каналы"},
@@ -7091,6 +9029,7 @@ index 0000000..e69c32a
 +	{"Clears the cached emulator/roms list so it rescans on next launch.", "Сбрасывает кэш списка — он пересоберётся при следующем запуске."},
 +	{"Client connected", "Клиент подключён"},
 +	{"Client finished sync", "Клиент завершил синхронизацию"},
++	{"Clock", "Часы"},
 +	{"Cloud status current", "Статус в облаке актуален"},
 +	{"Collections", "Коллекции"},
 +	{"Collections layout", "Вид коллекций"},
@@ -7179,6 +9118,7 @@ index 0000000..e69c32a
 +	{"D-pad: Joystick", "Крестовина: стик"},
 +	{"DELETE", "УДАЛИТЬ"},
 +	{"DETAILS", "ПОДРОБНЕЕ"},
++	{"DIM", "ПРИГЛУШИТЬ"},
 +	{"DOWNLOAD", "СКАЧАТЬ"},
 +	{"DOWNLOAD ALL", "СКАЧАТЬ ВСЁ"},
 +	{"Daily request limit", "Дневной лимит запросов"},
@@ -7376,6 +9316,7 @@ index 0000000..e69c32a
 +	{"GB Link ready", "Связь GB готова"},
 +	{"GBA Link ready", "Связь GBA готова"},
 +	{"Game", "Игра"},
++	{"Game Check", "Проверка игр и BIOS"},
 +	{"Game Mastered!", "Игра пройдена на 100%!"},
 +	{"Game Switcher", "Переключатель игр"},
 +	{"Game Switcher games", "Игры в переключателе"},
@@ -7479,6 +9420,7 @@ index 0000000..e69c32a
 +	{"L3 Button", "Кнопка L3"},
 +	{"LEAVE", "ПОКИНУТЬ"},
 +	{"LED Control", "Подсветка"},
++	{"LED Sync", "Подсветка в такт"},
 +	{"LED brightness during charging/low battery", "Яркость при зарядке и низком заряде"},
 +	{"LED brightness level", "Яркость подсветки"},
 +	{"LED color", "Цвет подсветки"},
@@ -7504,6 +9446,7 @@ index 0000000..e69c32a
 +	{"Let's go!", "Поехали!"},
 +	{"Library", "Библиотека"},
 +	{"Light", "Слабо"},
++	{"Lights pulse with the music", "Подсветка мигает и меняет цвет под музыку"},
 +	{"Limit volume peaks to prevent clipping", "Ограничивает пики громкости, чтобы не было искажений"},
 +	{"Line", "Линии"},
 +	{"Linear", "Плавно"},
@@ -7725,6 +9668,7 @@ index 0000000..e69c32a
 +	{"PLAY", "ИГРАТЬ"},
 +	{"POWER", "ПИТАНИЕ"},
 +	{"PREV/NEXT", "НАЗАД/ВПЕРЁД"},
++	{"PREVIEW", "ПРОСМОТР"},
 +	{"Page titles, Home's stats and the console's name. The status icons always show.", "Заголовки, статистика главной и название консоли. Значки состояния видны всегда."},
 +	{"Pair", "Сопрячь"},
 +	{"Pair with this device", "Сопрячь с этим устройством"},
@@ -8167,6 +10111,7 @@ index 0000000..e69c32a
 +	{"The save state format to use.", "Формат файлов быстрых сохранений."},
 +	{"The tabs and the button hints. Hidden, L1/R1 still switch tabs; Lists show play time there.", "Вкладки и подсказки кнопок. Если скрыта, L1/R1 всё равно листают вкладки."},
 +	{"The uninstaller stopped unexpectedly.", "Удаление неожиданно остановилось."},
++	{"Themes", "Темы"},
 +	{"These are default stations", "Это станции по умолчанию"},
 +	{"Third-party licenses are in .system/licenses", "Лицензии сторонних компонентов: .system/licenses"},
 +	{"This category has no options.", "В этом разделе нет параметров."},
@@ -8287,6 +10232,7 @@ index 0000000..e69c32a
 +	{"Wake Screen", "Включить экран"},
 +	{"WebP images can't be rotated", "Изображения WebP нельзя поворачивать"},
 +	{"What the A/B/X/Y hints show when Xbox layout is on. Applies as soon as you leave Settings", "Что пишется на A/B/X/Y при раскладке Xbox. Применяется при выходе из настроек"},
++	{"What to Play", "Во что поиграть\?"},
 +	{"Wheel", "Логотип"},
 +	{"Whether a game list's carousel or backdrop runs across or down.", "Карусель или лента игр идёт горизонтально или вертикально."},
 +	{"Whether the Collections carousel runs across or down.", "Карусель коллекций идёт горизонтально или вертикально."},
@@ -11014,9 +12960,18 @@ index 36b0575..e8fe25c 100644
 +
  #endif
 diff --git a/workspace/all/musicplayer/Makefile b/workspace/all/musicplayer/Makefile
-index 299d2ea..8b5ff72 100644
+index 299d2ea..b7b9e24 100644
 --- a/workspace/all/musicplayer/Makefile
 +++ b/workspace/all/musicplayer/Makefile
+@@ -57,7 +57,7 @@ OPUS_CFLAGS = -O2 -fomit-frame-pointer -DOPUS_BUILD -DVAR_ARRAYS -DHAVE_LRINTF \
+               -DOP_DISABLE_HTTP -DOP_DISABLE_FLOAT_API -std=gnu99
+ 
+ SOURCE = $(TARGET).c music_client.c music_balance.c music_service_client.c music_format.c playlist.c playlist_m3u.c radio.c radio_catalog_parse.c radio_catalog.c radio_net.c album_art.c disk_cache.c lyrics.c lrc_parse.c embedded_lyrics.c radio_hls.c tag_meta.c \
+-         podcast.c podcast_rss.c podcast_search.c settings.c resume.c add_to_playlist.c background.c \
++         podcast.c podcast_rss.c podcast_search.c settings.c resume.c bookpos.c add_to_playlist.c background.c \
+          module_common.c module_menu.c module_library.c module_player.c module_playlist.c module_radio.c module_podcast.c module_settings.c \
+          ui_icons.c ui_utils.c browser.c ui_album_art.c ui_main.c ui_music.c ui_radio.c ui_podcast.c ui_playlist.c ui_settings.c \
+          spectrum.c audio/kiss_fft.c audio/kiss_fftr.c \
 @@ -65,7 +65,7 @@ SOURCE = $(TARGET).c music_client.c music_balance.c music_service_client.c music
           ../include/parson/parson.c \
           ../include/mbedtls_entropy_alt.c \
@@ -11026,15 +12981,910 @@ index 299d2ea..8b5ff72 100644
           ../../$(PLATFORM)/platform/platform.c
  
  CC = $(CROSS_COMPILE)gcc
-@@ -98,7 +98,7 @@ PRODUCT = build/$(PLATFORM)/$(TARGET).elf
+@@ -97,18 +97,42 @@ endif
+ PRODUCT = build/$(PLATFORM)/$(TARGET).elf
  SERVICE_PRODUCT = build/$(PLATFORM)/$(SERVICE_TARGET).elf
  CTL_PRODUCT = build/$(PLATFORM)/$(CTL_TARGET).elf
- DAEMON_SOURCE = musicplayerd.c music_request_validation.c music_service_server.c music_format.c player.c tag_meta.c playlist.c playlist_m3u.c radio.c radio_catalog_parse.c radio_catalog.c radio_net.c radio_hls.c album_art.c disk_cache.c resume.c podcast.c podcast_rss.c podcast_search.c settings.c \
+-DAEMON_SOURCE = musicplayerd.c music_request_validation.c music_service_server.c music_format.c player.c tag_meta.c playlist.c playlist_m3u.c radio.c radio_catalog_parse.c radio_catalog.c radio_net.c radio_hls.c album_art.c disk_cache.c resume.c podcast.c podcast_rss.c podcast_search.c settings.c \
 -                ../common/utils.c ../common/api.c ../common/text_shape.c ../common/scaler.c ../common/audio_manager.c ../common/config.c ../common/wifi.c ../common/stream_probe.c \
++DAEMON_SOURCE = musicplayerd.c music_request_validation.c music_service_server.c music_format.c player.c tag_meta.c playlist.c playlist_m3u.c radio.c radio_catalog_parse.c radio_catalog.c radio_net.c radio_hls.c album_art.c disk_cache.c resume.c bookpos.c ledsync.c podcast.c podcast_rss.c podcast_search.c settings.c \
 +                ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/scaler.c ../common/audio_manager.c ../common/config.c ../common/wifi.c ../common/stream_probe.c \
                  ../common/wget_fetch.c ../common/net_cache.c ../common/tz_country.c ../../$(PLATFORM)/platform/platform.c \
                  ../include/parson/parson.c include/yxml/yxml.c ../include/mbedtls_entropy_alt.c ../common/ui/ui_image.c $(MBEDTLS_SRC)
  OPUS_OBJ_DIR = opus_obj
+ 
+-all:
++# Chiptunes (NX Redux RU): Game_Music_Emu is fetched and built here. Any
++# failure (no network, compile error) only leaves chiptunes out of the build.
++GME_REPO = https://github.com/libgme/game-music-emu
++GME_TAG = 0.6.3
++GME_SRC = gme-src
++GME_LIB = libgme_nx.a
++GME_FLAGS = $$( [ -f $(GME_LIB) ] && echo "-DHAVE_GME -I$(GME_SRC)/gme gme_dec.c $(GME_LIB) -lstdc++" )
++
++gme:
++	@if [ ! -f $(GME_LIB) ]; then \
++		( set -e; \
++		  [ -d $(GME_SRC)/gme ] || git clone --depth 1 --branch $(GME_TAG) $(GME_REPO) $(GME_SRC); \
++		  cp gme_types.h $(GME_SRC)/gme/gme_types.h; \
++		  mkdir -p gme_obj; \
++		  for f in $(GME_SRC)/gme/*.cpp; do \
++			$(CROSS_COMPILE)g++ -O2 -fomit-frame-pointer -DBLARGG_BUILD_DLL -DHAVE_ZLIB_H -DVGM_YM2612_GENS \
++				-I$(GME_SRC)/gme -c $$f -o gme_obj/$$(basename $$f .cpp).o; \
++		  done; \
++		  $(CROSS_COMPILE)ar rcs $(GME_LIB) gme_obj/*.o ); \
++		if [ $$? -eq 0 ] && [ -f $(GME_LIB) ]; then echo "chiptunes: libgme built"; \
++		else echo "chiptunes: libgme unavailable, building without it"; rm -f $(GME_LIB); fi; \
++		rm -rf gme_obj; \
++	fi
++
++all: gme
+ 	@mkdir -p build/$(PLATFORM) $(OPUS_OBJ_DIR)
+ 	$(CC) -c $(OPUS_ALL_SRC) $(OPUS_CFLAGS) $(OPUS_INCDIR)
+ 	@mv *.o $(OPUS_OBJ_DIR)/
+-	$(CC) $(SOURCE) $(OPUS_OBJ_DIR)/*.o -o $(PRODUCT) $(MY_CFLAGS) $(MY_LDFLAGS) -Wl,--gc-sections
+-	$(CC) $(DAEMON_SOURCE) $(OPUS_OBJ_DIR)/*.o -o $(SERVICE_PRODUCT) $(MY_CFLAGS) $(MY_LDFLAGS)
++	$(CC) $(SOURCE) $(OPUS_OBJ_DIR)/*.o -o $(PRODUCT) $(MY_CFLAGS) $$( [ -f $(GME_LIB) ] && echo "-DHAVE_GME" ) $(MY_LDFLAGS) -Wl,--gc-sections
++	$(CC) $(DAEMON_SOURCE) $(OPUS_OBJ_DIR)/*.o -o $(SERVICE_PRODUCT) $(MY_CFLAGS) $(GME_FLAGS) $(MY_LDFLAGS)
+ 	$(CC) musicplayerctl.c music_service_client.c -o $(CTL_PRODUCT) $(MY_CFLAGS)
+ 	@rm -rf $(OPUS_OBJ_DIR)
+ 
+@@ -121,4 +145,4 @@ clean:
+ 	rm -f build/tg5040/$(TARGET).elf build/tg5050/$(TARGET).elf \
+ 		build/tg5040/$(SERVICE_TARGET).elf build/tg5050/$(SERVICE_TARGET).elf \
+ 		build/tg5040/$(CTL_TARGET).elf build/tg5050/$(CTL_TARGET).elf
+-	rm -rf $(OPUS_OBJ_DIR)
++	rm -rf $(OPUS_OBJ_DIR) gme_obj $(GME_LIB)
+diff --git a/workspace/all/musicplayer/bookpos.c b/workspace/all/musicplayer/bookpos.c
+new file mode 100644
+index 0000000..3eb7677
+--- /dev/null
++++ b/workspace/all/musicplayer/bookpos.c
+@@ -0,0 +1,88 @@
++// Audiobook positions: one line per book, "<ms>\t<path>", newest first, in
++// the shared music player folder. Small (<= 300 books) and rewritten whole.
++#include "bookpos.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <pthread.h>
++#include "defines.h"
++
++#define BOOKPOS_FILE SHARED_USERDATA_PATH "/music-player/book-positions.txt"
++#define BOOKPOS_MAX 300
++#define BOOK_MIN_MS (20 * 60 * 1000)
++
++static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
++
++bool BookPos_isBook(const char* path, int duration_ms) {
++	if (!path || !path[0])
++		return false;
++	const char* dot = strrchr(path, '.');
++	if (dot && !strcasecmp(dot, ".m4b"))
++		return true;
++	if (strstr(path, "/Audiobooks/") || strstr(path, "/audiobooks/") ||
++		strstr(path, "/Аудиокниги/") || strstr(path, "/аудиокниги/") || strstr(path, "/Книги/"))
++		return true;
++	return duration_ms >= BOOK_MIN_MS;
++}
++
++int BookPos_get(const char* path) {
++	if (!path || !path[0])
++		return 0;
++	pthread_mutex_lock(&lock);
++	FILE* f = fopen(BOOKPOS_FILE, "r");
++	int ms = 0;
++	if (f) {
++		char line[1200];
++		while (fgets(line, sizeof(line), f)) {
++			line[strcspn(line, "\r\n")] = 0;
++			char* tab = strchr(line, '\t');
++			if (tab && !strcmp(tab + 1, path)) {
++				ms = atoi(line);
++				break;
++			}
++		}
++		fclose(f);
++	}
++	pthread_mutex_unlock(&lock);
++	return ms;
++}
++
++void BookPos_set(const char* path, int position_ms, int duration_ms) {
++	if (!path || !path[0] || position_ms < 0)
++		return;
++	// within the last 30 s (or the last 2%) = finished: start over next time
++	bool done = duration_ms > 0 && (position_ms >= duration_ms - 30000 || position_ms >= duration_ms / 50 * 49);
++	pthread_mutex_lock(&lock);
++	char** keep = calloc(BOOKPOS_MAX, sizeof(char*));
++	int n = 0;
++	FILE* f = keep ? fopen(BOOKPOS_FILE, "r") : NULL;
++	if (f) {
++		char line[1200];
++		while (fgets(line, sizeof(line), f) && n < BOOKPOS_MAX - 1) {
++			line[strcspn(line, "\r\n")] = 0;
++			char* tab = strchr(line, '\t');
++			if (!tab || !strcmp(tab + 1, path))
++				continue;
++			keep[n++] = strdup(line);
++		}
++		fclose(f);
++	}
++	if (keep) {
++		char tmp[600];
++		snprintf(tmp, sizeof(tmp), "%s.tmp", BOOKPOS_FILE);
++		FILE* o = fopen(tmp, "w");
++		if (o) {
++			if (!done && position_ms > 5000)
++				fprintf(o, "%d\t%s\n", position_ms, path);
++			for (int i = 0; i < n; i++)
++				fprintf(o, "%s\n", keep[i]);
++			fclose(o);
++			rename(tmp, BOOKPOS_FILE);
++		}
++		for (int i = 0; i < n; i++)
++			free(keep[i]);
++		free(keep);
++	}
++	pthread_mutex_unlock(&lock);
++}
+diff --git a/workspace/all/musicplayer/bookpos.h b/workspace/all/musicplayer/bookpos.h
+new file mode 100644
+index 0000000..7375256
+--- /dev/null
++++ b/workspace/all/musicplayer/bookpos.h
+@@ -0,0 +1,13 @@
++#ifndef BOOKPOS_H
++#define BOOKPOS_H
++// Audiobook mode (NX Redux RU): long tracks remember where you stopped.
++// A track counts as a book when it is an .m4b/.m4a in an audiobook folder,
++// lies under a folder named Audiobooks/Аудиокниги/Книги, or runs 20+ minutes.
++#include <stdbool.h>
++
++bool BookPos_isBook(const char* path, int duration_ms);
++// Saved position in ms, 0 if none (or finished).
++int BookPos_get(const char* path);
++// Remember position (a position near the end clears it: the book is done).
++void BookPos_set(const char* path, int position_ms, int duration_ms);
++#endif
+diff --git a/workspace/all/musicplayer/gme_dec.c b/workspace/all/musicplayer/gme_dec.c
+new file mode 100644
+index 0000000..0cb3714
+--- /dev/null
++++ b/workspace/all/musicplayer/gme_dec.c
+@@ -0,0 +1,133 @@
++// See gme_dec.h. Tracks of unknown length get 2.5 minutes, like other players.
++#ifdef HAVE_GME
++#include "gme_dec.h"
++#include <gme.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#define FADE_MS 6000
++#define DEFAULT_MS 150000
++#define MAX_TRACKS 256
++
++struct GmeDec {
++	Music_Emu* emu;
++	int rate;
++	int count;			   // tracks played
++	int track;			   // current
++	int len_ms[MAX_TRACKS]; // play length of each, fade included
++	int64_t start_frame[MAX_TRACKS + 1];
++	int64_t pos;		   // frames from the start of track 0
++};
++
++static int track_length(Music_Emu* emu, int t) {
++	gme_info_t* info = NULL;
++	int ms = DEFAULT_MS;
++	if (!gme_track_info(emu, &info, t) && info) {
++		if (info->length > 0)
++			ms = info->length;
++		else if (info->loop_length > 0)
++			ms = info->intro_length + info->loop_length * 2;
++		gme_free_info(info);
++	}
++	if (ms < 3000)
++		ms = 3000;
++	return ms + FADE_MS;
++}
++
++static int start(GmeDec* d, int t) {
++	if (gme_start_track(d->emu, t))
++		return -1;
++	gme_set_fade(d->emu, d->len_ms[t] - FADE_MS);
++	d->track = t;
++	return 0;
++}
++
++GmeDec* GmeDec_open(const char* path, int rate, char* title, size_t title_sz, char* author, size_t author_sz,
++					char* album, size_t album_sz) {
++	GmeDec* d = calloc(1, sizeof(GmeDec));
++	if (!d)
++		return NULL;
++	d->rate = rate;
++	if (gme_open_file(path, &d->emu, rate) || !d->emu) {
++		free(d);
++		return NULL;
++	}
++	d->count = gme_track_count(d->emu);
++	if (d->count < 1)
++		d->count = 1;
++	if (d->count > MAX_TRACKS)
++		d->count = MAX_TRACKS;
++	for (int t = 0; t < d->count; t++) {
++		d->len_ms[t] = track_length(d->emu, t);
++		d->start_frame[t + 1] = d->start_frame[t] + (int64_t)d->len_ms[t] * rate / 1000;
++	}
++	gme_info_t* info = NULL;
++	if (!gme_track_info(d->emu, &info, 0) && info) {
++		const char* name = info->game && info->game[0] ? info->game : info->song;
++		if (title && name && name[0])
++			snprintf(title, title_sz, "%s", name);
++		if (author && info->author && info->author[0])
++			snprintf(author, author_sz, "%s", info->author);
++		if (album && info->system && info->system[0])
++			snprintf(album, album_sz, "%s", info->system);
++		gme_free_info(info);
++	}
++	if (start(d, 0)) {
++		GmeDec_close(d);
++		return NULL;
++	}
++	return d;
++}
++
++int64_t GmeDec_totalFrames(const GmeDec* d) {
++	return d ? d->start_frame[d->count] : 0;
++}
++
++size_t GmeDec_read(GmeDec* d, int16_t* stereo, size_t frames) {
++	size_t done = 0;
++	while (d && done < frames) {
++		if (gme_track_ended(d->emu) || d->pos >= d->start_frame[d->track + 1]) {
++			if (d->track + 1 >= d->count || start(d, d->track + 1))
++				break;
++			d->pos = d->start_frame[d->track];
++		}
++		int64_t left = d->start_frame[d->track + 1] - d->pos;
++		size_t n = frames - done;
++		if ((int64_t)n > left)
++			n = (size_t)left;
++		if (n > 4096)
++			n = 4096;
++		if (gme_play(d->emu, (int)(n * 2), (short*)(stereo + done * 2)))
++			break;
++		done += n;
++		d->pos += (int64_t)n;
++	}
++	return done;
++}
++
++int GmeDec_seek(GmeDec* d, int64_t frame) {
++	if (!d)
++		return -1;
++	if (frame < 0)
++		frame = 0;
++	int t = 0;
++	while (t + 1 < d->count && frame >= d->start_frame[t + 1])
++		t++;
++	if (t != d->track && start(d, t))
++		return -1;
++	int ms = (int)((frame - d->start_frame[t]) * 1000 / d->rate);
++	if (gme_seek(d->emu, ms))
++		return -1;
++	d->pos = frame;
++	return 0;
++}
++
++void GmeDec_close(GmeDec* d) {
++	if (!d)
++		return;
++	if (d->emu)
++		gme_delete(d->emu);
++	free(d);
++}
++#endif
+diff --git a/workspace/all/musicplayer/gme_dec.h b/workspace/all/musicplayer/gme_dec.h
+new file mode 100644
+index 0000000..4faa2e6
+--- /dev/null
++++ b/workspace/all/musicplayer/gme_dec.h
+@@ -0,0 +1,18 @@
++#ifndef GME_DEC_H
++#define GME_DEC_H
++// Chiptune playback (NX Redux RU) through Game_Music_Emu: NSF/NSFE (NES),
++// SPC (SNES), GBS (Game Boy), VGM/VGZ (Sega), HES (PC Engine), KSS, AY, SAP,
++// GYM. A file with many tracks plays them one after another as one long track.
++// Built only when the build fetched libgme (HAVE_GME).
++#include <stdint.h>
++#include <stddef.h>
++
++typedef struct GmeDec GmeDec;
++// rate: output sample rate. title/author: filled when known (may be NULL).
++GmeDec* GmeDec_open(const char* path, int rate, char* title, size_t title_sz, char* author, size_t author_sz,
++					char* album, size_t album_sz);
++int64_t GmeDec_totalFrames(const GmeDec* d);
++size_t GmeDec_read(GmeDec* d, int16_t* stereo, size_t frames); // 0 = end
++int GmeDec_seek(GmeDec* d, int64_t frame);						 // 0 = ok
++void GmeDec_close(GmeDec* d);
++#endif
+diff --git a/workspace/all/musicplayer/gme_types.h b/workspace/all/musicplayer/gme_types.h
+new file mode 100644
+index 0000000..162a9a5
+--- /dev/null
++++ b/workspace/all/musicplayer/gme_types.h
+@@ -0,0 +1,14 @@
++/* NX Redux RU: stands in for the CMake-generated gme_types.h (all emulators on). */
++#ifndef GME_TYPES_H
++#define GME_TYPES_H
++#define USE_GME_AY
++#define USE_GME_GBS
++#define USE_GME_GYM
++#define USE_GME_HES
++#define USE_GME_KSS
++#define USE_GME_NSF
++#define USE_GME_NSFE
++#define USE_GME_SAP
++#define USE_GME_SPC
++#define USE_GME_VGM
++#endif
+diff --git a/workspace/all/musicplayer/ledsync.c b/workspace/all/musicplayer/ledsync.c
+new file mode 100644
+index 0000000..4841b80
+--- /dev/null
++++ b/workspace/all/musicplayer/ledsync.c
+@@ -0,0 +1,181 @@
++// LED sync: while music plays, the light zones follow the beat - brightness
++// with the loudness, colour with the balance of bass and treble, a flash on
++// each strong beat. The user's own light setup is read back from sysfs before
++// the first write and put back when playback stops or the option goes off.
++#include "ledsync.h"
++#include <math.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <unistd.h>
++#include "defines.h"
++#include "player.h"
++
++#define LED_DIR "/sys/class/led_anim/"
++#define TICK_MS 40
++
++static const char* ZONES[] = {"f1", "f2", "m", "lr", "rear"};
++static const char* SCALES[] = {"max_scale", "max_scale_f1f2", "max_scale_lr", "max_scale_rear"};
++#define NZ (int)(sizeof(ZONES) / sizeof(ZONES[0]))
++#define NS (int)(sizeof(SCALES) / sizeof(SCALES[0]))
++
++static bool active;		 // we own the lights now
++static char saved_effect[NZ][32], saved_rgb[NZ][32], saved_dur[NZ][32], saved_cyc[NZ][32], saved_scale[NS][32];
++static int64_t last_tick, last_flag_check;
++static bool flag_cached;
++static float env, avg = 0.02f, hue;
++static int flash;
++static int last_rgb = -1, last_bright = -1;
++
++static int64_t now_ms(void) {
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++}
++static void rd(const char* name, char* out, size_t sz) {
++	char p[128];
++	snprintf(p, sizeof(p), LED_DIR "%s", name);
++	out[0] = 0;
++	FILE* f = fopen(p, "r");
++	if (!f)
++		return;
++	if (fgets(out, (int)sz, f))
++		out[strcspn(out, "\r\n")] = 0;
++	fclose(f);
++}
++static void wr(const char* name, const char* val) {
++	if (!val || !val[0])
++		return;
++	char p[128];
++	snprintf(p, sizeof(p), LED_DIR "%s", name);
++	FILE* f = fopen(p, "w");
++	if (!f)
++		return;
++	fprintf(f, "%s\n", val);
++	fclose(f);
++}
++static void zone_file(char* out, size_t sz, const char* kind, int z) {
++	snprintf(out, sz, "%s_%s", kind, ZONES[z]);
++}
++
++static void take_over(void) {
++	char n[64];
++	for (int z = 0; z < NZ; z++) {
++		zone_file(n, sizeof(n), "effect", z);
++		rd(n, saved_effect[z], sizeof(saved_effect[z]));
++		zone_file(n, sizeof(n), "effect_rgb_hex", z);
++		rd(n, saved_rgb[z], sizeof(saved_rgb[z]));
++		zone_file(n, sizeof(n), "effect_duration", z);
++		rd(n, saved_dur[z], sizeof(saved_dur[z]));
++		zone_file(n, sizeof(n), "effect_cycles", z);
++		rd(n, saved_cyc[z], sizeof(saved_cyc[z]));
++	}
++	for (int s = 0; s < NS; s++)
++		rd(SCALES[s], saved_scale[s], sizeof(saved_scale[s]));
++	active = true;
++	last_rgb = last_bright = -1;
++}
++static void give_back(void) {
++	char n[64];
++	for (int s = 0; s < NS; s++)
++		wr(SCALES[s], saved_scale[s]);
++	for (int z = 0; z < NZ; z++) {
++		zone_file(n, sizeof(n), "effect_cycles", z);
++		wr(n, saved_cyc[z]);
++		zone_file(n, sizeof(n), "effect_duration", z);
++		wr(n, saved_dur[z]);
++		zone_file(n, sizeof(n), "effect_rgb_hex", z);
++		wr(n, saved_rgb[z]);
++		zone_file(n, sizeof(n), "effect", z); // writing the effect applies the rest
++		wr(n, saved_effect[z]);
++	}
++	active = false;
++}
++
++static int hsv_rgb(float h, float s, float v) {
++	h = fmodf(h, 360.f);
++	if (h < 0)
++		h += 360.f;
++	float c = v * s, x = c * (1 - fabsf(fmodf(h / 60.f, 2) - 1)), m = v - c, r, g, b;
++	if (h < 60) r = c, g = x, b = 0;
++	else if (h < 120) r = x, g = c, b = 0;
++	else if (h < 180) r = 0, g = c, b = x;
++	else if (h < 240) r = 0, g = x, b = c;
++	else if (h < 300) r = x, g = 0, b = c;
++	else r = c, g = 0, b = x;
++	return ((int)((r + m) * 255) << 16) | ((int)((g + m) * 255) << 8) | (int)((b + m) * 255);
++}
++
++void LedSync_tick(bool playing) {
++	int64_t now = now_ms();
++	if (now - last_flag_check > 1000) {
++		flag_cached = LedSync_enabled();
++		last_flag_check = now;
++	}
++	bool want = playing && flag_cached;
++	if (!want) {
++		if (active)
++			give_back();
++		return;
++	}
++	if (now - last_tick < TICK_MS)
++		return;
++	last_tick = now;
++	if (!active)
++		take_over();
++
++	static int16_t buf[2048];
++	int n = Player_getVisBuffer(buf, 2048);
++	float rms = 0, lo = 0, hi = 0, lp = 0;
++	for (int i = 0; i + 1 < n; i += 2) {
++		float s = (buf[i] + buf[i + 1]) / 65536.f;
++		rms += s * s;
++		lp += (s - lp) * 0.05f; // ~375 Hz one-pole low-pass at 48 kHz
++		lo += lp * lp;
++		hi += (s - lp) * (s - lp);
++	}
++	int frames = n / 2;
++	if (frames > 0) {
++		rms = sqrtf(rms / frames);
++		lo /= frames;
++		hi /= frames;
++	}
++	// envelope: fast up, slow down; running average for beat detection
++	env = rms > env ? rms : env * 0.85f + rms * 0.15f;
++	avg = avg * 0.97f + rms * 0.03f;
++	if (rms > avg * 1.5f && rms > 0.03f)
++		flash = 3;
++	float tilt = (lo + hi) > 1e-9f ? hi / (lo + hi) : 0.5f; // 0 = all bass, 1 = all treble
++	hue += 0.6f;											 // slow drift so the colours keep moving
++	float h = hue + (tilt * 200.f);							 // bass: warm, treble: cool
++	float v = flash > 0 ? 1.f : fminf(1.f, 0.15f + env * 4.f);
++	if (flash > 0)
++		flash--;
++	int rgb = hsv_rgb(h, flash > 0 ? 0.35f : 1.f, 1.f);
++	int bright = (int)(v * 100.f + 0.5f);
++	if (bright > 100)
++		bright = 100;
++
++	char val[16], name[64];
++	if (abs(bright - last_bright) >= 3) {
++		snprintf(val, sizeof(val), "%d", bright);
++		for (int s = 0; s < NS; s++)
++			wr(SCALES[s], val);
++		last_bright = bright;
++	}
++	if (rgb != last_rgb) {
++		snprintf(val, sizeof(val), "%06X", rgb);
++		for (int z = 0; z < NZ; z++) {
++			zone_file(name, sizeof(name), "effect_rgb_hex", z);
++			wr(name, val);
++			zone_file(name, sizeof(name), "effect_cycles", z);
++			wr(name, "-1");
++			zone_file(name, sizeof(name), "effect", z);
++			wr(name, "4"); // static: show the colour now
++		}
++		last_rgb = rgb;
++	}
++}
+diff --git a/workspace/all/musicplayer/ledsync.h b/workspace/all/musicplayer/ledsync.h
+new file mode 100644
+index 0000000..12ed95e
+--- /dev/null
++++ b/workspace/all/musicplayer/ledsync.h
+@@ -0,0 +1,27 @@
++#ifndef LEDSYNC_H
++#define LEDSYNC_H
++// LED sync (NX Redux RU): the device's lights pulse with the music.
++// The switch is a flag file, so the UI flips it and the daemon sees it live.
++#include <stdbool.h>
++#include <stdio.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include "defines.h"
++
++#define LEDSYNC_FLAG_FILE SHARED_USERDATA_PATH "/music-player/led-sync"
++
++static inline bool LedSync_enabled(void) {
++	struct stat st;
++	return stat(LEDSYNC_FLAG_FILE, &st) == 0;
++}
++static inline void LedSync_setEnabled(bool on) {
++	if (on) {
++		FILE* f = fopen(LEDSYNC_FLAG_FILE, "w");
++		if (f)
++			fclose(f);
++	} else
++		unlink(LEDSYNC_FLAG_FILE);
++}
++// Daemon only (ledsync.c): call every loop pass; playing = audio is running.
++void LedSync_tick(bool playing);
++#endif
+diff --git a/workspace/all/musicplayer/module_player.c b/workspace/all/musicplayer/module_player.c
+index 5a1ca91..cb13e73 100644
+--- a/workspace/all/musicplayer/module_player.c
++++ b/workspace/all/musicplayer/module_player.c
+@@ -19,6 +19,8 @@
+ extern uint32_t SDL_GetTicks(void);
+ #include "module_common.h"
+ #include "ui_toast.h"
++#include "bookpos.h"
++#include "i18n.h"
+ #include "module_player.h"
+ #include "music_client.h"
+ #include "spectrum.h"
+@@ -76,6 +78,40 @@ static void player_show_toast(const char* msg) {
+ 	player_toast_time = SDL_GetTicks();
+ }
+ 
++// Audiobook mode (NX Redux RU): on a book, LEFT/RIGHT jump 30 s and UP/DOWN
++// change the speed; L1/R1 still go to the previous/next file (chapter).
++static bool playing_book(void) {
++	const MusicSnapshotWire* sn = MusicClient_snapshot();
++	return sn && BookPos_isBook(sn->current_file, sn->duration_ms);
++}
++static bool book_input(int* dirty) {
++	if (!playing_book())
++		return false;
++	if (PAD_justRepeated(BTN_LEFT)) {
++		int p = MusicClient_position() - 30000;
++		MusicClient_seek(p < 0 ? 0 : p);
++	} else if (PAD_justRepeated(BTN_RIGHT)) {
++		MusicClient_seek(MusicClient_position() + 30000);
++	} else if (PAD_justPressed(BTN_UP) || PAD_justPressed(BTN_DOWN)) {
++		float sp = MusicClient_speed();
++		if (sp <= 0.f)
++			sp = 1.f;
++		sp += PAD_justPressed(BTN_UP) ? 0.25f : -0.25f;
++		if (sp > 2.0f)
++			sp = 2.0f;
++		if (sp < 0.5f)
++			sp = 0.5f;
++		if (MusicClient_setSpeed(sp) == 0) {
++			char m[64];
++			snprintf(m, sizeof(m), I18N_enabled() ? "Скорость: %.2gx" : "Speed: %.2gx", sp);
++			player_show_toast(m);
++		}
++	} else
++		return false;
++	*dirty = 1;
++	return true;
++}
++
+ // Screen off state (module-local)
+ static bool screen_off = false;
+ 
+@@ -483,7 +519,9 @@ static bool handle_playing_input(SDL_Surface* screen, PlayerInternalState* state
+ 		return true;
+ 	}
+ 
+-	if (PAD_justPressed(BTN_A)) {
++	if (book_input(dirty)) {
++		// handled: book seek / speed
++	} else if (PAD_justPressed(BTN_A)) {
+ 		MusicClient_toggle();
+ 		*dirty = 1;
+ 	} else if (PAD_justPressed(BTN_B)) {
+@@ -928,7 +966,9 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
+ 			return MODULE_EXIT_QUIT;
+ 		}
+ 
+-		if (PAD_justPressed(BTN_A)) {
++		if (book_input(&dirty)) {
++			// handled: book seek / speed
++		} else if (PAD_justPressed(BTN_A)) {
+ 			MusicClient_toggle();
+ 			dirty = 1;
+ 		} else if (PAD_justPressed(BTN_B)) {
+@@ -1038,6 +1078,8 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
+ 			if (atp_toast && atp_toast[0]) {
+ 				UI_renderToast(screen, atp_toast, AddToPlaylist_getToastTime());
+ 			}
++			if (player_toast_message[0])
++				UI_renderToast(screen, player_toast_message, player_toast_time);
+ 
+ 			GFX_flip(screen);
+ 			dirty = 0;
+@@ -1191,6 +1233,8 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
+ 				if (atp_toast && atp_toast[0]) {
+ 					UI_renderToast(screen, atp_toast, AddToPlaylist_getToastTime());
+ 				}
++				if (player_toast_message[0])
++					UI_renderToast(screen, player_toast_message, player_toast_time);
+ 
+ 				GFX_flip(screen);
+ 				dirty = 0;
+diff --git a/workspace/all/musicplayer/module_settings.c b/workspace/all/musicplayer/module_settings.c
+index ba7af31..2d47b82 100644
+--- a/workspace/all/musicplayer/module_settings.c
++++ b/workspace/all/musicplayer/module_settings.c
+@@ -9,6 +9,7 @@
+ #include "ui_settings.h"
+ #include "album_art.h"
+ #include "lyrics.h"
++#include "ledsync.h"
+ #include <stdbool.h>
+ #include <stdio.h>
+ 
+@@ -29,7 +30,8 @@ typedef enum {
+ #define SETTINGS_ITEM_BUFFER 6
+ #define SETTINGS_ITEM_CLEAR_CACHE 7
+ #define SETTINGS_ITEM_CLEAR_LYRICS 8
+-#define SETTINGS_ITEM_COUNT 9
++#define SETTINGS_ITEM_LEDSYNC 9
++#define SETTINGS_ITEM_COUNT 10
+ 
+ // Internal app state constants for controls help
+ // These match the pattern used in ui_main.c
+@@ -114,6 +116,9 @@ ModuleExitReason SettingsModule_run(SDL_Surface* screen) {
+ 				} else if (menu_selected == SETTINGS_ITEM_BUFFER) {
+ 					Settings_cycleBufferFramesPrev();
+ 					dirty = 1;
++				} else if (menu_selected == SETTINGS_ITEM_LEDSYNC) {
++					LedSync_setEnabled(!LedSync_enabled());
++					dirty = 1;
+ 				}
+ 			} else if (PAD_justPressed(BTN_RIGHT)) {
+ 				if (menu_selected == SETTINGS_ITEM_SCREEN_OFF) {
+@@ -146,6 +151,9 @@ ModuleExitReason SettingsModule_run(SDL_Surface* screen) {
+ 				} else if (menu_selected == SETTINGS_ITEM_BUFFER) {
+ 					Settings_cycleBufferFramesNext();
+ 					dirty = 1;
++				} else if (menu_selected == SETTINGS_ITEM_LEDSYNC) {
++					LedSync_setEnabled(!LedSync_enabled());
++					dirty = 1;
+ 				}
+ 			} else if (PAD_justPressed(BTN_A)) {
+ 				switch (menu_selected) {
+@@ -182,6 +190,10 @@ ModuleExitReason SettingsModule_run(SDL_Surface* screen) {
+ 					state = SETTINGS_STATE_CLEAR_LYRICS_CONFIRM;
+ 					dirty = 1;
+ 					break;
++				case SETTINGS_ITEM_LEDSYNC:
++					LedSync_setEnabled(!LedSync_enabled());
++					dirty = 1;
++					break;
+ 				}
+ 			}
+ 			// B button - back to main menu
+diff --git a/workspace/all/musicplayer/music_format.c b/workspace/all/musicplayer/music_format.c
+index a6bf624..2f5dad2 100644
+--- a/workspace/all/musicplayer/music_format.c
++++ b/workspace/all/musicplayer/music_format.c
+@@ -26,5 +26,11 @@ AudioFormat MusicFormat_detect(const char* filepath) {
+ 	if (strcasecmp(ext, "mod") == 0 || strcasecmp(ext, "xm") == 0 ||
+ 		strcasecmp(ext, "s3m") == 0 || strcasecmp(ext, "it") == 0)
+ 		return AUDIO_FORMAT_MOD;
++#ifdef HAVE_GME
++	static const char* chip[] = {"nsf", "nsfe", "spc", "gbs", "vgm", "vgz", "hes", "kss", "ay", "sap", "gym", NULL};
++	for (int i = 0; chip[i]; i++)
++		if (strcasecmp(ext, chip[i]) == 0)
++			return AUDIO_FORMAT_GME;
++#endif
+ 	return AUDIO_FORMAT_UNKNOWN;
+ }
+diff --git a/workspace/all/musicplayer/music_format.h b/workspace/all/musicplayer/music_format.h
+index 5125409..4f1aac2 100644
+--- a/workspace/all/musicplayer/music_format.h
++++ b/workspace/all/musicplayer/music_format.h
+@@ -12,7 +12,8 @@ typedef enum {
+ 	AUDIO_FORMAT_MOD,
+ 	AUDIO_FORMAT_M4A,
+ 	AUDIO_FORMAT_AAC,
+-	AUDIO_FORMAT_OPUS
++	AUDIO_FORMAT_OPUS,
++	AUDIO_FORMAT_GME // chiptunes via Game_Music_Emu (NX Redux RU; HAVE_GME builds only)
+ } AudioFormat;
+ 
+ AudioFormat MusicFormat_detect(const char* filepath);
+diff --git a/workspace/all/musicplayer/musicplayerd.c b/workspace/all/musicplayer/musicplayerd.c
+index fce4c9b..da3d0d5 100644
+--- a/workspace/all/musicplayer/musicplayerd.c
++++ b/workspace/all/musicplayer/musicplayerd.c
+@@ -8,6 +8,8 @@
+ #include "radio.h"
+ #include "settings.h"
+ #include "resume.h"
++#include "bookpos.h"
++#include "ledsync.h"
+ #include "api.h"
+ #include <SDL2/SDL.h>
+ #include <SDL2/SDL_surface.h>
+@@ -102,6 +104,17 @@ static int64_t now_ms(void) {
+ 	return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+ }
+ 
++// Audiobook mode: a freshly loaded book jumps back to where it was left
++// (3 s earlier, to pick up the sentence).
++static void book_restore(const char* path) {
++	int dur = Player_getDuration();
++	if (!BookPos_isBook(path, dur))
++		return;
++	int ms = BookPos_get(path);
++	if (ms > 5000 && (dur <= 0 || ms < dur - 30000))
++		Player_seek(ms - 3000);
++}
++
+ static void sync_music_volume(void) {
+ 	int volume = GetMusicVolume();
+ 	if (volume < 0)
+@@ -527,6 +540,9 @@ static void save_resume_state(void) {
+ 		if (slash)
+ 			*slash = '\0';
+ 		ResumeTransportState transport = resume_transport(snapshot.state);
++		// audiobook mode: every long track keeps its own place
++		if (BookPos_isBook(snapshot.current_file, snapshot.track_info.duration_ms))
++			BookPos_set(snapshot.current_file, snapshot.position_ms, snapshot.track_info.duration_ms);
+ 		const char* name = snapshot.track_info.title[0] ? snapshot.track_info.title : snapshot.current_file;
+ 		if (queue_kind == MUSIC_QUEUE_M3U)
+ 			Resume_savePlaylist(queue_path, snapshot.current_file, name,
+@@ -732,6 +748,7 @@ static int load_path(const MusicLoadRequest* request) {
+ 		Playlist_free(&loaded);
+ 		return MUSIC_STATUS_INTERNAL;
+ 	}
++	book_restore(file_path);
+ 	Playlist_free(&queue);
+ 	queue = loaded;
+ 	clear_queue_identity();
+@@ -772,6 +789,7 @@ static int load_playlist(const MusicPlaylistLoadRequest* request) {
+ 		Playlist_free(&loaded);
+ 		return MUSIC_STATUS_INTERNAL;
+ 	}
++	book_restore(loaded.tracks[request->index].path);
+ 	Playlist_free(&queue);
+ 	queue = loaded;
+ 	queue_kind = MUSIC_QUEUE_M3U;
+@@ -793,6 +811,7 @@ static int select_index(int index) {
+ 	stop_active_source();
+ 	if (Player_load(track->path) != 0)
+ 		return MUSIC_STATUS_INTERNAL;
++	book_restore(track->path);
+ 	active_source = MUSIC_SOURCE_LOCAL;
+ 	eof_advanced = false;
+ 	local_last_resume_ms = now_ms();
+@@ -1153,6 +1172,13 @@ static void service_tick(void) {
+ 	Podcast_update();
+ 	if (!sleeping)
+ 		Player_update();
++	{
++		// LED sync: only while local music or a podcast actually plays
++		PlayerSnapshot ls_snap;
++		bool ls_playing = !sleeping && (active_source == MUSIC_SOURCE_LOCAL || active_source == MUSIC_SOURCE_PODCAST) &&
++						  Player_getSnapshot(&ls_snap) == 0 && ls_snap.state == PLAYER_STATE_PLAYING;
++		LedSync_tick(ls_playing);
++	}
+ 	int64_t now = now_ms();
+ 
+ 	if ((active_source == MUSIC_SOURCE_LOCAL || active_source == MUSIC_SOURCE_RADIO ||
+diff --git a/workspace/all/musicplayer/player.c b/workspace/all/musicplayer/player.c
+index f5ded6b..a6a3821 100644
+--- a/workspace/all/musicplayer/player.c
++++ b/workspace/all/musicplayer/player.c
+@@ -1,4 +1,5 @@
+ #include "player.h"
++#include "gme_dec.h"
+ #include "radio.h"
+ #include "album_art.h"
+ #include "settings.h"
+@@ -383,6 +384,22 @@ static int stream_decoder_open(StreamDecoder* sd, const char* filepath, TrackInf
+ 	}
+ 
+ 	switch (sd->format) {
++#ifdef HAVE_GME
++	case AUDIO_FORMAT_GME: {
++		GmeDec* g = GmeDec_open(filepath, 48000, metadata ? metadata->title : NULL, metadata ? sizeof(metadata->title) : 0,
++								metadata ? metadata->artist : NULL, metadata ? sizeof(metadata->artist) : 0,
++								metadata ? metadata->album : NULL, metadata ? sizeof(metadata->album) : 0);
++		if (!g) {
++			LOG_error("Stream: Failed to open chiptune: %s\n", filepath);
++			return -1;
++		}
++		sd->decoder = g;
++		sd->source_sample_rate = 48000;
++		sd->source_channels = 2;
++		sd->total_frames = GmeDec_totalFrames(g);
++		break;
++	}
++#endif
+ 	case AUDIO_FORMAT_MP3: {
+ 		drmp3* mp3 = malloc(sizeof(drmp3));
+ 		if (!mp3 || !drmp3_init_file(mp3, filepath, NULL)) {
+@@ -681,6 +698,11 @@ static size_t stream_decoder_read(StreamDecoder* sd, int16_t* buffer, size_t fra
+ 	size_t frames_read = 0;
+ 
+ 	switch (sd->format) {
++#ifdef HAVE_GME
++	case AUDIO_FORMAT_GME:
++		frames_read = GmeDec_read((GmeDec*)sd->decoder, buffer, frames);
++		break;
++#endif
+ 	case AUDIO_FORMAT_MP3: {
+ 		drmp3* mp3 = (drmp3*)sd->decoder;
+ 		if (sd->source_channels == 1) {
+@@ -1044,6 +1066,11 @@ static int stream_decoder_seek(StreamDecoder* sd, int64_t frame) {
+ 
+ 	bool success = false;
+ 	switch (sd->format) {
++#ifdef HAVE_GME
++	case AUDIO_FORMAT_GME:
++		success = GmeDec_seek((GmeDec*)sd->decoder, frame) == 0;
++		break;
++#endif
+ 	case AUDIO_FORMAT_MP3:
+ 		if (stream_decoder_mp3_seek_table_needed(sd, frame))
+ 			stream_decoder_prepare_mp3_seek_table(sd);
+@@ -1116,6 +1143,11 @@ static void stream_decoder_close(StreamDecoder* sd) {
+ 		return;
+ 
+ 	switch (sd->format) {
++#ifdef HAVE_GME
++	case AUDIO_FORMAT_GME:
++		GmeDec_close((GmeDec*)sd->decoder);
++		break;
++#endif
+ 	case AUDIO_FORMAT_MP3:
+ 		drmp3_bind_seek_table((drmp3*)sd->decoder, 0, NULL);
+ 		free(sd->mp3_seek_points);
+@@ -2359,7 +2391,7 @@ int Player_load(const char* filepath) {
+ 	if (format == AUDIO_FORMAT_MP3 || format == AUDIO_FORMAT_WAV ||
+ 		format == AUDIO_FORMAT_FLAC || format == AUDIO_FORMAT_OGG ||
+ 		format == AUDIO_FORMAT_M4A || format == AUDIO_FORMAT_AAC ||
+-		format == AUDIO_FORMAT_OPUS) {
++		format == AUDIO_FORMAT_OPUS || format == AUDIO_FORMAT_GME) {
+ 		result = load_streaming(filepath);
+ 
+ 		// Metadata is part of the copied client snapshot, so publish it under
 diff --git a/workspace/all/musicplayer/podcast.c b/workspace/all/musicplayer/podcast.c
 index 07c0f12..6e25a35 100644
 --- a/workspace/all/musicplayer/podcast.c
@@ -11063,6 +13913,46 @@ index c63905b..a1a2473 100644
  	}
  }
  
+diff --git a/workspace/all/musicplayer/ui_settings.c b/workspace/all/musicplayer/ui_settings.c
+index 6921112..9ddb28e 100644
+--- a/workspace/all/musicplayer/ui_settings.c
++++ b/workspace/all/musicplayer/ui_settings.c
+@@ -10,6 +10,7 @@
+ #include "music_balance.h"
+ #include "album_art.h"
+ #include "lyrics.h"
++#include "ledsync.h"
+ 
+ // Settings menu items
+ #define SETTINGS_ITEM_SCREEN_OFF 0
+@@ -21,7 +22,8 @@
+ #define SETTINGS_ITEM_BUFFER 6
+ #define SETTINGS_ITEM_CLEAR_CACHE 7
+ #define SETTINGS_ITEM_CLEAR_LYRICS 8
+-#define SETTINGS_ITEM_COUNT 9
++#define SETTINGS_ITEM_LEDSYNC 9
++#define SETTINGS_ITEM_COUNT 10
+ 
+ // Format cache size as human-readable string
+ static void format_cache_size(long bytes, char* buf, int buf_size) {
+@@ -64,6 +66,7 @@ void render_settings_menu(SDL_Surface* screen, IndicatorType show_setting, int m
+ 		{.label = "Audio Buffer", .value = Settings_getBufferFramesDisplayStr(), .swatch = -1, .cycleable = 1, .desc = "Larger buffers prevent dropouts; applies on next track"},
+ 		{.label = cache_label, .swatch = -1, .desc = "Delete cached album art images"},
+ 		{.label = lyrics_label, .swatch = -1, .desc = "Delete cached lyrics files"},
++		{.label = "LED Sync", .value = LedSync_enabled() ? "On" : "Off", .swatch = -1, .cycleable = 1, .desc = "Lights pulse with the music"},
+ 	};
+ 
+ 	static int scroll = 0;
+@@ -76,7 +79,8 @@ void render_settings_menu(SDL_Surface* screen, IndicatorType show_setting, int m
+ 						menu_selected == SETTINGS_ITEM_SOFT_LIMITER ||
+ 						menu_selected == SETTINGS_ITEM_SAMPLE_RATE ||
+ 						menu_selected == SETTINGS_ITEM_RESAMPLER ||
+-						menu_selected == SETTINGS_ITEM_BUFFER);
++						menu_selected == SETTINGS_ITEM_BUFFER ||
++						menu_selected == SETTINGS_ITEM_LEDSYNC);
+ 
+ 	// Left/Right leads when shown: the d-pad sits on the device's left side
+ 	if (is_cyclable)
 diff --git a/workspace/all/netplay-wizard/Makefile b/workspace/all/netplay-wizard/Makefile
 index 5600653..ee1d4d6 100644
 --- a/workspace/all/netplay-wizard/Makefile
@@ -11077,7 +13967,7 @@ index 5600653..ee1d4d6 100644
           ../../$(PLATFORM)/platform/platform.c
  
 diff --git a/workspace/all/nextui/Makefile b/workspace/all/nextui/Makefile
-index d7a729f..77b017b 100644
+index d7a729f..687c5f2 100644
 --- a/workspace/all/nextui/Makefile
 +++ b/workspace/all/nextui/Makefile
 @@ -27,7 +27,7 @@ INCDIR += -I../ratools -I../libgametimedb
@@ -11085,7 +13975,7 @@ index d7a729f..77b017b 100644
  INCDIR += -I../minarch/libretro-common/include
  include ../common/ui/ui.mk
 -SOURCE = $(TARGET).c types.c recents.c path_list.c content.c emulist_model.c entry_names.c entry_cache.c launcher.c imgloader.c thumbcache_model.c artbg.c shortcuts.c gamelist.c gameswitcher.c search.c menutabs.c menutabs_model.c list_window.c path_stack.c menuart.c artloader.c controller_art.c controller_art_model.c area_scale.c menulogo.c gameinfo.c gameinfo_text.c collcount.c collcount_model.c tabbg_model.c collname.c romkey.c line_rewrite.c gamelist_text.c infoband.c infoband_layout.c scroll_fade.c home.c home_layout.c home_carousel_layout.c home_list_layout.c home_strip.c minimal_draw.c minview.c homeart.c homeart_model.c row_model.c home_stats.c home_stats_model.c grid_layout.c tiles.c placeholder_art.c gridview.c rowview.c stack_model.c stackview.c caption_fit.c menu_transition.c ../ratools/ratools_data.c ../ratools/ratools_logic.c ../common/ra_offline.c cpu_policy.c ../common/arcade_names.c ../common/image_probe.c ../common/cart_label.c ../common/image_load.c ../minarch/libretro-common/formats/webp/rwebp.c ../minarch/libretro-common/formats/vp8/rvp8.c ../common/display_helper.c ../common/scaler.c ../common/utils.c ../common/config.c ../common/api.c ../common/text_shape.c ../common/audio_manager.c ../common/wifi.c ../musicplayer/music_service_client.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c $(UI_LISTVIEW_SRCS) $(UI_DIR)/ui_listdialog.c $(UI_DIR)/ui_keyboard.c $(UI_DIR)/ui_contextmenu.c ../../$(PLATFORM)/platform/platform.c
-+SOURCE = $(TARGET).c types.c recents.c path_list.c content.c emulist_model.c entry_names.c entry_cache.c launcher.c imgloader.c thumbcache_model.c artbg.c shortcuts.c gamelist.c gameswitcher.c search.c menutabs.c menutabs_model.c list_window.c path_stack.c menuart.c artloader.c controller_art.c controller_art_model.c area_scale.c menulogo.c gameinfo.c gameinfo_text.c collcount.c collcount_model.c tabbg_model.c collname.c romkey.c line_rewrite.c gamelist_text.c infoband.c infoband_layout.c scroll_fade.c home.c home_layout.c home_carousel_layout.c home_list_layout.c home_strip.c minimal_draw.c minview.c homeart.c homeart_model.c row_model.c home_stats.c home_stats_model.c grid_layout.c tiles.c placeholder_art.c gridview.c rowview.c stack_model.c stackview.c caption_fit.c menu_transition.c ../ratools/ratools_data.c ../ratools/ratools_logic.c ../common/ra_offline.c cpu_policy.c ../common/arcade_names.c ../common/image_probe.c ../common/cart_label.c ../common/image_load.c ../minarch/libretro-common/formats/webp/rwebp.c ../minarch/libretro-common/formats/vp8/rvp8.c ../common/display_helper.c ../common/scaler.c ../common/utils.c ../common/config.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c ../common/wifi.c ../musicplayer/music_service_client.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c $(UI_LISTVIEW_SRCS) $(UI_DIR)/ui_listdialog.c $(UI_DIR)/ui_keyboard.c $(UI_DIR)/ui_contextmenu.c ../../$(PLATFORM)/platform/platform.c
++SOURCE = $(TARGET).c ui_sound.c types.c recents.c path_list.c content.c emulist_model.c entry_names.c entry_cache.c launcher.c imgloader.c thumbcache_model.c artbg.c shortcuts.c gamelist.c gameswitcher.c search.c menutabs.c menutabs_model.c list_window.c path_stack.c menuart.c artloader.c controller_art.c controller_art_model.c area_scale.c menulogo.c gameinfo.c gameinfo_text.c collcount.c collcount_model.c tabbg_model.c collname.c romkey.c line_rewrite.c gamelist_text.c infoband.c infoband_layout.c scroll_fade.c home.c home_layout.c home_carousel_layout.c home_list_layout.c home_strip.c minimal_draw.c minview.c homeart.c homeart_model.c row_model.c home_stats.c home_stats_model.c grid_layout.c tiles.c placeholder_art.c gridview.c rowview.c stack_model.c stackview.c caption_fit.c menu_transition.c ../ratools/ratools_data.c ../ratools/ratools_logic.c ../common/ra_offline.c cpu_policy.c ../common/arcade_names.c ../common/image_probe.c ../common/cart_label.c ../common/image_load.c ../minarch/libretro-common/formats/webp/rwebp.c ../minarch/libretro-common/formats/vp8/rvp8.c ../common/display_helper.c ../common/scaler.c ../common/utils.c ../common/config.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c ../common/wifi.c ../musicplayer/music_service_client.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c $(UI_LISTVIEW_SRCS) $(UI_DIR)/ui_listdialog.c $(UI_DIR)/ui_keyboard.c $(UI_DIR)/ui_contextmenu.c ../../$(PLATFORM)/platform/platform.c
  
  CC = $(CROSS_COMPILE)gcc
  CFLAGS  += $(OPT)
@@ -11102,8 +13992,36 @@ index a1ec2a3..f0d72ad 100644
  			label_layout.xs[i] = x;
  			label_layout.ws[i] = w;
  			x += w + (i + 1 < tab_count ? TAB_LABEL_GAP : 0);
+diff --git a/workspace/all/nextui/nextui.c b/workspace/all/nextui/nextui.c
+index dad976c..2aa4602 100644
+--- a/workspace/all/nextui/nextui.c
++++ b/workspace/all/nextui/nextui.c
+@@ -32,6 +32,7 @@
+ #include "controller_art.h"
+ #include "menutabs.h"
+ #include "ui_font.h"
++#include "ui_sound.h"
+ #include "tiles.h"
+ #include "ui_contextmenu.h"
+ #include "ui_fade.h"
+@@ -311,6 +312,7 @@ int main(int argc, char* argv[]) {
+ 		unsigned long now = SDL_GetTicks();
+ 
+ 		PAD_poll();
++		UISound_frame(); // NX Redux RU: interface sounds (off unless chosen in Themes)
+ 		GameSwitcher_setShown(currentScreen == SCREEN_GAMESWITCHER); // its input reads its layout (List or not)
+ 
+ 		if (PAD_anyPressed())
+@@ -860,6 +862,7 @@ int main(int argc, char* argv[]) {
+ 	CollCount_quit(); // writes the count cache when it changed
+ 	cleanupImageLoaderPool();
+ 
++	UISound_quit();
+ 	GFX_quit(); // Cleanup video subsystem first to stop GPU threads
+ 
+ 	// Now safe to free surfaces after GPU threads are stopped
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..d39a0e1 100644
+index 3eed737..63afecb 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -11132,11 +14050,16 @@ index 3eed737..d39a0e1 100644
  	if (camel_split && textWidth(f, buf) > max_w)
  		Tiles_camelSplit(buf, sizeof(buf));
  	GFX_wrapText(f, buf, max_w, max_lines);
-@@ -1119,12 +1120,25 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1120,30 @@ const char* Tiles_toolIcon(const char* pak_name) {
  		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
 +		{"File Transfer", "menu_icon_transfer.png"},
++		{"Game Check", "menu_icon_gamecheck.png"},
++		{"Card Cleanup", "menu_icon_cleanup.png"},
++		{"What to Play", "menu_icon_dice.png"},
++		{"Themes", "menu_icon_themes.png"},
++		{"Clock", "menu_icon_clock.png"},
 +	};
 +	// NX Redux RU tools have Cyrillic names, which looseMatch (ASCII letters
 +	// and digits only) cannot tell apart: match those exactly first.
@@ -11158,6 +14081,147 @@ index 3eed737..d39a0e1 100644
  	for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++) {
  		if (looseMatch(pak_name, len, map[i].name))
  			return map[i].icon;
+diff --git a/workspace/all/nextui/ui_sound.c b/workspace/all/nextui/ui_sound.c
+new file mode 100644
+index 0000000..c12daa6
+--- /dev/null
++++ b/workspace/all/nextui/ui_sound.c
+@@ -0,0 +1,121 @@
++// See ui_sound.h. The audio device opens on the first sound and closes after a
++// few quiet seconds, so it costs nothing while you are not navigating, and
++// stays away when the music player owns the speaker.
++#include "ui_sound.h"
++#include <math.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include "defines.h"
++#include "api.h"
++#include <msettings.h>
++#include "../musicplayer/music_service_client.h"
++
++#define RATE 48000
++#define STYLE_FILE SHARED_USERDATA_PATH "/ui-sounds"
++
++static int style = -1; // -1 = not read yet
++static uint32_t style_checked, last_sound;
++static SDL_AudioDeviceID dev;
++static bool music_checked, music_busy;
++
++enum { S_MOVE, S_OPEN, S_BACK };
++
++static int read_style(void) {
++	FILE* f = fopen(STYLE_FILE, "r");
++	int s = 0;
++	if (f) {
++		if (fscanf(f, "%d", &s) != 1)
++			s = 0;
++		fclose(f);
++	}
++	return s;
++}
++
++static bool open_dev(void) {
++	if (dev)
++		return true;
++	if (!music_checked) {
++		music_busy = MusicService_isPlaying() == 1;
++		music_checked = true;
++	}
++	if (music_busy)
++		return false;
++	if (!SDL_WasInit(SDL_INIT_AUDIO) && SDL_InitSubSystem(SDL_INIT_AUDIO) != 0)
++		return false;
++	SDL_AudioSpec want = {0}, have;
++	want.freq = RATE;
++	want.format = AUDIO_S16SYS;
++	want.channels = 2;
++	want.samples = 512;
++	dev = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
++	if (!dev)
++		return false;
++	SDL_PauseAudioDevice(dev, 0);
++	return true;
++}
++
++static void play(int kind) {
++	if (!open_dev())
++		return;
++	if (SDL_GetQueuedAudioSize(dev) > RATE / 10 * 4)
++		return; // do not pile up while a key repeats fast
++	int ms = kind == S_MOVE ? 22 : 45;
++	int n = RATE * ms / 1000;
++	int16_t* buf = malloc((size_t)n * 4);
++	if (!buf)
++		return;
++	float vol = 0.10f + 0.25f * (GetVolume() / 20.f);
++	float f0 = kind == S_MOVE ? 1400.f : kind == S_OPEN ? 880.f : 660.f;
++	float f1 = kind == S_OPEN ? 1320.f : kind == S_BACK ? 440.f : f0;
++	unsigned seed = 12345;
++	float ph = 0;
++	for (int i = 0; i < n; i++) {
++		float t = (float)i / n;
++		float env = (t < 0.08f ? t / 0.08f : 1.f) * powf(1.f - t, style == 3 ? 6.f : 2.f);
++		float f = f0 + (f1 - f0) * t;
++		ph += 2.f * (float)M_PI * f / RATE;
++		float s;
++		if (style == 2)
++			s = sinf(ph) >= 0 ? 0.6f : -0.6f; // square: 8-bit
++		else if (style == 3) {
++			seed = seed * 1103515245u + 12345u;
++			s = ((int)(seed >> 16 & 0x7fff) / 16384.f - 1.f) * 0.8f + sinf(ph) * 0.3f; // tick
++		} else
++			s = sinf(ph) * 0.9f + sinf(ph * 2.f) * 0.1f; // soft
++		int16_t v = (int16_t)(s * env * vol * 32767.f);
++		buf[i * 2] = buf[i * 2 + 1] = v;
++	}
++	SDL_QueueAudio(dev, buf, (Uint32)n * 4);
++	free(buf);
++	last_sound = SDL_GetTicks();
++}
++
++void UISound_frame(void) {
++	uint32_t now = SDL_GetTicks();
++	if (style < 0 || now - style_checked > 3000) {
++		style = read_style();
++		style_checked = now;
++	}
++	if (dev && now - last_sound > 4000 && SDL_GetQueuedAudioSize(dev) == 0) {
++		SDL_CloseAudioDevice(dev);
++		dev = 0;
++		music_checked = false; // ask again next time
++	}
++	if (style <= 0)
++		return;
++	if (PAD_justPressed(BTN_A))
++		play(S_OPEN);
++	else if (PAD_justPressed(BTN_B))
++		play(S_BACK);
++	else if (PAD_justRepeated(BTN_UP) || PAD_justRepeated(BTN_DOWN) || PAD_justRepeated(BTN_LEFT) || PAD_justRepeated(BTN_RIGHT) ||
++			 PAD_justPressed(BTN_L1) || PAD_justPressed(BTN_R1))
++		play(S_MOVE);
++}
++
++void UISound_quit(void) {
++	if (dev) {
++		SDL_CloseAudioDevice(dev);
++		dev = 0;
++	}
++}
+diff --git a/workspace/all/nextui/ui_sound.h b/workspace/all/nextui/ui_sound.h
+new file mode 100644
+index 0000000..e989ef3
+--- /dev/null
++++ b/workspace/all/nextui/ui_sound.h
+@@ -0,0 +1,8 @@
++#ifndef UI_SOUND_H
++#define UI_SOUND_H
++// Interface sounds (NX Redux RU): short synthesized clicks on moving, opening
++// and going back in the launcher. Style lives in .userdata/shared/ui-sounds
++// (0/absent = off, 1 soft, 2 retro, 3 click); the Themes app sets it.
++void UISound_frame(void); // call once per frame, after PAD_poll
++void UISound_quit(void);
++#endif
 diff --git a/workspace/all/osdmusic/Makefile b/workspace/all/osdmusic/Makefile
 index 81bac18..d20c998 100644
 --- a/workspace/all/osdmusic/Makefile
@@ -11641,3 +14705,866 @@ index 0e238ab..5e8e3d4 100644
  			int pw = tw + SCALE1(BUTTON_PADDING * 2);
  			SDL_Rect pill = {(screen->w - pw) / 2, y, pw, pill_h};
  			UI_drawListItemBg(screen, &pill, selected);
+diff --git a/workspace/all/themes/Makefile b/workspace/all/themes/Makefile
+new file mode 100644
+index 0000000..b86eba7
+--- /dev/null
++++ b/workspace/all/themes/Makefile
+@@ -0,0 +1,34 @@
++###########################################################
++ifeq (,$(PLATFORM))
++PLATFORM=$(UNION_PLATFORM)
++endif
++ifeq (,$(PLATFORM))
++	$(error please specify PLATFORM, eg. PLATFORM=trimui make)
++endif
++ifeq (,$(CROSS_COMPILE))
++	$(error missing CROSS_COMPILE for this toolchain)
++endif
++###########################################################
++include ../../$(PLATFORM)/platform/Makefile.env
++SDL?=SDL
++###########################################################
++TARGET = themes
++INCDIR = -I. -I../common/ -I../include -I../../$(PLATFORM)/platform/
++include ../common/ui/ui.mk
++SOURCE = themes.c theme_data.c \
++         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
++         ../common/config.c ../common/scaler.c ../common/wifi.c \
++         ../common/wget_fetch.c $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
++         ../../$(PLATFORM)/platform/platform.c
++
++CC = $(CROSS_COMPILE)gcc
++CFLAGS  += $(OPT)
++CFLAGS  += $(INCDIR) -I../../$(PLATFORM)/libmsettings -DPLATFORM=\"$(PLATFORM)\" -std=gnu99
++LDFLAGS	 += -L../../$(PLATFORM)/libmsettings -lmsettings -lSDL2_image -lSDL2_ttf -lm -ldl -lz -lpthread
++PRODUCT= build/$(PLATFORM)/$(TARGET).elf
++
++all:
++	mkdir -p build/$(PLATFORM)
++	$(CC) $(SOURCE) -o $(PRODUCT) $(CFLAGS) $(LDFLAGS)
++clean:
++	rm -rf build/
+diff --git a/workspace/all/themes/theme_data.c b/workspace/all/themes/theme_data.c
+new file mode 100644
+index 0000000..32a322d
+--- /dev/null
++++ b/workspace/all/themes/theme_data.c
+@@ -0,0 +1,233 @@
++// See theme_data.h. Colours: 1 selected pill, 2 primary accent, 3 secondary
++// accent/surfaces, 4 list text, 5 selected text, 6 hints, 7 (unused, kept).
++#include "theme_data.h"
++#include <math.h>
++#include <stdlib.h>
++#include <string.h>
++
++#define C(rgb, a) (((uint32_t)(rgb) << 8) | (a))
++
++const Theme THEMES[] = {
++	{"Standard", "Стандартная", "The look NX Redux comes with.", "Оформление NX Redux по умолчанию.",
++	 {C(0xdcdcdc, 0xff), C(0x006666, 0xff), C(0x1e2329, 0xff), C(0xdcdcdc, 0xff), C(0x000000, 0xff), C(0xdcdcdc, 0xff), C(0x000000, 0xff)},
++	 WP_SOLID, 0x000000, 0x000000, 0xFFFFFF, LED_STATIC},
++	// --- minimalism
++	{"Minimal · Graphite", "Минимализм · Графит", "Near-black, soft grey, nothing extra.", "Почти чёрный, мягкий серый, ничего лишнего.",
++	 {C(0xEDEDED, 0xff), C(0x3A3A3A, 0xff), C(0x1C1C1C, 0xff), C(0xCFCFCF, 0xff), C(0x111111, 0xff), C(0x8A8A8A, 0xff), C(0x000000, 0xff)},
++	 WP_VGRAD, 0x161616, 0x0C0C0C, 0xD8D8D8, LED_BREATHE},
++	{"Minimal · Paper", "Минимализм · Бумага", "A light theme, warm like paper.", "Светлая тема, тёплая, как бумага.",
++	 {C(0x1E1E1E, 0xff), C(0xC9C5BC, 0xff), C(0xDAD6CE, 0xff), C(0x2A2A2A, 0xff), C(0xF5F3EE, 0xff), C(0x6E6A62, 0xff), C(0x000000, 0xff)},
++	 WP_PAPER, 0xEEEBE4, 0xE2DED5, 0xFFC98A, LED_STATIC},
++	{"Minimal · Night", "Минимализм · Ночь", "Deep blue, calm on the eyes in the dark.", "Глубокий синий, спокойный для глаз в темноте.",
++	 {C(0xE6ECFF, 0xff), C(0x2A3557, 0xff), C(0x121A30, 0xff), C(0xC3CDEB, 0xff), C(0x0B1020, 0xff), C(0x7D89AD, 0xff), C(0x000000, 0xff)},
++	 WP_NIGHT, 0x141B2E, 0x070A14, 0x3A5BFF, LED_BREATHE},
++	{"Minimal · Mint", "Минимализм · Мята", "Dark green-grey with a fresh mint accent.", "Тёмный серо-зелёный и свежий мятный акцент.",
++	 {C(0xBFF5E0, 0xff), C(0x1F3B33, 0xff), C(0x13221E, 0xff), C(0xCFE7DF, 0xff), C(0x0C1A16, 0xff), C(0x6E9488, 0xff), C(0x000000, 0xff)},
++	 WP_VGRAD, 0x13221E, 0x09110F, 0x3CF0B4, LED_STATIC},
++	// --- 80s
++	{"80s · Synthwave", "80-е · Синтвейв", "Neon sunset over a grid road.", "Неоновый закат над сеткой-дорогой.",
++	 {C(0xFF4FD8, 0xff), C(0x00E5FF, 0xff), C(0x2A0E4A, 0xff), C(0xFFD6FA, 0xff), C(0x1A0630, 0xff), C(0x9C86E6, 0xff), C(0x000000, 0xff)},
++	 WP_SYNTH, 0x12002B, 0xFF2E97, 0xFF2EC4, LED_BREATHE},
++	{"80s · Arcade", "80-е · Аркада", "Black cabinet, yellow and hot pink.", "Чёрный аркадный автомат, жёлтый и розовый неон.",
++	 {C(0xFFE600, 0xff), C(0xFF2E63, 0xff), C(0x1B1B1B, 0xff), C(0x5CFFB8, 0xff), C(0x000000, 0xff), C(0xFF9F1C, 0xff), C(0x000000, 0xff)},
++	 WP_ARCADE, 0x050505, 0x1A0A2A, 0xFFE600, LED_STATIC},
++	{"80s · Terminal", "80-е · Терминал", "Green phosphor screen of an old computer.", "Зелёный экран старого компьютера.",
++	 {C(0x33FF66, 0xff), C(0x0F3D1E, 0xff), C(0x061A0D, 0xff), C(0x33FF66, 0xff), C(0x031007, 0xff), C(0x1F9E44, 0xff), C(0x000000, 0xff)},
++	 WP_CRT, 0x031007, 0x0A2A14, 0x22FF55, LED_STATIC},
++	{"80s · Miami", "80-е · Майами", "Pastel turquoise and pink.", "Пастельные бирюза и розовый.",
++	 {C(0xFFFFFF, 0xff), C(0xFF7EB6, 0xff), C(0x083D4A, 0xff), C(0xF0FFFE, 0xff), C(0x0A3A40, 0xff), C(0xC2F2F0, 0xff), C(0x000000, 0xff)},
++	 WP_MIAMI, 0x0ABAB5, 0xFF7EB6, 0x00E0D0, LED_BREATHE},
++	// --- glass and iOS
++	{"Glass", "Стекло", "Frosted see-through panels over colour (glassmorphism).", "Матовые полупрозрачные панели поверх цвета (glassmorphism).",
++	 {C(0xFFFFFF, 0xC8), C(0xFFFFFF, 0x40), C(0xFFFFFF, 0x26), C(0xFFFFFF, 0xff), C(0x1B1B2F, 0xff), C(0xEAEAF5, 0xff), C(0x000000, 0xff)},
++	 WP_GLASS, 0x2B1D5C, 0x0E1B4D, 0xB48CFF, LED_BREATHE},
++	{"iOS · Dark", "iOS · Тёмная", "Liquid glass over a soft gradient, system blue.", "«Жидкое стекло» на мягком градиенте, системный синий.",
++	 {C(0xFFFFFF, 0xE6), C(0x0A84FF, 0xff), C(0x2C2C2E, 0xB3), C(0xF2F2F7, 0xff), C(0x000000, 0xff), C(0x8E8E93, 0xff), C(0x000000, 0xff)},
++	 WP_IOS_DARK, 0x1B2A6B, 0x4A1F6E, 0x0A84FF, LED_STATIC},
++	{"iOS · Light", "iOS · Светлая", "Bright and airy with system blue.", "Светлая и воздушная, с системным синим.",
++	 {C(0x007AFF, 0xff), C(0xFFFFFF, 0xB3), C(0xFFFFFF, 0x99), C(0x1C1C1E, 0xff), C(0xFFFFFF, 0xff), C(0x6C6C70, 0xff), C(0x000000, 0xff)},
++	 WP_IOS_LIGHT, 0xDCE8FF, 0xF6E3F4, 0x5AC8FA, LED_STATIC},
++};
++const int THEME_COUNT = (int)(sizeof(THEMES) / sizeof(THEMES[0]));
++
++static float clampf(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
++static void rgbf(uint32_t c, float* r, float* g, float* b) {
++	*r = ((c >> 16) & 255) / 255.f, *g = ((c >> 8) & 255) / 255.f, *b = (c & 255) / 255.f;
++}
++static void put(uint8_t* p, float r, float g, float b) {
++	p[0] = (uint8_t)(clampf(r) * 255 + .5f), p[1] = (uint8_t)(clampf(g) * 255 + .5f), p[2] = (uint8_t)(clampf(b) * 255 + .5f);
++}
++static float lerp(float a, float b, float t) { return a + (b - a) * t; }
++// tiny ordered noise so gradients do not band
++static float dither(int x, int y) {
++	static const int m[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
++	return (m[y & 3][x & 3] - 7.5f) / 255.f / 2.f;
++}
++
++typedef struct {
++	float x, y, r, cr, cg, cb, a;
++} Blob;
++static void blobs(int w, int h, uint8_t* rgb, const Blob* bl, int n) {
++	for (int y = 0; y < h; y++)
++		for (int x = 0; x < w; x++) {
++			uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++			float r = p[0] / 255.f, g = p[1] / 255.f, b = p[2] / 255.f;
++			for (int i = 0; i < n; i++) {
++				float dx = x / (float)w - bl[i].x, dy = (y / (float)h - bl[i].y) * h / (float)w;
++				float k = expf(-(dx * dx + dy * dy) / (bl[i].r * bl[i].r)) * bl[i].a;
++				r = lerp(r, bl[i].cr, k), g = lerp(g, bl[i].cg, k), b = lerp(b, bl[i].cb, k);
++			}
++			put(p, r + dither(x, y), g + dither(x, y), b + dither(x, y));
++		}
++}
++
++void Theme_paint(const Theme* t, int w, int h, uint8_t* rgb) {
++	float ar, ag, ab, br, bg, bb;
++	rgbf(t->wp_a, &ar, &ag, &ab);
++	rgbf(t->wp_b, &br, &bg, &bb);
++	// base: vertical gradient a -> b (solid when equal)
++	for (int y = 0; y < h; y++) {
++		float k = (float)y / (h - 1);
++		for (int x = 0; x < w; x++)
++			put(rgb + ((size_t)y * w + x) * 3, lerp(ar, br, k) + dither(x, y), lerp(ag, bg, k) + dither(x, y),
++				lerp(ab, bb, k) + dither(x, y));
++	}
++	switch (t->wallpaper) {
++	case WP_PAPER: { // faint fibres
++		srand(7);
++		for (int y = 0; y < h; y++)
++			for (int x = 0; x < w; x++) {
++				uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++				int n = (rand() % 7) - 3;
++				for (int c = 0; c < 3; c++) {
++					int v = p[c] + n;
++					p[c] = (uint8_t)(v < 0 ? 0 : v > 255 ? 255 : v);
++				}
++			}
++		break;
++	}
++	case WP_NIGHT: {
++		Blob b[] = {{0.85f, 0.1f, 0.45f, 0.18f, 0.25f, 0.55f, 0.35f}};
++		blobs(w, h, rgb, b, 1);
++		srand(3);
++		for (int i = 0; i < w * h / 2500; i++) { // a few stars
++			int x = rand() % w, y = rand() % (h * 2 / 3);
++			int v = 140 + rand() % 115;
++			uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++			p[0] = p[1] = (uint8_t)v, p[2] = 255;
++		}
++		break;
++	}
++	case WP_SYNTH: {
++		int horizon = h * 58 / 100;
++		// sky: deep purple to magenta near the horizon
++		for (int y = 0; y < horizon; y++) {
++			float k = powf((float)y / horizon, 1.6f);
++			for (int x = 0; x < w; x++)
++				put(rgb + ((size_t)y * w + x) * 3, lerp(0.07f, 1.0f, k) + dither(x, y), lerp(0.0f, 0.18f, k), lerp(0.17f, 0.59f, k) + dither(x, y));
++		}
++		// sun: yellow->pink disc with cut stripes, its bottom at the horizon
++		float cx = w / 2.f, cy = horizon - h * 0.02f, R = h * 0.26f;
++		for (int y = (int)(cy - R); y < horizon; y++)
++			for (int x = (int)(cx - R); x < (int)(cx + R); x++) {
++				if (x < 0 || y < 0 || x >= w)
++					continue;
++				float d = hypotf(x - cx, y - cy);
++				if (d > R)
++					continue;
++				float k = (y - (cy - R)) / (2 * R);
++				float band = (y - (cy - R * 0.45f)) / (R * 0.55f); // stripes on the lower part
++				if (band > 0) {
++					float period = R * 0.16f, thick = period * (0.15f + 0.5f * band);
++					if (fmodf(y - (cy - R * 0.45f), period) < thick)
++						continue;
++				}
++				float edge = clampf((R - d) / 2.f);
++				uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++				float r = lerp(p[0] / 255.f, 1.0f, edge), g = lerp(p[1] / 255.f, lerp(0.9f, 0.25f, k), edge),
++					  b = lerp(p[2] / 255.f, lerp(0.3f, 0.6f, k), edge);
++				put(p, r, g, b);
++			}
++		// ground: dark with a perspective grid in cyan/magenta
++		for (int y = horizon; y < h; y++) {
++			float z = (float)(y - horizon) / (h - horizon); // 0 at horizon .. 1 at bottom
++			for (int x = 0; x < w; x++) {
++				float r = 0.06f, g = 0.0f, b = 0.12f;
++				float glow = expf(-z * 7.f) * 0.5f;
++				r += glow, b += glow * 0.6f;
++				// vertical lines converge to the centre
++				float u = (x - w / 2.f) / (w / 2.f) / (z + 0.02f);
++				float lu = fabsf(u * 4.f - roundf(u * 4.f));
++				// horizontal lines get denser to the horizon
++				float v = 1.f / (z + 0.04f);
++				float lv = fabsf(v * 0.9f - roundf(v * 0.9f));
++				// line width in pixels stays about 1.5 px on both families
++				float px_u = 4.f / ((w / 2.f) * (z + 0.02f)); // u-units per pixel
++				float px_v = 0.9f / ((z + 0.04f) * (z + 0.04f) * (h - horizon)); // v-units per pixel
++				float line = fmaxf(clampf(1.f - lu / (1.5f * px_u)), clampf(1.f - lv / fminf(0.45f, 1.5f * px_v)));
++				line *= clampf(z * 6.f);
++				put(rgb + ((size_t)y * w + x) * 3, lerp(r, 1.0f, line * 0.85f), lerp(g, 0.25f, line), lerp(b, 0.85f, line));
++			}
++		}
++		break;
++	}
++	case WP_ARCADE: {
++		Blob b[] = {{0.15f, 0.2f, 0.35f, 1.0f, 0.18f, 0.39f, 0.35f}, {0.9f, 0.85f, 0.35f, 1.0f, 0.9f, 0.0f, 0.22f}};
++		blobs(w, h, rgb, b, 2);
++		for (int y = 0; y < h; y += 3) // scanlines
++			for (int x = 0; x < w; x++) {
++				uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++				p[0] = (uint8_t)(p[0] * 0.6f), p[1] = (uint8_t)(p[1] * 0.6f), p[2] = (uint8_t)(p[2] * 0.6f);
++			}
++		break;
++	}
++	case WP_CRT: {
++		for (int y = 0; y < h; y++)
++			for (int x = 0; x < w; x++) {
++				float dx = (x - w / 2.f) / (w / 2.f), dy = (y - h / 2.f) / (h / 2.f);
++				float vig = clampf(1.f - (dx * dx + dy * dy) * 0.45f);
++				float scan = (y % 3 == 0) ? 0.55f : 1.f;
++				put(rgb + ((size_t)y * w + x) * 3, 0.01f * vig, (0.03f + 0.1f * vig) * scan, 0.015f * vig);
++			}
++		break;
++	}
++	case WP_MIAMI: { // horizontal gradient turquoise -> pink, soft sun
++		for (int y = 0; y < h; y++)
++			for (int x = 0; x < w; x++) {
++				float k = clampf((x / (float)w) * 0.7f + (y / (float)h) * 0.5f - 0.1f);
++				put(rgb + ((size_t)y * w + x) * 3, lerp(ar, br, k) + dither(x, y), lerp(ag, bg, k) + dither(x, y), lerp(ab, bb, k));
++			}
++		Blob b[] = {{0.72f, 0.3f, 0.18f, 1.0f, 0.95f, 0.75f, 0.55f}, {0.2f, 0.9f, 0.5f, 0.05f, 0.25f, 0.35f, 0.5f}};
++		blobs(w, h, rgb, b, 2);
++		break;
++	}
++	case WP_GLASS: {
++		Blob b[] = {{0.2f, 0.25f, 0.30f, 0.98f, 0.45f, 0.70f, 0.85f},
++					{0.85f, 0.2f, 0.28f, 0.30f, 0.55f, 1.00f, 0.85f},
++					{0.6f, 0.85f, 0.32f, 1.00f, 0.72f, 0.45f, 0.75f},
++					{0.05f, 0.95f, 0.25f, 0.35f, 0.95f, 0.85f, 0.6f}};
++		blobs(w, h, rgb, b, 4);
++		break;
++	}
++	case WP_IOS_DARK: {
++		Blob b[] = {{0.1f, 0.1f, 0.55f, 0.10f, 0.35f, 0.95f, 0.7f},
++					{0.95f, 0.95f, 0.6f, 0.75f, 0.25f, 0.85f, 0.6f},
++					{0.8f, 0.15f, 0.3f, 0.25f, 0.85f, 0.95f, 0.35f}};
++		blobs(w, h, rgb, b, 3);
++		for (int y = 0; y < h; y++) // darken toward the bottom for legibility
++			for (int x = 0; x < w; x++) {
++				uint8_t* p = rgb + ((size_t)y * w + x) * 3;
++				float k = 1.f - 0.45f * (y / (float)h);
++				p[0] = (uint8_t)(p[0] * k), p[1] = (uint8_t)(p[1] * k), p[2] = (uint8_t)(p[2] * k);
++			}
++		break;
++	}
++	case WP_IOS_LIGHT: {
++		Blob b[] = {{0.15f, 0.15f, 0.45f, 0.62f, 0.80f, 1.0f, 0.8f}, {0.9f, 0.85f, 0.5f, 1.0f, 0.82f, 0.92f, 0.8f}, {0.85f, 0.1f, 0.3f, 0.85f, 1.0f, 0.95f, 0.6f}};
++		blobs(w, h, rgb, b, 3);
++		break;
++	}
++	default:
++		break;
++	}
++}
+diff --git a/workspace/all/themes/theme_data.h b/workspace/all/themes/theme_data.h
+new file mode 100644
+index 0000000..be2c5fa
+--- /dev/null
++++ b/workspace/all/themes/theme_data.h
+@@ -0,0 +1,27 @@
++#ifndef THEME_DATA_H
++#define THEME_DATA_H
++// Ready-made looks (NX Redux RU): interface colours, a wallpaper painted on the
++// device (no image files to ship), and a matching light colour.
++#include <stdint.h>
++
++enum { WP_SOLID, WP_VGRAD, WP_NIGHT, WP_SYNTH, WP_ARCADE, WP_CRT, WP_MIAMI, WP_GLASS, WP_IOS_DARK, WP_IOS_LIGHT, WP_PAPER };
++enum { LED_STATIC = 4, LED_BREATHE = 2 };
++
++typedef struct {
++	const char* name_en;
++	const char* name_ru;
++	const char* desc_en;
++	const char* desc_ru;
++	uint32_t c[7]; // colours 1..7 as 0xRRGGBBAA (alpha = opacity)
++	int wallpaper;
++	uint32_t wp_a, wp_b; // wallpaper colours 0xRRGGBB
++	uint32_t led;		 // 0xRRGGBB
++	int led_effect;
++} Theme;
++
++extern const Theme THEMES[];
++extern const int THEME_COUNT;
++
++// Paint the wallpaper of theme t into rgb (w*h*3 bytes).
++void Theme_paint(const Theme* t, int w, int h, uint8_t* rgb);
++#endif
+diff --git a/workspace/all/themes/themes.c b/workspace/all/themes/themes.c
+new file mode 100644
+index 0000000..7f57ed3
+--- /dev/null
++++ b/workspace/all/themes/themes.c
+@@ -0,0 +1,545 @@
++// Themes (NX Redux RU): ready-made looks - interface colours, a wallpaper and
++// the light colour in one press - plus quick light colour/effect/brightness.
++// The look you had before the first change is kept and can be brought back.
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <unistd.h>
++
++#include <msettings.h>
++
++#include "defines.h"
++#include "api.h"
++#include "config.h"
++#include "i18n.h"
++#include "ui_buttonhintbar.h"
++#include "ui_confirmdialog.h"
++#include "ui_list.h"
++#include "ui_menubar.h"
++#include "ui_message.h"
++#include "theme_data.h"
++
++static bool ru;
++#define L(en, r) (ru ? (r) : (en))
++#define BG_PATH SDCARD_PATH "/bg.png"
++#define BACKUP_DIR SHARED_USERDATA_PATH "/themes"
++#define BACKUP_COLORS BACKUP_DIR "/backup-colors.txt"
++#define BACKUP_BG BACKUP_DIR "/backup-bg.png"
++#define BACKUP_NOBG BACKUP_DIR "/backup-nobg"
++#define BACKUP_LEDS BACKUP_DIR "/backup-leds.txt"
++#define CURRENT_FILE BACKUP_DIR "/current.txt"
++
++static SDL_Surface* screen;
++
++static const char* led_file(char* out, size_t sz) {
++	const char* dev = getenv("DEVICE");
++	const char* name = "ledsettings.txt";
++	if (dev && !strcmp(dev, "brickpro"))
++		name = "ledsettings_brickpro.txt";
++	else if (dev && !strcmp(dev, "brick"))
++		name = "ledsettings_brick.txt";
++	snprintf(out, sz, "%s/%s", SHARED_USERDATA_PATH, name);
++	return out;
++}
++static int copy_file(const char* a, const char* b) {
++	FILE* in = fopen(a, "rb");
++	if (!in)
++		return -1;
++	FILE* out = fopen(b, "wb");
++	if (!out) {
++		fclose(in);
++		return -1;
++	}
++	char buf[65536];
++	size_t n;
++	while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
++		fwrite(buf, 1, n, out);
++	fclose(in);
++	fclose(out);
++	return 0;
++}
++static bool exists(const char* p) {
++	struct stat st;
++	return stat(p, &st) == 0;
++}
++
++// ------------------------------------------------------------------ lights
++static void leds_save(void) {
++	char path[300];
++	FILE* f = fopen(led_file(path, sizeof(path)), "w");
++	if (!f)
++		return;
++	int n = PLAT_getLedCount();
++	for (int i = 0; i < n; i++) {
++		LightSettings* l = &lightsDefault[i];
++		fprintf(f, "[%s]\neffect=%d\ncolor1=0x%06X\ncolor2=0x%06X\nspeed=%d\nbrightness=%d\ntrigger=%d\nfilename=%s\ninbrightness=%i\n\n",
++				l->name, l->effect, l->color1, l->color2, l->speed, l->brightness, l->trigger, l->filename, l->inbrightness);
++	}
++	fclose(f);
++}
++// color < 0 keeps it; effect < 0 keeps it; bright < 0 keeps it
++static void leds_set(int color, int effect, int bright) {
++	LEDS_initLeds();
++	int n = PLAT_getLedCount();
++	for (int i = 0; i < n; i++) {
++		LightSettings* l = &lightsDefault[i];
++		if (color >= 0)
++			l->color1 = (uint32_t)color, l->color2 = (uint32_t)color;
++		if (effect >= 0) {
++			l->effect = effect;
++			if (effect == LED_BREATHE && l->speed < 1500)
++				l->speed = 2500;
++		}
++		if (bright >= 0)
++			l->brightness = bright;
++		else if (color >= 0 && l->brightness == 0)
++			l->brightness = 60; // a colour chosen on dark lights should show
++	}
++	leds_save();
++	LEDS_initLeds();
++	LEDS_updateLeds(false);
++}
++static int leds_brightness(void) {
++	LEDS_initLeds();
++	return PLAT_getLedCount() > 0 ? lightsDefault[0].brightness : 0;
++}
++static int leds_effect(void) {
++	LEDS_initLeds();
++	return PLAT_getLedCount() > 0 ? lightsDefault[0].effect : 0;
++}
++
++// ------------------------------------------------------------------ backup
++static void backup_once(void) {
++	mkdir(BACKUP_DIR, 0755);
++	if (exists(BACKUP_COLORS))
++		return;
++	FILE* f = fopen(BACKUP_COLORS, "w");
++	if (f) {
++		for (int i = 1; i <= 7; i++)
++			fprintf(f, "%08X\n", CFG_getColor(i));
++		fclose(f);
++	}
++	if (exists(BG_PATH))
++		copy_file(BG_PATH, BACKUP_BG);
++	else {
++		FILE* m = fopen(BACKUP_NOBG, "w");
++		if (m)
++			fclose(m);
++	}
++	char lp[300];
++	copy_file(led_file(lp, sizeof(lp)), BACKUP_LEDS);
++}
++static bool restore_backup(void) {
++	FILE* f = fopen(BACKUP_COLORS, "r");
++	if (!f)
++		return false;
++	for (int i = 1; i <= 7; i++) {
++		unsigned int c;
++		if (fscanf(f, "%x", &c) == 1)
++			CFG_setColor(i, c);
++	}
++	fclose(f);
++	if (exists(BACKUP_BG))
++		copy_file(BACKUP_BG, BG_PATH);
++	else if (exists(BACKUP_NOBG))
++		unlink(BG_PATH);
++	char lp[300];
++	if (exists(BACKUP_LEDS)) {
++		copy_file(BACKUP_LEDS, led_file(lp, sizeof(lp)));
++		LEDS_initLeds();
++		LEDS_updateLeds(false);
++	}
++	unlink(BACKUP_COLORS);
++	unlink(BACKUP_BG);
++	unlink(BACKUP_NOBG);
++	unlink(BACKUP_LEDS);
++	unlink(CURRENT_FILE);
++	sync();
++	return true;
++}
++static int current_theme(void) {
++	FILE* f = fopen(CURRENT_FILE, "r");
++	int t = -1;
++	if (f) {
++		if (fscanf(f, "%d", &t) != 1)
++			t = -1;
++		fclose(f);
++	}
++	return t;
++}
++
++// ------------------------------------------------------------------ apply
++static SDL_Surface* paint_surface(const Theme* t, int w, int h) {
++	uint8_t* rgb = malloc((size_t)w * h * 3);
++	if (!rgb)
++		return NULL;
++	Theme_paint(t, w, h, rgb);
++	SDL_Surface* s = SDL_CreateRGBSurfaceWithFormat(0, w, h, 24, SDL_PIXELFORMAT_RGB24);
++	if (s) {
++		for (int y = 0; y < h; y++)
++			memcpy((uint8_t*)s->pixels + (size_t)y * s->pitch, rgb + (size_t)y * w * 3, (size_t)w * 3);
++	}
++	free(rgb);
++	return s;
++}
++static bool apply_theme(int idx) {
++	const Theme* t = &THEMES[idx];
++	backup_once();
++	for (int i = 0; i < 7; i++)
++		CFG_setColor(i + 1, t->c[i]);
++	if (idx == 0) {
++		unlink(BG_PATH); // the standard look has no wallpaper
++	} else {
++		SDL_Surface* s = paint_surface(t, screen->w, screen->h);
++		if (!s || IMG_SavePNG(s, BG_PATH) != 0) {
++			if (s)
++				SDL_FreeSurface(s);
++			return false;
++		}
++		SDL_FreeSurface(s);
++	}
++	leds_set((int)t->led, t->led_effect, -1);
++	FILE* f = fopen(CURRENT_FILE, "w");
++	if (f) {
++		fprintf(f, "%d\n", idx);
++		fclose(f);
++	}
++	sync();
++	return true;
++}
++
++// ------------------------------------------------------------------ preview
++static void fill_rgba(SDL_Rect r, uint32_t rgba) {
++	SDL_Surface* s = SDL_CreateRGBSurfaceWithFormat(0, r.w, r.h, 32, SDL_PIXELFORMAT_RGBA8888);
++	if (!s)
++		return;
++	SDL_FillRect(s, NULL, SDL_MapRGBA(s->format, rgba >> 24, (rgba >> 16) & 255, (rgba >> 8) & 255, rgba & 255));
++	SDL_SetSurfaceBlendMode(s, SDL_BLENDMODE_BLEND);
++	SDL_BlitSurface(s, NULL, screen, &r);
++	SDL_FreeSurface(s);
++}
++static SDL_Color col(uint32_t rgba) {
++	return (SDL_Color){rgba >> 24, (rgba >> 16) & 255, (rgba >> 8) & 255, 255};
++}
++static void text(TTF_Font* f, const char* s, uint32_t c, int x, int y) {
++	SDL_Surface* t = GFX_renderText(f, s, col(c));
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){x, y, 0, 0});
++		SDL_FreeSurface(t);
++	}
++}
++// A full-screen sketch of the main menu in the theme. true = apply.
++static bool preview(int idx) {
++	const Theme* t = &THEMES[idx];
++	SDL_Surface* bg = idx == 0 ? NULL : paint_surface(t, screen->w, screen->h);
++	bool dirty = true, result = false;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_A)) {
++			result = true;
++			break;
++		}
++		if (PAD_justPressed(BTN_B))
++			break;
++		if (dirty) {
++			GFX_clear(screen);
++			if (bg)
++				SDL_BlitSurface(bg, NULL, screen, NULL);
++			int pad = SCALE1(PADDING * 2), ph = SCALE1(PILL_SIZE + 6), y = SCALE1(PILL_SIZE + PADDING * 3);
++			text(font.small, ru ? t->name_ru : t->name_en, t->c[5], pad, SCALE1(PADDING));
++			const char* rows_en[] = {"Game Boy Advance", "Super Nintendo", "PlayStation", "Settings"};
++			const char* rows_ru[] = {"Game Boy Advance", "Super Nintendo", "PlayStation", "Настройки"};
++			for (int i = 0; i < 4; i++) {
++				const char* label = ru ? rows_ru[i] : rows_en[i];
++				int tw = 0;
++				GFX_measureText(font.large, label, &tw, NULL);
++				SDL_Rect r = {pad, y, tw + pad * 2, ph};
++				if (i == 0) {
++					SDL_Rect wide = {pad, y, screen->w - pad * 2, ph};
++					fill_rgba(wide, t->c[1]); // accent layer under the selection
++					fill_rgba(r, t->c[0]);
++					text(font.large, label, t->c[4], pad * 2, y + (ph - TTF_FontHeight(font.large)) / 2);
++				} else
++					text(font.large, label, t->c[3], pad * 2, y + (ph - TTF_FontHeight(font.large)) / 2);
++				y += ph + SCALE1(6);
++			}
++			SDL_Rect bar = {pad, screen->h - ph - pad, screen->w - pad * 2, ph};
++			fill_rgba(bar, t->c[2]);
++			text(font.small, ru ? "A  ПРИМЕНИТЬ      B  НАЗАД" : "A  APPLY      B  BACK", t->c[5], pad * 2,
++				 bar.y + (ph - TTF_FontHeight(font.small)) / 2);
++			text(font.small, ru ? t->desc_ru : t->desc_en, t->c[5], pad, y + SCALE1(12));
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	if (bg)
++		SDL_FreeSurface(bg);
++	return result;
++}
++
++
++// ------------------------------------------------------------------ stand clock
++// Big clock for a stand or a desk: wallpaper behind (dimmed), date below,
++// moves a little every minute against burn-in. X dims the screen.
++static void clock_mode(void) {
++	static const char* WD_RU[] = {"Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"};
++	static const char* MON_RU[] = {"января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"};
++	int H = screen->h, W = screen->w;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1.ttf", H / 3);
++	TTF_Font* mid = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H / 14);
++	if (!big)
++		big = font.large;
++	if (!mid)
++		mid = font.large;
++	SDL_Surface* bg = IMG_Load(BG_PATH);
++	SDL_Surface* shade = SDL_CreateRGBSurfaceWithFormat(0, W, H, 32, SDL_PIXELFORMAT_RGBA8888);
++	if (shade) {
++		SDL_FillRect(shade, NULL, SDL_MapRGBA(shade->format, 0, 0, 0, 150));
++		SDL_SetSurfaceBlendMode(shade, SDL_BLENDMODE_BLEND);
++	}
++	int saved_bright = GetBrightness();
++	bool dim = false, dirty = true;
++	int last_min = -1;
++	IndicatorType ind = INDICATOR_NONE;
++	uint32_t tc = CFG_getColor(4), ac = CFG_getColor(6);
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_B))
++			break;
++		if (PAD_justPressed(BTN_X)) {
++			dim = !dim;
++			SetBrightness(dim ? 1 : saved_bright);
++		}
++		time_t now = time(NULL);
++		struct tm tmv;
++		localtime_r(&now, &tmv);
++		if (tmv.tm_min != last_min) {
++			last_min = tmv.tm_min;
++			dirty = true;
++		}
++		if (dirty) {
++			GFX_clear(screen);
++			if (bg) {
++				SDL_BlitScaled(bg, NULL, screen, NULL);
++				if (shade)
++					SDL_BlitSurface(shade, NULL, screen, NULL);
++			}
++			// drift up to ~3% across the hour against burn-in
++			int dx = (int)((tmv.tm_min % 7) - 3) * W / 200, dy = (int)((tmv.tm_min % 5) - 2) * H / 150;
++			char hm[16], date[96];
++			strftime(hm, sizeof(hm), "%H:%M", &tmv);
++			if (ru)
++				snprintf(date, sizeof(date), "%s, %d %s", WD_RU[tmv.tm_wday], tmv.tm_mday, MON_RU[tmv.tm_mon]);
++			else
++				strftime(date, sizeof(date), "%A, %B %d", &tmv);
++			I18N_pause();
++			SDL_Surface* t = TTF_RenderUTF8_Blended(big, hm, col(tc));
++			SDL_Surface* d = TTF_RenderUTF8_Blended(mid, date, col(ac));
++			I18N_resume();
++			int total = (t ? t->h : 0) + (d ? d->h : 0);
++			int y = (H - total) / 2 + dy;
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2 + dx, y, 0, 0});
++				y += t->h;
++				SDL_FreeSurface(t);
++			}
++			if (d) {
++				SDL_BlitSurface(d, NULL, screen, &(SDL_Rect){(W - d->w) / 2 + dx, y, 0, 0});
++				SDL_FreeSurface(d);
++			}
++			GFX_blitHardwareGroup(screen, ind);
++			UI_renderButtonHintBar(screen, (char*[]){"X", dim ? "BRIGHT" : "DIM", "B", "EXIT", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else {
++			GFX_sync();
++			SDL_Delay(30);
++		}
++	}
++	SetBrightness(saved_bright);
++	if (bg)
++		SDL_FreeSurface(bg);
++	if (shade)
++		SDL_FreeSurface(shade);
++	if (big != font.large)
++		TTF_CloseFont(big);
++	if (mid != font.large)
++		TTF_CloseFont(mid);
++}
++
++// ------------------------------------------------------------------ menu
++static const struct {
++	const char* en;
++	const char* ru;
++	int rgb;
++} LED_COLORS[] = {
++	{"White", "Белый", 0xFFFFFF}, {"Warm", "Тёплый", 0xFFB060}, {"Red", "Красный", 0xFF1A1A}, {"Orange", "Оранжевый", 0xFF6A00},
++	{"Yellow", "Жёлтый", 0xFFE000}, {"Green", "Зелёный", 0x22FF44}, {"Mint", "Мятный", 0x3CF0B4}, {"Cyan", "Голубой", 0x00D8FF},
++	{"Blue", "Синий", 0x2050FF}, {"Purple", "Фиолетовый", 0x9B3CFF}, {"Pink", "Розовый", 0xFF2EC4},
++};
++#define NCOL (int)(sizeof(LED_COLORS) / sizeof(LED_COLORS[0]))
++
++int main(int argc, char* argv[]) {
++	screen = GFX_init(MODE_MAIN);
++	PWR_pinToCores(CPU_CORE_EFFICIENCY);
++	InitSettings();
++	PAD_init();
++	PWR_init();
++	PWR_disableSleep();
++	PWR_disableAutosleep();
++	ru = I18N_enabled() != 0;
++	if (argc > 1 && !strcmp(argv[1], "clock")) {
++		clock_mode();
++		QuitSettings();
++		PWR_quit();
++		PAD_quit();
++		GFX_quit();
++		return 0;
++	}
++
++	// rows: themes..., light colour, light effect, light brightness, restore
++	int R_COLOR = THEME_COUNT, R_EFFECT = THEME_COUNT + 1, R_BRIGHT = THEME_COUNT + 2, R_SOUND = THEME_COUNT + 3,
++		R_BOOT = THEME_COUNT + 4, R_RESTORE = THEME_COUNT + 5;
++	int count = THEME_COUNT + 6;
++	int sound = 0;
++	{
++		FILE* f = fopen(SHARED_USERDATA_PATH "/ui-sounds", "r");
++		if (f) {
++			if (fscanf(f, "%d", &sound) != 1)
++				sound = 0;
++			fclose(f);
++		}
++	}
++	static const char* SOUND_EN[] = {"Off", "Soft", "Retro", "Clicks"};
++	static const char* SOUND_RU[] = {"Выкл", "Мягкие", "Ретро", "Щелчки"};
++	int sel = current_theme() >= 0 ? current_theme() : 0, scroll = 0;
++	int led_col = 0, bright = leds_brightness(), effect = leds_effect();
++	bool changed = false, dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	char bright_s[16];
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (UI_statusBarChanged())
++			dirty = true;
++		if (PAD_navigateMenu(&sel, count))
++			dirty = true;
++		else if (PAD_justPressed(BTN_B))
++			break;
++		else if (PAD_justPressed(BTN_LEFT) || PAD_justPressed(BTN_RIGHT)) {
++			int d = PAD_justPressed(BTN_RIGHT) ? 1 : -1;
++			if (sel == R_COLOR) {
++				led_col = (led_col + d + NCOL) % NCOL;
++				leds_set(LED_COLORS[led_col].rgb, -1, -1);
++				bright = leds_brightness();
++			} else if (sel == R_EFFECT) {
++				effect = effect == LED_BREATHE ? LED_STATIC : LED_BREATHE;
++				leds_set(-1, effect, -1);
++			} else if (sel == R_SOUND) {
++				sound = (sound + d + 4) % 4;
++				FILE* f = fopen(SHARED_USERDATA_PATH "/ui-sounds", "w");
++				if (f) {
++					fprintf(f, "%d\n", sound);
++					fclose(f);
++				}
++			} else if (sel == R_BOOT) {
++				if (exists(SHARED_USERDATA_PATH "/boot-anim-off"))
++					unlink(SHARED_USERDATA_PATH "/boot-anim-off");
++				else {
++					FILE* f = fopen(SHARED_USERDATA_PATH "/boot-anim-off", "w");
++					if (f)
++						fclose(f);
++				}
++			} else if (sel == R_BRIGHT) {
++				bright += d * 10;
++				bright = bright < 0 ? 0 : bright > 100 ? 100 : bright;
++				leds_set(-1, -1, bright);
++			}
++			dirty = true;
++		} else if (PAD_justPressed(BTN_A)) {
++			if (sel < THEME_COUNT) {
++				if (preview(sel)) {
++					GFX_clear(screen);
++					GFX_flip(screen);
++					if (apply_theme(sel)) {
++						changed = true;
++						effect = THEMES[sel].led_effect;
++						bright = leds_brightness();
++						UI_showMessage(screen, L("Theme applied. It shows when you leave.", "Тема применена — увидите после выхода."), 1800);
++					} else
++						UI_showMessage(screen, L("Could not save the wallpaper", "Не удалось сохранить обои"), 2000);
++				}
++			} else if (sel == R_RESTORE) {
++				if (UI_confirmModal(screen, L("Bring back your own look?", "Вернуть ваше прежнее оформление?"),
++									L("Colours, wallpaper and lights as before the first theme.", "Цвета, обои и подсветка — как до первой темы."), NULL, true, true)) {
++					if (restore_backup()) {
++						changed = true;
++						bright = leds_brightness();
++						effect = leds_effect();
++						UI_showMessage(screen, L("Restored", "Возвращено"), 1500);
++					} else
++						UI_showMessage(screen, L("Nothing to restore yet", "Пока нечего возвращать"), 1800);
++				}
++			}
++			dirty = true;
++		}
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, "Themes");
++			ListLayout layout = UI_calcListLayout(screen);
++			UISettingsItem* items = calloc((size_t)count, sizeof(UISettingsItem));
++			int cur = current_theme();
++			for (int i = 0; i < THEME_COUNT; i++) {
++				items[i].label = ru ? THEMES[i].name_ru : THEMES[i].name_en;
++				items[i].value = i == cur ? L("Current", "Текущая") : NULL;
++				items[i].swatch = (int)(THEMES[i].c[0] >> 8);
++				items[i].desc = ru ? THEMES[i].desc_ru : THEMES[i].desc_en;
++			}
++			items[R_COLOR] = (UISettingsItem){L("Light colour", "Цвет подсветки"), ru ? LED_COLORS[led_col].ru : LED_COLORS[led_col].en,
++											  LED_COLORS[led_col].rgb, 1, L("LEFT/RIGHT to try colours on the device's lights.", "ВЛЕВО/ВПРАВО — примерить цвет прямо на подсветке."), NULL, NULL};
++			items[R_EFFECT] = (UISettingsItem){L("Light effect", "Эффект подсветки"),
++											   effect == LED_BREATHE ? L("Breathing", "Дыхание") : L("Steady", "Постоянно"), -1, 1,
++											   L("Steady light or slow breathing.", "Ровный свет или медленное «дыхание»."), NULL, NULL};
++			snprintf(bright_s, sizeof(bright_s), "%d%%", bright);
++			items[R_BRIGHT] = (UISettingsItem){L("Light brightness", "Яркость подсветки"), bright_s, -1, 1,
++											   L("0% turns the lights off.", "0% — подсветка выключена."), NULL, NULL};
++			items[R_SOUND] = (UISettingsItem){L("Interface sounds", "Звуки интерфейса"), ru ? SOUND_RU[sound] : SOUND_EN[sound], -1, 1,
++											  L("Short sounds when moving around the menus. Quiet while music plays.",
++												"Короткие звуки при перемещении по меню. Молчат, пока играет музыка."),
++											  NULL, NULL};
++			items[R_BOOT] = (UISettingsItem){L("Boot animation", "Анимация загрузки"),
++											 exists(SHARED_USERDATA_PATH "/boot-anim-off") ? L("Off", "Выкл") : L("On", "Вкл"), -1, 1,
++											 L("Logo with a running bar while the device starts.", "Логотип с бегущей полосой, пока приставка загружается."),
++											 NULL, NULL};
++			items[R_RESTORE] = (UISettingsItem){L("Bring back my look", "Вернуть как было"), NULL, -1, 0,
++												L("Undo the themes: your colours, wallpaper and lights from before.",
++												  "Отменить темы: ваши прежние цвета, обои и подсветка."),
++												NULL, NULL};
++			UI_renderSettingsPage(screen, &layout, items, count, sel, &scroll, NULL);
++			free(items);
++			if (sel == R_COLOR || sel == R_EFFECT || sel == R_BRIGHT || sel == R_SOUND || sel == R_BOOT)
++				UI_renderButtonHintBar(screen, (char*[]){"LEFT/RIGHT", "CHANGE", "B", "BACK", NULL});
++			else
++				UI_renderButtonHintBar(screen, (char*[]){"A", sel < THEME_COUNT ? "PREVIEW" : "OK", "B", "BACK", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	(void)changed;
++	QuitSettings();
++	PWR_quit();
++	PAD_quit();
++	GFX_quit();
++	return 0;
++}
