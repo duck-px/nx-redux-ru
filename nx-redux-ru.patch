@@ -1997,6 +1997,28 @@ index ae2f914..58acab5 100644
      "gridwidth":1,
      "gridheight":1,
      "icon0":"icon-screenshot-off.png",
+diff --git a/skeleton/SYSTEM/osd/common/widgets/toggle_screenshot/set.sh b/skeleton/SYSTEM/osd/common/widgets/toggle_screenshot/set.sh
+index 08d8c55..ed3d30b 100755
+--- a/skeleton/SYSTEM/osd/common/widgets/toggle_screenshot/set.sh
++++ b/skeleton/SYSTEM/osd/common/widgets/toggle_screenshot/set.sh
+@@ -15,6 +15,8 @@ daemon_running() {
+ # size:1 draws the 400px-wide bg_msg_w2.png; x centers it on the framebuffer
+ # (read from fb0, so correct at any panel width).
+ show_hint_toast() {
++    HINT_MSG="Нажмите L2+R2 для снимка"
++    [ -f /mnt/SDCARD/.userdata/shared/lang-en ] && HINT_MSG="Press L2+R2 to capture"
+     fbw=$(cut -d, -f1 /sys/class/graphics/fb0/virtual_size 2>/dev/null)
+     [ -n "$fbw" ] && [ "$fbw" -gt 0 ] 2>/dev/null || fbw=1280
+     printf '{
+@@ -26,7 +28,7 @@ show_hint_toast() {
+     "y":500,
+     "w":300,
+     "h":80,
+-    "message":"Press L2+R2 to capture",
++    "message":"'"$HINT_MSG"'",
+     "font":"",
+     "bg":"",
+     "icon":"",
 diff --git a/skeleton/SYSTEM/osd/device/smartpros/widgets/stepper_fan_level/config.json b/skeleton/SYSTEM/osd/device/smartpros/widgets/stepper_fan_level/config.json
 index 89fbf4b..a87e641 100644
 --- a/skeleton/SYSTEM/osd/device/smartpros/widgets/stepper_fan_level/config.json
@@ -7511,6 +7533,39 @@ index 1e15844..586711e 100644
           $(COMMON_PATH)/config.c $(COMMON_PATH)/scaler.c \
           $(COMMON_PATH)/http.c $(COMMON_PATH)/wifi.c \
           $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c $(UI_LISTVIEW_SRCS) \
+diff --git a/workspace/all/screenshot/Makefile b/workspace/all/screenshot/Makefile
+index 2aef903..2e24073 100644
+--- a/workspace/all/screenshot/Makefile
++++ b/workspace/all/screenshot/Makefile
+@@ -14,6 +14,6 @@ CFLAGS = -Os -s -Wl,--gc-sections -DPLATFORM=\"$(PLATFORM)\"
+ 
+ all:
+ 	mkdir -p build/$(PLATFORM)
+-	$(CC) $(TARGET).c ../common/drm_scanout.c ../common/proc_spawn.c -o $(PRODUCT) $(CFLAGS)
++	$(CC) $(TARGET).c ../common/drm_scanout.c ../common/proc_spawn.c ../common/i18n.c -I../common -o $(PRODUCT) $(CFLAGS)
+ clean:
+ 	rm -f $(PRODUCT)
+diff --git a/workspace/all/screenshot/screenshot.c b/workspace/all/screenshot/screenshot.c
+index f8e44bd..191f461 100644
+--- a/workspace/all/screenshot/screenshot.c
++++ b/workspace/all/screenshot/screenshot.c
+@@ -23,6 +23,8 @@
+ #include "../common/file_util.h"
+ #include "../common/proc_spawn.h"
+ 
++#include "i18n.h"
++
+ #define PID_FILE "/tmp/screenshot.pid"
+ #define SCREENSHOT_DIR "/mnt/SDCARD/Images/Screenshots"
+ #define OSD_TOAST_PATH "/tmp/trimui_osd/osd_toast_msg"
+@@ -68,6 +70,7 @@ static int screen_width(void) {
+ 
+ // Toast rendered by trimui_osdd (ignored silently if the daemon isn't running)
+ static void osd_toast(const char* msg, int duration_ms) {
++	msg = I18N_trs(msg); // Russian UI (the OSD daemon draws the text as given)
+ 	FILE* f = fopen(OSD_TOAST_PATH, "w");
+ 	if (!f)
+ 		return;
 diff --git a/workspace/all/settings/Makefile b/workspace/all/settings/Makefile
 index ef7cbce..869ed3c 100644
 --- a/workspace/all/settings/Makefile
