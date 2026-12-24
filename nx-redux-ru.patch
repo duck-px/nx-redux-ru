@@ -434,10 +434,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..a818f77
+index 0000000..b18b285
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1503 @@
+@@ -0,0 +1,1509 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1941,6 +1941,12 @@ index 0000000..a818f77
 +This picture is now the game's cover	Этот кадр теперь обложка игры
 +Could not save the cover	Не удалось сохранить обложку
 +Channel unavailable - the source is gone	Канал недоступен: источник больше не работает
++GitHub did not answer. Check Wi-Fi or try again in an hour: GitHub allows only 60 requests an hour.	GitHub не ответил. Проверьте Wi-Fi или попробуйте через час: GitHub пускает не больше 60 запросов в час.
++games checked	игр проверено
++Some consoles were not checked: GitHub did not answer. Run it again later; what is downloaded stays.	Часть консолей не проверена: GitHub не ответил. Запустите ещё раз позже, скачанное сохранится.
++This channel does not work. Remove it from the list?	Канал не работает. Убрать его из списка?
++PC Connection	Подключение к ПК
++DISCONNECT	ОТКЛЮЧИТЬ
 diff --git a/skeleton/BASE/Audiobooks/.keep b/skeleton/BASE/Audiobooks/.keep
 new file mode 100644
 index 0000000..e69de29
@@ -5062,6 +5068,67 @@ zkK-))=GU(ud!kyqIACJWr=Hm-eLSx)BD<@vXezGSa&y?*4hyo--R59m{$$`%;ImI_
 zISl$yD|Tr3D#VA=yKX#SJ6QIK=5|0HtW0HQgwYTh<0+vl-T8=?6g?ewA>})^#>6_e
 zkl*0wjttqCK-}I?aX<#F&ug<$Z;t%$hmyR0&XhAiD_vc64gdhmO{|P7jXduE2Q}4g
 Aw*UYD
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_pc.png b/skeleton/SYSTEM/res/menu/menu_icon_pc.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..238160e63978d3130fc45e435aa3792f41a35356
+GIT binary patch
+literal 2688
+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
 
 literal 0
 HcmV?d00001
@@ -19387,6 +19454,105 @@ index 0000000..1c9f867
 +cd "$(dirname "$0")"
 +export SDL_NOMOUSE=1
 +./handbook.elf > "$LOGS_PATH/handbook.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/PC Connection.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/PC Connection.pak/launch.sh
+new file mode 100755
+index 0000000..a7ec0a8
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/PC Connection.pak/launch.sh	
+@@ -0,0 +1,93 @@
++#!/bin/sh
++# PC Connection (NX Redux RU): the SD card shows up on a computer over the USB
++# cable as an MTP device, like a phone. The card stays mounted here, MTP only
++# reads and writes files through it, so nothing is unmounted or corrupted.
++# The stock gadget (adb) is set aside while connected and put back after.
++HERE="$(cd "$(dirname "$0")" && pwd)"
++CT="$HERE/../Game Check.pak/cardtools.elf"
++LOG="${LOGS_PATH:-/tmp}/pc-connection.txt"
++exec >> "$LOG" 2>&1
++echo "--- $(date)"
++
++if [ ! -x "$HERE/umtprd" ]; then
++	"$CT" pcmode-missing
++	exit 0
++fi
++
++[ -d /sys/kernel/config/usb_gadget ] || mount -t configfs none /sys/kernel/config
++G=/sys/kernel/config/usb_gadget/g1
++C=$(ls -d "$G"/configs/* 2>/dev/null | head -1)
++if [ ! -d "$G" ] || [ -z "$C" ]; then
++	echo "no gadget g1"
++	"$CT" pcmode-missing
++	exit 0
++fi
++UDC=$(cat "$G/UDC" 2>/dev/null)
++[ -z "$UDC" ] && UDC=$(ls /sys/class/udc 2>/dev/null | head -1)
++
++# set the current functions (adb) aside
++OLD=""
++for l in "$C"/*; do
++	[ -L "$l" ] && OLD="$OLD $(basename "$l")"
++done
++echo "udc=$UDC config=$C functions=$OLD"
++echo "" > "$G/UDC" 2>/dev/null
++for n in $OLD; do
++	unlink "${C:?}/${n:?}"
++done
++
++mkdir -p "$G/functions/ffs.mtp" /dev/ffs-mtp
++mount -t functionfs mtp /dev/ffs-mtp
++ln -s "$G/functions/ffs.mtp" "$C/ffs.mtp"
++
++NAME="TrimUI Brick"
++[ "$DEVICE" = "brickpro" ] && NAME="TrimUI Brick Pro"
++[ "$DEVICE" = "smartpro" ] && NAME="TrimUI Smart Pro"
++cat > /tmp/umtprd.conf <<CONF
++loop_on_disconnect 1
++storage "$SDCARD_PATH" "SD-карта" "rw"
++manufacturer "TrimUI"
++product "$NAME (NX Redux)"
++serial "NXREDUX0001"
++firmware_version "NX Redux RU"
++mtp_extensions "microsoft.com: 1.0; android.com: 1.0;"
++interface "MTP"
++usb_vendor_id  0x1D6B
++usb_product_id 0x0100
++usb_class 0x6
++usb_subclass 0x1
++usb_protocol 0x1
++usb_dev_version 0x3008
++usb_functionfs_mode 0x1
++usb_dev_path   "/dev/ffs-mtp/ep0"
++usb_epin_path  "/dev/ffs-mtp/ep1"
++usb_epout_path "/dev/ffs-mtp/ep2"
++usb_epint_path "/dev/ffs-mtp/ep3"
++usb_max_packet_size 0x200
++CONF
++"$HERE/umtprd" -conf /tmp/umtprd.conf &
++PID=$!
++sleep 1
++echo "$UDC" > "$G/UDC"
++
++# the screen: B ends the connection
++"$CT" pcmode
++
++# put everything back
++kill "$PID" 2>/dev/null
++sleep 1
++kill -9 "$PID" 2>/dev/null
++echo "" > "$G/UDC" 2>/dev/null
++unlink "${C:?}/ffs.mtp" 2>/dev/null
++umount /dev/ffs-mtp 2>/dev/null
++rmdir "$G/functions/ffs.mtp" 2>/dev/null
++for n in $OLD; do
++	ln -s "$G/functions/$n" "$C/$n"
++done
++[ -n "$UDC" ] && echo "$UDC" > "$G/UDC"
++sync
++# files may have changed on the computer: the launcher rebuilds its lists
++for f in emulist_cache.txt romindex_cache.txt; do
++	[ -n "$USERDATA_PATH" ] && [ -f "$USERDATA_PATH/$f" ] && unlink "$USERDATA_PATH/$f"
++done
++echo "restored:$OLD"
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Reader.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Reader.pak/launch.sh
 new file mode 100755
 index 0000000..ad7217d
@@ -23862,6 +24028,105 @@ index 0000000..1c9f867
 +cd "$(dirname "$0")"
 +export SDL_NOMOUSE=1
 +./handbook.elf > "$LOGS_PATH/handbook.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/PC Connection.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/PC Connection.pak/launch.sh
+new file mode 100755
+index 0000000..a7ec0a8
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/PC Connection.pak/launch.sh	
+@@ -0,0 +1,93 @@
++#!/bin/sh
++# PC Connection (NX Redux RU): the SD card shows up on a computer over the USB
++# cable as an MTP device, like a phone. The card stays mounted here, MTP only
++# reads and writes files through it, so nothing is unmounted or corrupted.
++# The stock gadget (adb) is set aside while connected and put back after.
++HERE="$(cd "$(dirname "$0")" && pwd)"
++CT="$HERE/../Game Check.pak/cardtools.elf"
++LOG="${LOGS_PATH:-/tmp}/pc-connection.txt"
++exec >> "$LOG" 2>&1
++echo "--- $(date)"
++
++if [ ! -x "$HERE/umtprd" ]; then
++	"$CT" pcmode-missing
++	exit 0
++fi
++
++[ -d /sys/kernel/config/usb_gadget ] || mount -t configfs none /sys/kernel/config
++G=/sys/kernel/config/usb_gadget/g1
++C=$(ls -d "$G"/configs/* 2>/dev/null | head -1)
++if [ ! -d "$G" ] || [ -z "$C" ]; then
++	echo "no gadget g1"
++	"$CT" pcmode-missing
++	exit 0
++fi
++UDC=$(cat "$G/UDC" 2>/dev/null)
++[ -z "$UDC" ] && UDC=$(ls /sys/class/udc 2>/dev/null | head -1)
++
++# set the current functions (adb) aside
++OLD=""
++for l in "$C"/*; do
++	[ -L "$l" ] && OLD="$OLD $(basename "$l")"
++done
++echo "udc=$UDC config=$C functions=$OLD"
++echo "" > "$G/UDC" 2>/dev/null
++for n in $OLD; do
++	unlink "${C:?}/${n:?}"
++done
++
++mkdir -p "$G/functions/ffs.mtp" /dev/ffs-mtp
++mount -t functionfs mtp /dev/ffs-mtp
++ln -s "$G/functions/ffs.mtp" "$C/ffs.mtp"
++
++NAME="TrimUI Brick"
++[ "$DEVICE" = "brickpro" ] && NAME="TrimUI Brick Pro"
++[ "$DEVICE" = "smartpro" ] && NAME="TrimUI Smart Pro"
++cat > /tmp/umtprd.conf <<CONF
++loop_on_disconnect 1
++storage "$SDCARD_PATH" "SD-карта" "rw"
++manufacturer "TrimUI"
++product "$NAME (NX Redux)"
++serial "NXREDUX0001"
++firmware_version "NX Redux RU"
++mtp_extensions "microsoft.com: 1.0; android.com: 1.0;"
++interface "MTP"
++usb_vendor_id  0x1D6B
++usb_product_id 0x0100
++usb_class 0x6
++usb_subclass 0x1
++usb_protocol 0x1
++usb_dev_version 0x3008
++usb_functionfs_mode 0x1
++usb_dev_path   "/dev/ffs-mtp/ep0"
++usb_epin_path  "/dev/ffs-mtp/ep1"
++usb_epout_path "/dev/ffs-mtp/ep2"
++usb_epint_path "/dev/ffs-mtp/ep3"
++usb_max_packet_size 0x200
++CONF
++"$HERE/umtprd" -conf /tmp/umtprd.conf &
++PID=$!
++sleep 1
++echo "$UDC" > "$G/UDC"
++
++# the screen: B ends the connection
++"$CT" pcmode
++
++# put everything back
++kill "$PID" 2>/dev/null
++sleep 1
++kill -9 "$PID" 2>/dev/null
++echo "" > "$G/UDC" 2>/dev/null
++unlink "${C:?}/ffs.mtp" 2>/dev/null
++umount /dev/ffs-mtp 2>/dev/null
++rmdir "$G/functions/ffs.mtp" 2>/dev/null
++for n in $OLD; do
++	ln -s "$G/functions/$n" "$C/$n"
++done
++[ -n "$UDC" ] && echo "$UDC" > "$G/UDC"
++sync
++# files may have changed on the computer: the launcher rebuilds its lists
++for f in emulist_cache.txt romindex_cache.txt; do
++	[ -n "$USERDATA_PATH" ] && [ -f "$USERDATA_PATH/$f" ] && unlink "$USERDATA_PATH/$f"
++done
++echo "restored:$OLD"
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Reader.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Reader.pak/launch.sh
 new file mode 100755
 index 0000000..ad7217d
@@ -26858,16 +27123,17 @@ index 0000000..11e1bc0
 +	rm -rf build/
 diff --git a/workspace/all/cardtools/cardtools.c b/workspace/all/cardtools/cardtools.c
 new file mode 100644
-index 0000000..f89a45a
+index 0000000..940cbe5
 --- /dev/null
 +++ b/workspace/all/cardtools/cardtools.c
-@@ -0,0 +1,856 @@
+@@ -0,0 +1,923 @@
 +// Card tools (NX Redux RU), one binary for three Apps entries:
 +//   cardtools.elf check  - BIOS and game check
 +//   cardtools.elf clean  - card cleanup
 +//   cardtools.elf pick   - "What to play?": a random game, A starts it
 +//   cardtools.elf runames <pak dir> - Russian game titles: run apply.sh, show the result
 +//   cardtools.elf guides - cheat sheets: which games have none, a request file for an AI
++//   cardtools.elf pcmode - the screen while the card is open on a computer (MTP)
 +//   cardtools.elf tidy   - folder tidy: games from untagged and duplicate Roms folders
 +//                          into the folder the launcher shows
 +#include <dirent.h>
@@ -27685,6 +27951,68 @@ index 0000000..f89a45a
 +	TTF_CloseFont(body);
 +}
 +
++// ---- PC Connection: the screen while the card is open on a computer ---------
++// The pak's launch.sh sets up MTP around this; B (or A) ends the connection.
++static void mode_pcmode(bool missing) {
++	const char* title = L("PC Connection", "Подключение к ПК");
++	PWR_disableAutosleep();
++	PWR_disableSleep();
++	int W = screen->w, H = screen->h;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 40 / 768);
++	TTF_Font* body = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 22 / 768);
++	SDL_Surface* logo = IMG_Load(RES_PATH "/logo_search.png");
++	if (!big || !body)
++		return;
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_B) || PAD_justPressed(BTN_A))
++			break;
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, title);
++			int y = H * 110 / 768;
++			if (logo && !missing) {
++				SDL_BlitSurface(logo, NULL, screen, &(SDL_Rect){(W - logo->w) / 2, y, 0, 0});
++				y += logo->h + H / 40;
++			}
++			const char* head = missing ? L("Not available in this build", "В этой сборке недоступно")
++									   : L("The card is open on the computer", "Карта открыта на компьютере");
++			SDL_Surface* t = GFX_renderText(big, head, COLOR_WHITE);
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, y, 0, 0});
++				y += t->h + H / 30;
++				SDL_FreeSurface(t);
++			}
++			const char* msg =
++				missing ? L("The MTP program did not build into this firmware. Use File Transfer or a card reader for now.",
++							"Программа MTP не собралась в эту прошивку. Пока используйте «Передачу файлов» или картридер.")
++						: L("Connect the console to the computer with a USB cable. The card appears in Explorer as a device "
++							"(like a phone): open it and copy files. When you are done, press B here: the game lists update.",
++							"Подключите приставку к компьютеру кабелем USB. Карта появится в Проводнике как устройство, "
++							"как телефон: откройте её и копируйте файлы. Когда закончите, нажмите B: списки игр обновятся.");
++			t = GFX_renderTextWrapped(body, msg, (SDL_Color){0xC8, 0xC8, 0xD0, 255}, (uint32_t)(W - W / 8));
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, y, 0, 0});
++				SDL_FreeSurface(t);
++			}
++			UI_renderButtonHintBar(screen, (char*[]){"B", missing ? "BACK" : "DISCONNECT", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	if (logo)
++		SDL_FreeSurface(logo);
++	TTF_CloseFont(big);
++	TTF_CloseFont(body);
++	PWR_enableSleep();
++	PWR_enableAutosleep();
++}
++
 +int main(int argc, char* argv[]) {
 +	const char* mode = argc > 1 ? argv[1] : "check";
 +	root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
@@ -27707,6 +28035,10 @@ index 0000000..f89a45a
 +		mode_tidy();
 +	else if (!strcmp(mode, "guides"))
 +		mode_guides();
++	else if (!strcmp(mode, "pcmode"))
++		mode_pcmode(false);
++	else if (!strcmp(mode, "pcmode-missing"))
++		mode_pcmode(true);
 +	else if (!strcmp(mode, "runames") && argc > 2)
 +		mode_runames(argv[2]);
 +	else
@@ -29183,7 +29515,7 @@ index e5913f0..4ea7e9f 100644
           $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
           ../../$(PLATFORM)/platform/platform.c
 diff --git a/workspace/all/cheatdb/cheatdb.c b/workspace/all/cheatdb/cheatdb.c
-index a28ea08..fedc616 100644
+index a28ea08..5246816 100644
 --- a/workspace/all/cheatdb/cheatdb.c
 +++ b/workspace/all/cheatdb/cheatdb.c
 @@ -10,6 +10,7 @@
@@ -29194,7 +29526,7 @@ index a28ea08..fedc616 100644
  #include "ui_buttonhintbar.h"
  #include "ui_confirmdialog.h"
  #include "ui_downloadprogress.h"
-@@ -144,10 +145,84 @@ static void do_remove(void) {
+@@ -144,10 +145,85 @@ static void do_remove(void) {
  	UI_showMessage(screen, "Cheat database removed", 2000);
  }
  
@@ -29225,8 +29557,8 @@ index a28ea08..fedc616 100644
 +	const char* sd = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : "/mnt/SDCARD";
 +	char roms[600];
 +	snprintf(roms, sizeof(roms), "%s/Roms", sd);
-+	if (CheatdbMine_run(&P, roms, mine_progress, NULL, &r) != 0) {
-+		UI_showMessage(screen, "Could not reach GitHub (check WiFi)", 3000);
++	if (CheatdbMine_run(&P, roms, mine_progress, NULL, &r) != 0 || (r.games == 0 && r.failed_consoles > 0)) {
++		UI_showMessage(screen, "GitHub did not answer. Check Wi-Fi or try again in an hour: GitHub allows only 60 requests an hour.", 4500);
 +		return;
 +	}
 +	int W = screen->w, H = screen->h;
@@ -29251,12 +29583,13 @@ index a28ea08..fedc616 100644
 +			int cw = (W - pad * 2 - gap) / 2, ch = H * 150 / 768;
 +			SDL_Color green = {0x5B, 0xD6, 0x8A, 255}, white = {0xF2, 0xF2, 0xF2, 255}, amber = {0xF2, 0xB8, 0x4B, 255};
 +			result_card(big, small, pad, top, cw, ch, r.added, "cheats added now", green);
-+			result_card(big, small, pad + cw + gap, top, cw, ch, r.games, "games on the card", white);
++			result_card(big, small, pad + cw + gap, top, cw, ch, r.games, "games checked", white);
 +			result_card(big, small, pad, top + ch + gap, cw, ch, r.added + r.already, "games with cheats", white);
 +			result_card(big, small, pad + cw + gap, top + ch + gap, cw, ch, r.missing, "no cheats in the database",
 +						r.missing ? amber : white);
-+			const char* msg = r.missing ? "Games without cheats are listed in Отчёты/Без читов.txt. In a game: MENU > Options > Cheats."
-+										: "In a game: MENU > Options > Cheats.";
++			const char* msg = r.failed_consoles ? "Some consoles were not checked: GitHub did not answer. Run it again later; what is downloaded stays."
++							  : r.missing		? "Games without cheats are listed in Отчёты/Без читов.txt. In a game: MENU > Options > Cheats."
++												: "In a game: MENU > Options > Cheats.";
 +			SDL_Surface* t = GFX_renderTextWrapped(small, msg, (SDL_Color){0xC8, 0xC8, 0xD0, 255}, (uint32_t)(W - pad * 2));
 +			if (t) {
 +				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, top + ch * 2 + gap * 2 + H / 40, 0, 0});
@@ -29282,7 +29615,7 @@ index a28ea08..fedc616 100644
  	bool dirty = true;
  	IndicatorType ind = INDICATOR_NONE;
  	while (1) {
-@@ -157,14 +232,16 @@ static bool empty_screen(void) {
+@@ -157,14 +233,16 @@ static bool empty_screen(void) {
  		if (UI_statusBarChanged())
  			dirty = true;
  		if (PAD_justPressed(BTN_A))
@@ -29303,7 +29636,7 @@ index a28ea08..fedc616 100644
  			GFX_flip(screen);
  			dirty = false;
  		} else
-@@ -176,8 +253,8 @@ static bool empty_screen(void) {
+@@ -176,8 +254,8 @@ static bool empty_screen(void) {
  // A small action list; the status summary is drawn in the menu bar subtitle
  // area via the list title. Returns when the user backs out (B).
  static void status_screen(void) {
@@ -29314,7 +29647,7 @@ index a28ea08..fedc616 100644
  	bool dirty = true;
  	IndicatorType ind = INDICATOR_NONE;
  	while (1) {
-@@ -192,6 +269,8 @@ static void status_screen(void) {
+@@ -192,6 +270,8 @@ static void status_screen(void) {
  			return;
  		else if (PAD_justPressed(BTN_A)) {
  			if (selected == 0)
@@ -29323,7 +29656,7 @@ index a28ea08..fedc616 100644
  				do_update();
  			else
  				do_remove();
-@@ -236,9 +315,14 @@ int main(int argc, char* argv[]) {
+@@ -236,9 +316,14 @@ int main(int argc, char* argv[]) {
  	// Top-level: empty state until installed, then the status screen.
  	while (1) {
  		if (!Cheatdb_installed(&P)) {
@@ -29343,10 +29676,10 @@ index a28ea08..fedc616 100644
  			}
 diff --git a/workspace/all/cheatdb/cheatdb_mine.c b/workspace/all/cheatdb/cheatdb_mine.c
 new file mode 100644
-index 0000000..924aa45
+index 0000000..30360fa
 --- /dev/null
 +++ b/workspace/all/cheatdb/cheatdb_mine.c
-@@ -0,0 +1,346 @@
+@@ -0,0 +1,441 @@
 +#define _GNU_SOURCE
 +// "Cheats for my games" (NX Redux RU): instead of the whole 256 MB cheats.zip,
 +// look at the games on the card and fetch only their .cht files from the
@@ -29367,6 +29700,7 @@ index 0000000..924aa45
 +#include <strings.h>
 +#include <sys/stat.h>
 +#include <time.h>
++#include <unistd.h>
 +
 +#include "cjson/cJSON.h"
 +#include "defines.h"
@@ -29447,12 +29781,83 @@ index 0000000..924aa45
 +	free(l->keys);
 +	memset(l, 0, sizeof(*l));
 +}
++// NX Redux RU: GitHub's API allows 60 requests an hour per address and can be
++// slow over Wi-Fi, so every request is tried 3 times and each console's file
++// list is kept on the card (Cheats/.index/<folder>.txt) for a week. With a
++// fresh list no request is made at all; with an old one it is the fallback.
++#define INDEX_MAX_AGE (7 * 24 * 3600)
++static int fetch_retry(const char* url, int max, uint8_t** buf) {
++	for (int t = 0; t < 3; t++) {
++		int n = wget_fetch_alloc(url, max, buf);
++		if (n > 0 && *buf)
++			return n;
++		free(*buf);
++		*buf = NULL;
++		sleep(2 + t * 2);
++	}
++	return -1;
++}
++static char index_dir[700];
++static void index_path(const char* folder, char* out, size_t sz) {
++	snprintf(out, sz, "%s/%s.txt", index_dir, folder);
++}
++static void listing_add(Listing* l, const char* name, int* cap) {
++	char k[256];
++	norm(name, k, sizeof(k));
++	if (!k[0])
++		return;
++	if (l->n >= *cap) {
++		*cap = *cap ? *cap * 2 : 256;
++		l->names = realloc(l->names, sizeof(char*) * (size_t)*cap);
++		l->keys = realloc(l->keys, sizeof(char*) * (size_t)*cap);
++	}
++	l->names[l->n] = strdup(name);
++	l->keys[l->n] = strdup(k);
++	l->n++;
++}
++// 1 = loaded and fresh, 2 = loaded but older than a week, 0 = none
++static int load_index(const char* folder, Listing* l) {
++	memset(l, 0, sizeof(*l));
++	char path[900];
++	index_path(folder, path, sizeof(path));
++	struct stat st;
++	if (stat(path, &st) != 0)
++		return 0;
++	FILE* f = fopen(path, "r");
++	if (!f)
++		return 0;
++	char line[512];
++	int cap = 0;
++	while (fgets(line, sizeof(line), f)) {
++		line[strcspn(line, "\r\n")] = 0;
++		if (line[0])
++			listing_add(l, line, &cap);
++	}
++	fclose(f);
++	if (!l->n)
++		return 0;
++	return (time(NULL) - st.st_mtime) < INDEX_MAX_AGE ? 1 : 2;
++}
++static void save_index(const char* folder, const Listing* l) {
++	char path[900], tmp[910];
++	index_path(folder, path, sizeof(path));
++	snprintf(tmp, sizeof(tmp), "%s.tmp", path);
++	mkdir(index_dir, 0755);
++	FILE* f = fopen(tmp, "w");
++	if (!f)
++		return;
++	for (int i = 0; i < l->n; i++)
++		fprintf(f, "%s\n", l->names[i]);
++	fclose(f);
++	rename(tmp, path);
++}
++
 +static bool fetch_listing(const char* sha, Listing* l) {
 +	memset(l, 0, sizeof(*l));
 +	char url[256];
 +	snprintf(url, sizeof(url), "%s%s", API_TREE, sha);
 +	uint8_t* buf = NULL;
-+	int n = wget_fetch_alloc(url, 16 * 1024 * 1024, &buf);
++	int n = fetch_retry(url, 16 * 1024 * 1024, &buf);
 +	if (n <= 0 || !buf)
 +		return false;
 +	cJSON* root = cJSON_ParseWithLength((const char*)buf, (size_t)n);
@@ -29529,19 +29934,9 @@ index 0000000..924aa45
 +	memset(r, 0, sizeof(*r));
 +	if (cb)
 +		cb("Looking at cheat lists on GitHub…", -1, ud);
-+	uint8_t* buf = NULL;
-+	int n = wget_fetch_alloc(API_CHT, 1024 * 1024, &buf);
-+	if (n <= 0 || !buf) {
-+		snprintf(r->error, sizeof(r->error), "%s", "github");
-+		return -1;
-+	}
-+	cJSON* top = cJSON_ParseWithLength((const char*)buf, (size_t)n);
-+	free(buf);
-+	if (!cJSON_IsArray(top)) {
-+		cJSON_Delete(top);
-+		snprintf(r->error, sizeof(r->error), "%s", "github");
-+		return -1;
-+	}
++	snprintf(index_dir, sizeof(index_dir), "%s/.index", p->cheats_dir);
++	cJSON* top = NULL; // GitHub's folder list, fetched only when a console needs it
++	bool top_tried = false;
 +
 +	char missing_path[700];
 +	// NX Redux RU: every report goes to one folder on the card
@@ -29610,18 +30005,50 @@ index 0000000..924aa45
 +		snprintf(status, sizeof(status), "%s (%d/%d)", consoles[ci], ci + 1, nc);
 +		if (cb)
 +			cb(status, ci * 100 / nc, ud);
-+		// the repo folder's listing (its tree id from the top listing)
-+		const char* sha = NULL;
-+		for (int i = 0; i < cJSON_GetArraySize(top); i++) {
++		// the repo folder's listing: the card's copy if fresh, else GitHub (its
++		// tree id from the top listing), else the card's old copy
++		Listing l;
++		int cached = load_index(folder, &l);
++		bool have = cached == 1;
++		if (!have) {
++			if (!top_tried) {
++				top_tried = true;
++				uint8_t* buf = NULL;
++				int n = fetch_retry(API_CHT, 1024 * 1024, &buf);
++				if (n > 0 && buf) {
++					top = cJSON_ParseWithLength((const char*)buf, (size_t)n);
++					if (!cJSON_IsArray(top)) {
++						cJSON_Delete(top);
++						top = NULL;
++					}
++				}
++				free(buf);
++			}
++			const char* sha = NULL;
++			for (int i = 0; top && i < cJSON_GetArraySize(top); i++) {
 +			cJSON* it = cJSON_GetArrayItem(top, i);
 +			cJSON* nm = cJSON_GetObjectItem(it, "name");
 +			cJSON* sh = cJSON_GetObjectItem(it, "sha");
-+			if (cJSON_IsString(nm) && cJSON_IsString(sh) && !strcmp(nm->valuestring, folder))
-+				sha = sh->valuestring;
++				if (cJSON_IsString(nm) && cJSON_IsString(sh) && !strcmp(nm->valuestring, folder))
++					sha = sh->valuestring;
++			}
++			Listing fresh;
++			memset(&fresh, 0, sizeof(fresh));
++			if (sha && fetch_listing(sha, &fresh) && fresh.n) {
++				listing_free(&l);
++				l = fresh;
++				save_index(folder, &l);
++				have = true;
++			} else {
++				listing_free(&fresh);
++				if (cached == 2)
++					have = true; // an old list still finds most games
++			}
 +		}
-+		Listing l;
-+		if (!sha || !fetch_listing(sha, &l)) {
++		if (!have) {
++			listing_free(&l);
 +			r->failed_consoles++;
++			r->unchecked += ng;
 +			for (int g = 0; g < ng; g++)
 +				free(games[g]);
 +			free(games);
@@ -29663,7 +30090,8 @@ index 0000000..924aa45
 +				snprintf(det, sizeof(det), "%s (%d/%d) — %s", consoles[ci], ci + 1, nc, hit);
 +				cb(det, (ci * 100 + g * 100 / ng) / nc, ud);
 +			}
-+			if (wget_download_file(url, dest, NULL, NULL, NULL, NULL) > 0) {
++			if (wget_download_file(url, dest, NULL, NULL, NULL, NULL) > 0 ||
++				(sleep(1), wget_download_file(url, dest, NULL, NULL, NULL, NULL) > 0)) {
 +				r->added++;
 +				if (man)
 +					fprintf(man, "%s\n", dest);
@@ -29695,10 +30123,10 @@ index 0000000..924aa45
 +}
 diff --git a/workspace/all/cheatdb/cheatdb_mine.h b/workspace/all/cheatdb/cheatdb_mine.h
 new file mode 100644
-index 0000000..83b170a
+index 0000000..d030182
 --- /dev/null
 +++ b/workspace/all/cheatdb/cheatdb_mine.h
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,20 @@
 +#pragma once
 +// "Cheats for my games" (NX Redux RU): fetch only the .cht files of the games on
 +// the card from libretro-database on GitHub; list the rest in Отчёты/Без читов.txt.
@@ -29710,6 +30138,7 @@ index 0000000..83b170a
 +	int already;		 // already had their cheat file
 +	int missing;		 // no cheats in the database (listed in Отчёты/Без читов.txt)
 +	int failed_consoles; // consoles whose list could not be fetched
++	int unchecked;		 // their games (not counted above)
 +	char error[64];		 // "github" when GitHub could not be reached at all
 +} CheatdbMineResult;
 +
@@ -30492,10 +30921,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..341b104
+index 0000000..e856807
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1639 @@
+@@ -0,0 +1,1645 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -30779,6 +31208,7 @@ index 0000000..341b104
 +	{"DELETE", "УДАЛИТЬ"},
 +	{"DETAILS", "ПОДРОБНЕЕ"},
 +	{"DIM", "ПРИГЛУШИТЬ"},
++	{"DISCONNECT", "ОТКЛЮЧИТЬ"},
 +	{"DOWNLOAD", "СКАЧАТЬ"},
 +	{"DOWNLOAD ALL", "СКАЧАТЬ ВСЁ"},
 +	{"Daily request limit", "Дневной лимит запросов"},
@@ -30998,6 +31428,7 @@ index 0000000..341b104
 +	{"Germany", "Германия"},
 +	{"Get ready...", "Приготовьтесь..."},
 +	{"Getting IP address...", "Получение IP-адреса..."},
++	{"GitHub did not answer. Check Wi-Fi or try again in an hour: GitHub allows only 60 requests an hour.", "GitHub не ответил. Проверьте Wi-Fi или попробуйте через час: GitHub пускает не больше 60 запросов в час."},
 +	{"Greece", "Греция"},
 +	{"Grid", "Сетка"},
 +	{"Grid selection ring", "Рамка выбора в сетке"},
@@ -31336,6 +31767,7 @@ index 0000000..341b104
 +	{"Output device and sample-rate policy", "Устройство вывода и частота"},
 +	{"Over- or underclock the CPU to prioritize\npure performance or power savings.", "Разгон или замедление процессора:\nскорость или экономия заряда."},
 +	{"Overlay", "Рамка"},
++	{"PC Connection", "Подключение к ПК"},
 +	{"PINs did not match. Try again.", "PIN-коды не совпали. Попробуйте ещё раз."},
 +	{"PLAY", "ИГРАТЬ"},
 +	{"POWER", "ПИТАНИЕ"},
@@ -31705,6 +32137,7 @@ index 0000000..341b104
 +	{"Simplified menu for children", "Упрощённое меню для детей"},
 +	{"Socket creation failed", "Не удалось создать сокет"},
 +	{"Soft Limiter", "Мягкий лимитер"},
++	{"Some consoles were not checked: GitHub did not answer. Run it again later; what is downloaded stays.", "Часть консолей не проверена: GitHub не ответил. Запустите ещё раз позже, скачанное сохранится."},
 +	{"Space", "Пробел"},
 +	{"Spain", "Испания"},
 +	{"Speaker", "Динамик"},
@@ -31794,6 +32227,7 @@ index 0000000..341b104
 +	{"These are default stations", "Это станции по умолчанию"},
 +	{"Third-party licenses are in .system/licenses", "Лицензии сторонних компонентов: .system/licenses"},
 +	{"This category has no options.", "В этом разделе нет параметров."},
++	{"This channel does not work. Remove it from the list\?", "Канал не работает. Убрать его из списка\?"},
 +	{"This core has no options that\ncan be changed while running.", "У этого ядра нет параметров,\nкоторые можно менять во время игры."},
 +	{"This game has no achievements yet", "У этой игры пока нет достижений"},
 +	{"This month", "В этом месяце"},
@@ -31970,6 +32404,7 @@ index 0000000..341b104
 +	{"false", "нет"},
 +	{"file", "файл"},
 +	{"files", "файлов"},
++	{"games checked", "игр проверено"},
 +	{"games on the card", "игр на карте"},
 +	{"games with cheats", "игр с читами"},
 +	{"image", "картинка"},
@@ -34920,10 +35355,10 @@ index 0000000..69f8226
 +}
 diff --git a/workspace/all/handbook/hb_text.c b/workspace/all/handbook/hb_text.c
 new file mode 100644
-index 0000000..cfe3709
+index 0000000..916796c
 --- /dev/null
 +++ b/workspace/all/handbook/hb_text.c
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,250 @@
 +// Texts of the Handbook (NX Redux RU). Markup, one line each:
 +//   "# Heading"   a heading inside the page
 +//   "- text"      a bullet
@@ -34984,7 +35419,7 @@ index 0000000..cfe3709
 +	"- Выход.\n"
 +	"\n"
 +	"# Читы для своих игр\n"
-+	"Приложения → База читов → A «Мои игры»: скачает читы только для игр на вашей карте (с GitHub, быстро). Игры без читов окажутся в файле Отчёты/Без читов.txt.\n"
++	"Приложения → База читов → A «Мои игры»: скачает читы только для игр на вашей карте (с GitHub, быстро). Игры без читов окажутся в файле Отчёты/Без читов.txt. Списки читов хранятся на карте неделю, так что повторный запуск почти не ходит в интернет. Если GitHub не ответил (он пускает 60 запросов в час), запустите ещё раз позже.\n"
 +	"\n"
 +	"# Шпаргалки\n"
 +	"Приложения → Шпаргалки: покажет, для каких игр шпаргалок нет, и создаст файл Отчёты/Шпаргалки для ИИ.txt с готовой просьбой. Отдайте этот файл целиком ИИ-чату (Claude, ChatGPT, Gemini) — он напишет шпаргалки, а вы положите их в Guides по путям из списка.\n"
@@ -35016,6 +35451,9 @@ index 0000000..cfe3709
 +	"- Остальные автоматы → Roms/Arcade (FBN) или Roms/Arcade MAME (MAME)\n"
 +	"Первые четыре и Arcade (FBN) работают на эмуляторе FinalBurn Neo — ему нужны архивы из свежих наборов FBNeo. MAME — это MAME 2003-Plus, ему нужны наборы MAME 0.78. Архив из чужого набора может не запуститься.\n"
 +	"Если FinalBurn Neo пишет «romset is missing files» или «Romset is unknown», значит, архив из другого набора. Чаще всего это наборы для MAME 2003: перенесите такие игры в Roms/Arcade MAME (MAME) — там они запустятся.\n"
++	"\n"
++	"# Через кабель USB\n"
++	"Приложения → Подключение к ПК, затем подключите приставку к компьютеру. Карта откроется в Проводнике как устройство, как телефон. Закончили — нажмите B, списки игр обновятся.\n"
 +	"\n"
 +	"# Как закинуть без компьютера\n"
 +	"Приложения → Передача файлов: наведите камеру телефона на QR-код и отправляйте файлы прямо из браузера. Или через LocalSend — игры сами разложатся по папкам.\n"
@@ -35226,18 +35664,79 @@ index 26b8d8f..5a6621e 100644
  
  CC = $(CROSS_COMPILE)gcc
 diff --git a/workspace/all/mediaplayer/module_iptv.c b/workspace/all/mediaplayer/module_iptv.c
-index d4a4645..f3c3a3c 100644
+index d4a4645..762cf19 100644
 --- a/workspace/all/mediaplayer/module_iptv.c
 +++ b/workspace/all/mediaplayer/module_iptv.c
-@@ -482,7 +482,7 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+@@ -54,6 +54,18 @@ static int confirm_action_type = 0; // 0 = delete from main list, 1 = remove fro
+ static int confirm_target_index = -1;
+ static char confirm_channel_name[IPTV_MAX_NAME] = "";
+ static char confirm_channel_url[IPTV_MAX_URL] = "";
++// NX Redux RU: a channel that fails asks to be removed with this title instead
++static const char* confirm_title = "Remove Channel?";
++
++// NX Redux RU: a channel that did not play offers to leave the list at once
++static void offer_remove_dead(int index, const char* name) {
++	strncpy(confirm_channel_name, name, IPTV_MAX_NAME - 1);
++	confirm_channel_name[IPTV_MAX_NAME - 1] = '\0';
++	confirm_target_index = index;
++	confirm_action_type = 0;
++	confirm_title = "This channel does not work. Remove it from the list?";
++	show_confirm = true;
++}
+ 
+ // Sorted channel index mapping for alphabetical display. Allocated per
+ // country by build_sorted_channel_indices (some countries carry well over
+@@ -222,7 +234,7 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+ 				continue;
+ 			}
+ 			// Render confirmation dialog (covers entire screen)
+-			UI_renderConfirmDialog(screen, "Remove Channel?", confirm_channel_name);
++			UI_renderConfirmDialog(screen, confirm_title, confirm_channel_name);
+ 			GFX_flip(screen);
+ 			GFX_sync();
+ 			continue;
+@@ -383,6 +395,7 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+ 					strncpy(confirm_channel_url, channel->url, IPTV_MAX_URL - 1);
+ 					confirm_channel_url[IPTV_MAX_URL - 1] = '\0';
+ 					confirm_action_type = 1;
++					confirm_title = "Remove Channel?";
+ 					show_confirm = true;
+ 					dirty = 1;
+ 				} else {
+@@ -452,6 +465,7 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+ 					confirm_channel_name[IPTV_MAX_NAME - 1] = '\0';
+ 					confirm_target_index = v->selected;
+ 					confirm_action_type = 0;
++					confirm_title = "Remove Channel?";
+ 					show_confirm = true;
+ 				}
+ 				break;
+@@ -481,10 +495,8 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+ 				// Fast reachability probe: a dead/geo-blocked stream fails here
  				// in a few seconds without a long black-screen hang.
  				if (!Stream_probeReachable(ch->url)) {
- 					snprintf(user_toast_message, sizeof(user_toast_message),
+-					snprintf(user_toast_message, sizeof(user_toast_message),
 -							 "Unavailable - offline or geo-blocked");
-+							 "Channel unavailable - the source is gone");
- 					user_toast_time = SDL_GetTicks();
+-					user_toast_time = SDL_GetTicks();
  					GFX_clearLayers(LAYER_SCROLLTEXT);
++					offer_remove_dead(act.index, ch->name);
  					dirty = 1;
+ 					break;
+ 				}
+@@ -514,11 +526,8 @@ ModuleExitReason IPTVModule_run(SDL_Surface* screen) {
+ 				// (bad codec/data, token-gated segments, mid-stream drop). ffplay
+ 				// exits 0 even on a fatal open error, so trust FfplayEngine_lastFailed
+ 				// over the exit code.
+-				if (FfplayEngine_lastFailed() || (rc != 0 && rc != FFPLAY_EXIT_AUDIO_CHANGED)) {
+-					snprintf(user_toast_message, sizeof(user_toast_message),
+-							 "Couldn't play this channel");
+-					user_toast_time = SDL_GetTicks();
+-				}
++				if (FfplayEngine_lastFailed() || (rc != 0 && rc != FFPLAY_EXIT_AUDIO_CHANGED))
++					offer_remove_dead(act.index, ch->name);
+ 
+ 				Icons_init();
+ 				GFX_clearLayers(LAYER_SCROLLTEXT);
 diff --git a/workspace/all/minarch/Makefile b/workspace/all/minarch/Makefile
 index 717897d..56ca84f 100644
 --- a/workspace/all/minarch/Makefile
@@ -37058,7 +37557,7 @@ index dad976c..2aa4602 100644
  
  	// Now safe to free surfaces after GPU threads are stopped
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..55a52cf 100644
+index 3eed737..8a81f2f 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -37142,7 +37641,7 @@ index 3eed737..55a52cf 100644
  	int pad = NX_DPF(TOOL_PAD_DP * s);
  	int icon_px = t->carousel ? (int)(r.h * CAROUSEL_TOOL_ICON_SHARE + 0.5f) : NX_DPF(TOOL_ICON_DP * s);
  	// the icon by what it shows: its pixels one height on every tile (Tiles_toolIconSized), a wide one capped and centred
-@@ -1119,12 +1167,35 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1167,36 @@ const char* Tiles_toolIcon(const char* pak_name) {
  		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
@@ -37153,6 +37652,7 @@ index 3eed737..55a52cf 100644
 +		{"Folder Tidy", "menu_icon_tidy.png"},
 +		{"Handbook", "menu_icon_handbook.png"},
 +		{"Cheat Sheets", "menu_icon_sheets.png"},
++		{"PC Connection", "menu_icon_pc.png"},
 +		{"Themes", "menu_icon_themes.png"},
 +		{"Clock", "menu_icon_clock.png"},
 +		{"Reader", "menu_icon_reader.png"},
@@ -41862,10 +42362,28 @@ index 0000000..5b22183
 +	return 0;
 +}
 diff --git a/workspace/tg5040/Makefile b/workspace/tg5040/Makefile
-index 0863523..9650d2b 100644
+index 0863523..ca6ca30 100644
 --- a/workspace/tg5040/Makefile
 +++ b/workspace/tg5040/Makefile
-@@ -38,6 +38,7 @@ clean:
+@@ -14,6 +14,7 @@ REQUIRES_EVTEST=other/evtest
+ REQUIRES_JSTEST=other/jstest
+ REQUIRES_UNZIP60=other/unzip60
+ REQUIRES_FILEMGR=other/NextCommander
++REQUIRES_UMTPRD=other/umtprd
+ REQUIRES_SDL2_DRASTIC=other/sdl2-drastic
+ 
+ # Pinned upstream commits — update these when upgrading to a new version
+@@ -24,6 +25,9 @@ all: readmes
+ 
+ early: $(REQUIRES_EVTEST) $(REQUIRES_JSTEST) $(REQUIRES_UNZIP60) $(REQUIRES_FILEMGR)
+ 	mkdir -p other
++	# NX Redux RU: MTP responder for "PC Connection" (optional: the pak hides itself without it)
++	-[ -d $(REQUIRES_UMTPRD) ] || git clone --depth 1 https://github.com/viveris/uMTP-Responder.git $(REQUIRES_UMTPRD)
++	-cd $(REQUIRES_UMTPRD) && make CC=$(CROSS_COMPILE)gcc
+ 	cd $(REQUIRES_FILEMGR) && make -j
+ 	cd $(REQUIRES_EVTEST) && $(CROSS_COMPILE)gcc -o evtest evtest.c
+ 	cd $(REQUIRES_JSTEST) && $(CROSS_COMPILE)gcc -o jstest jstest.c
+@@ -38,6 +42,7 @@ clean:
  $(REQUIRES_FILEMGR):
  	git clone --depth 1 https://github.com/LoveRetro/NextCommander.git $(REQUIRES_FILEMGR)
  	cd $(REQUIRES_FILEMGR) && git apply ../../../all/other/NextCommander.patch
@@ -41909,11 +42427,39 @@ index 5784427..6e69961 100755
  mednafen_pce_fast_REPO = https://github.com/libretro/beetle-pce-fast-libretro
  mednafen_pce_fast_HASH = 52675734da114a19b3705f03906b1455f3d76644
  
+diff --git a/workspace/tg5040/platform/Makefile.copy b/workspace/tg5040/platform/Makefile.copy
+index e67ac5d..fedc9c7 100644
+--- a/workspace/tg5040/platform/Makefile.copy
++++ b/workspace/tg5040/platform/Makefile.copy
+@@ -14,4 +14,5 @@ $(PLATFORM):
+ 
+ 	# extras
+ 	cp ./workspace/$@/other/NextCommander/output/NextCommander ./build/SYSTEM/$@/paks/Tools/Files.pak/
++	-[ -f ./workspace/$@/other/umtprd/umtprd ] && cp ./workspace/$@/other/umtprd/umtprd ./build/SYSTEM/$@/paks/Tools/PC\ Connection.pak/ && cp ./workspace/$@/other/umtprd/LICENSE ./build/SYSTEM/$@/licenses/umtprd.txt
+ 	cp -r ./workspace/$@/other/NextCommander/res ./build/SYSTEM/$@/paks/Tools/Files.pak/
 diff --git a/workspace/tg5050/Makefile b/workspace/tg5050/Makefile
-index d6ef4c9..ba4d08c 100644
+index d6ef4c9..7b14dcf 100644
 --- a/workspace/tg5050/Makefile
 +++ b/workspace/tg5050/Makefile
-@@ -38,6 +38,7 @@ clean:
+@@ -14,6 +14,7 @@ REQUIRES_EVTEST=other/evtest
+ REQUIRES_JSTEST=other/jstest
+ REQUIRES_UNZIP60=other/unzip60
+ REQUIRES_FILEMGR=other/NextCommander
++REQUIRES_UMTPRD=other/umtprd
+ REQUIRES_SDL2_DRASTIC=other/sdl2-drastic
+ 
+ # Pinned upstream commits — update these when upgrading to a new version
+@@ -24,6 +25,9 @@ all: readmes
+ 
+ early: $(REQUIRES_EVTEST) $(REQUIRES_JSTEST) $(REQUIRES_UNZIP60) $(REQUIRES_FILEMGR)
+ 	mkdir -p other
++	# NX Redux RU: MTP responder for "PC Connection" (optional: the pak hides itself without it)
++	-[ -d $(REQUIRES_UMTPRD) ] || git clone --depth 1 https://github.com/viveris/uMTP-Responder.git $(REQUIRES_UMTPRD)
++	-cd $(REQUIRES_UMTPRD) && make CC=$(CROSS_COMPILE)gcc
+ 	cd $(REQUIRES_FILEMGR) && make -j
+ 	cd $(REQUIRES_EVTEST) && $(CROSS_COMPILE)gcc -o evtest evtest.c
+ 	cd $(REQUIRES_JSTEST) && $(CROSS_COMPILE)gcc -o jstest jstest.c
+@@ -38,6 +42,7 @@ clean:
  $(REQUIRES_FILEMGR):
  	git clone --depth 1 https://github.com/LoveRetro/NextCommander.git $(REQUIRES_FILEMGR)
  	cd $(REQUIRES_FILEMGR) && git apply ../../../all/other/NextCommander.patch
@@ -41957,3 +42503,13 @@ index dd74fd6..3196a0a 100755
  mednafen_pce_fast_REPO = https://github.com/libretro/beetle-pce-fast-libretro
  mednafen_pce_fast_HASH = 52675734da114a19b3705f03906b1455f3d76644
  
+diff --git a/workspace/tg5050/platform/Makefile.copy b/workspace/tg5050/platform/Makefile.copy
+index 513901f..1151fe5 100644
+--- a/workspace/tg5050/platform/Makefile.copy
++++ b/workspace/tg5050/platform/Makefile.copy
+@@ -12,4 +12,5 @@ $(PLATFORM):
+ 
+ 	# extras
+ 	cp ./workspace/$@/other/NextCommander/output/NextCommander ./build/SYSTEM/$@/paks/Tools/Files.pak/
++	-[ -f ./workspace/$@/other/umtprd/umtprd ] && cp ./workspace/$@/other/umtprd/umtprd ./build/SYSTEM/$@/paks/Tools/PC\ Connection.pak/ && cp ./workspace/$@/other/umtprd/LICENSE ./build/SYSTEM/$@/licenses/umtprd.txt
+ 	cp -r ./workspace/$@/other/NextCommander/res ./build/SYSTEM/$@/paks/Tools/Files.pak/
