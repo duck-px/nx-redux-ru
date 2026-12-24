@@ -434,10 +434,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..5c64b45
+index 0000000..e0a094d
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1478 @@
+@@ -0,0 +1,1479 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1916,6 +1916,7 @@ index 0000000..5c64b45
 +Chiptune	Чиптюн
 +Find All Artwork	Найти все обложки
 +Looking for games without artwork...	Ищу игры без обложек…
++Russian Game Titles	Русские названия
 diff --git a/skeleton/BASE/Audiobooks/.keep b/skeleton/BASE/Audiobooks/.keep
 new file mode 100644
 index 0000000..e69de29
@@ -17564,16 +17565,22 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-index 833c477..5ddcfcd 100755
+index 833c477..d8d54e1 100755
 --- a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-@@ -98,6 +98,23 @@ syslogd -S
+@@ -98,6 +98,29 @@ syslogd -S
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
 +# NX Redux RU: the Russian names tool got a shorter name (ru15)
 +if [ -d "$SDCARD_PATH/Tools/Русские названия игр.pak" ] && [ ! -d "$SDCARD_PATH/Tools/Русские названия.pak" ]; then
 +	mv "$SDCARD_PATH/Tools/Русские названия игр.pak" "$SDCARD_PATH/Tools/Русские названия.pak"
++fi
++# ...and its launcher follows the firmware's (the results screen, ru17)
++RU_TOOL="$SDCARD_PATH/Tools/Русские названия.pak"
++RU_SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh"
++if [ -d "$RU_TOOL" ] && [ -f "$RU_SYS" ] && ! cmp -s "$RU_SYS" "$RU_TOOL/launch.sh"; then
++	cp -f "$RU_SYS" "$RU_TOOL/launch.sh"
 +fi
 +
 +# NX Redux RU: animated boot screen until the launcher is up (killed with the
@@ -17706,7 +17713,7 @@ index 0000000..6c184dd
 +./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..017e9b9
+index 0000000..e8c09d7
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 @@ -0,0 +1,20 @@
@@ -17726,13 +17733,13 @@ index 0000000..017e9b9
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
 +r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
-+set -- $r; n=${1:-0}; total=${2:-0}
++set -- $r; n=${1:-0}; total=${4:-${2:-0}}
 +echo "@100 Готово"
 +echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..2dd26bc
+index 0000000..c48386f
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -17740,16 +17747,16 @@ index 0000000..2dd26bc
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24d
++version=2026-12-24e
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..4f06566
+index 0000000..8c798b0
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,88 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -17811,11 +17818,12 @@ index 0000000..4f06566
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
 +	if (name == "") next
 +	if (substr(name, 1, 1) == ".") next
-+	if (have[name] == 1) next
 +	low = tolower(name)
 +	if (isdir == 0) {
-+		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat)$/) next
++		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat|bin|img|sub|ccd|wav|ogg|flac|mp3)$/) next
 +	}
++	total++
++	if (have[name] == 1) { named++; next }
 +	scanned++
 +	base = name
 +	if (isdir == 0) {
@@ -17828,15 +17836,21 @@ index 0000000..4f06566
 +	}
 +	k = norm(base)
 +	v = ru[k]
-+	if (v != "") print name "\t" v
++	if (v != "") { print name "\t" v; next }
++	# no Russian title known: listed for the author (missf, one section per console folder)
++	missed++
++	if (missf != "") {
++		if (!header) { printf("\n[%s]\n", sect) >> missf; header = 1 }
++		print base >> missf
++	}
 +}
-+END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
++END { printf("dict %d scanned %d total %d named %d missed %d\n", nd, scanned, total, named, missed) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..4d40560
+index 0000000..4d3d9ef
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,86 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -17886,6 +17900,16 @@ index 0000000..4d40560
 +EMPTY="/tmp/ru-names-nomap.txt"; echo "#" > "$EMPTY"
 +LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
 +: > "$LOG"
++# games with no Russian title yet: a list the user can send to the author
++MISS_DIR="$SD/RuNames"
++MISS="$MISS_DIR/untranslated.txt"
++mkdir -p "$MISS_DIR"
++{
++	echo "# Игры без русского названия (NX Redux · Русское издание+)"
++	echo "# Отправьте этот файл автору: github.com/duck-px/nx-redux-ru (Issues)."
++	echo "# В следующих версиях для этих игр появятся русские названия."
++	echo "# Создан: $(date '+%d.%m.%Y %H:%M' 2>/dev/null)"
++} > "$MISS"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
@@ -17895,7 +17919,7 @@ index 0000000..4d40560
 +		[ -e "$f" ] || continue
 +		f="${f%/}"; b="${f##*/}"
 +		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
-+	done | sort -u | awk -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
++	done | sort -u | awk -v missf="$MISS" -v sect="${dir##*/}" -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
 +	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
@@ -17903,36 +17927,47 @@ index 0000000..4d40560
 +	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
 +	added=$((added + $(printf '%s\n' "$new" | wc -l)))
 +done
-+scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
++sum() { sed -n "s/.* $1 \([0-9]*\).*/\1/p" "$LOG" | awk '{s+=$1} END {print s+0}'; }
++scanned=$(sum scanned)
++total=$(sum total)
++named=$(sum named)
++missed=$(sum missed)
 +bust_caches
 +sync
 +dictn=$(sed -n 's/.*dict \([0-9]*\).*/\1/p' "$LOG" | head -1)
-+echo "$added $scanned ${dictn:-0}"
++# added, looked at (no name yet), dictionary size, all games, already named, still without a title
++echo "$added $scanned ${dictn:-0} $total $named $missed"
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..deed417
+index 0000000..5c9f0a6
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,25 @@
 +#!/bin/sh
-+# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
-+# newly copied games. Existing names (including your own) are kept.
++# Tools/Русские названия.pak - re-scans Roms and adds Russian titles for newly
++# copied games. Existing names (including your own) are kept. The result shows
++# on its own screen (B closes); games still without a title are listed in
++# RuNames/untranslated.txt for the author.
 +cd "$(dirname "$0")"
 +exec >"$LOGS_PATH/ru-names.txt" 2>&1
-+SHOW="show2.elf"
-+command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
-+[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++export SDL_NOMOUSE=1
 +# Always run the copy shipped with the firmware, so firmware updates fix the tool
 +# without a reinstall; fall back to the copy next to this script.
 +SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak"
-+[ -f "$SYS/apply.sh" ] || SYS="."
-+r=$(sh "$SYS/apply.sh" apply)
-+set -- $r; n=${1:-0}; total=${2:-0}; dictn=${3:-0}
-+killall -9 show2.elf >/dev/null 2>&1
-+if [ -n "$SHOW" ]; then
-+	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Проверено игр: $total, в словаре: $dictn" --timeout=3
++[ -f "$SYS/apply.sh" ] || SYS="$(pwd)"
++CT="$SDCARD_PATH/.system/paks/Tools/Game Check.pak/cardtools.elf"
++if [ -x "$CT" ]; then
++	cd "$(dirname "$CT")" && exec ./cardtools.elf runames "$SYS"
 +fi
++# older firmware: the plain message
++SHOW="show2.elf"
++command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
++[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++r=$(sh "$SYS/apply.sh" apply)
++set -- $r; n=${1:-0}; dictn=${3:-0}; total=${4:-$2}
++killall -9 show2.elf >/dev/null 2>&1
++[ -n "$SHOW" ] && "$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
++	--hint="Игр: $total, в словаре: $dictn" --timeout=8
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
 index 0000000..e2f000a
@@ -20678,16 +20713,22 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-index 29b3b21..fbf781b 100755
+index 29b3b21..c5f509c 100755
 --- a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-@@ -59,6 +59,23 @@ echo 0 > /sys/class/motor/level
+@@ -59,6 +59,29 @@ echo 0 > /sys/class/motor/level
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
 +# NX Redux RU: the Russian names tool got a shorter name (ru15)
 +if [ -d "$SDCARD_PATH/Tools/Русские названия игр.pak" ] && [ ! -d "$SDCARD_PATH/Tools/Русские названия.pak" ]; then
 +	mv "$SDCARD_PATH/Tools/Русские названия игр.pak" "$SDCARD_PATH/Tools/Русские названия.pak"
++fi
++# ...and its launcher follows the firmware's (the results screen, ru17)
++RU_TOOL="$SDCARD_PATH/Tools/Русские названия.pak"
++RU_SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh"
++if [ -d "$RU_TOOL" ] && [ -f "$RU_SYS" ] && ! cmp -s "$RU_SYS" "$RU_TOOL/launch.sh"; then
++	cp -f "$RU_SYS" "$RU_TOOL/launch.sh"
 +fi
 +
 +# NX Redux RU: animated boot screen until the launcher is up (killed with the
@@ -20820,7 +20861,7 @@ index 0000000..6c184dd
 +./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..017e9b9
+index 0000000..e8c09d7
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 @@ -0,0 +1,20 @@
@@ -20840,13 +20881,13 @@ index 0000000..017e9b9
 +chmod +x "$TOOLS_PAK/launch.sh" "$TOOLS_PAK/apply.sh" 2>/dev/null || true
 +echo "@50 Ищу игры..."
 +r=$(SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" apply)
-+set -- $r; n=${1:-0}; total=${2:-0}
++set -- $r; n=${1:-0}; total=${4:-${2:-0}}
 +echo "@100 Готово"
 +echo "Добавлено названий: ${n:-0} из ${total:-0} игр"
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..2dd26bc
+index 0000000..c48386f
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -20854,16 +20895,16 @@ index 0000000..2dd26bc
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24d
++version=2026-12-24e
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..4f06566
+index 0000000..8c798b0
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,88 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -20925,11 +20966,12 @@ index 0000000..4f06566
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
 +	if (name == "") next
 +	if (substr(name, 1, 1) == ".") next
-+	if (have[name] == 1) next
 +	low = tolower(name)
 +	if (isdir == 0) {
-+		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat)$/) next
++		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat|bin|img|sub|ccd|wav|ogg|flac|mp3)$/) next
 +	}
++	total++
++	if (have[name] == 1) { named++; next }
 +	scanned++
 +	base = name
 +	if (isdir == 0) {
@@ -20942,15 +20984,21 @@ index 0000000..4f06566
 +	}
 +	k = norm(base)
 +	v = ru[k]
-+	if (v != "") print name "\t" v
++	if (v != "") { print name "\t" v; next }
++	# no Russian title known: listed for the author (missf, one section per console folder)
++	missed++
++	if (missf != "") {
++		if (!header) { printf("\n[%s]\n", sect) >> missf; header = 1 }
++		print base >> missf
++	}
 +}
-+END { printf("dict %d scanned %d\n", nd, scanned) > "/dev/stderr" }
++END { printf("dict %d scanned %d total %d named %d missed %d\n", nd, scanned, total, named, missed) > "/dev/stderr" }
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
 new file mode 100755
-index 0000000..4d40560
+index 0000000..4d3d9ef
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.sh
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,86 @@
 +#!/bin/sh
 +# NX Redux RU: add / remove Russian game titles in Roms/*/map.txt.
 +#   apply.sh apply   - add names for games that have none yet
@@ -21000,6 +21048,16 @@ index 0000000..4d40560
 +EMPTY="/tmp/ru-names-nomap.txt"; echo "#" > "$EMPTY"
 +LOG="${LOGS_PATH:-$STATE}/ru-names-scan.txt"
 +: > "$LOG"
++# games with no Russian title yet: a list the user can send to the author
++MISS_DIR="$SD/RuNames"
++MISS="$MISS_DIR/untranslated.txt"
++mkdir -p "$MISS_DIR"
++{
++	echo "# Игры без русского названия (NX Redux · Русское издание+)"
++	echo "# Отправьте этот файл автору: github.com/duck-px/nx-redux-ru (Issues)."
++	echo "# В следующих версиях для этих игр появятся русские названия."
++	echo "# Создан: $(date '+%d.%m.%Y %H:%M' 2>/dev/null)"
++} > "$MISS"
 +for dir in "$ROMS"/*/; do
 +	[ -d "$dir" ] || continue
 +	dir="${dir%/}"
@@ -21009,7 +21067,7 @@ index 0000000..4d40560
 +		[ -e "$f" ] || continue
 +		f="${f%/}"; b="${f##*/}"
 +		if [ -d "$f" ]; then printf '%s/\n' "$b"; else printf '%s\n' "$b"; fi
-+	done | sort -u | awk -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
++	done | sort -u | awk -v missf="$MISS" -v sect="${dir##*/}" -f "$HERE/apply.awk" "$DICT" "$MAPIN" - 2>>"$LOG")"
 +	echo "$dir" >> "$LOG"
 +	[ -n "$new" ] || continue
 +	if [ -s "$m" ] && [ "$(tail -c1 "$m" | wc -l)" -eq 0 ]; then echo >> "$m"; fi
@@ -21017,36 +21075,47 @@ index 0000000..4d40560
 +	printf '%s\n' "$new" | while IFS= read -r l; do printf '%s\t%s\n' "$dir" "$l"; done >> "$MANIFEST"
 +	added=$((added + $(printf '%s\n' "$new" | wc -l)))
 +done
-+scanned=$(sed -n 's/.*scanned \([0-9]*\).*/\1/p' "$LOG" | awk '{s+=$1} END {print s+0}')
++sum() { sed -n "s/.* $1 \([0-9]*\).*/\1/p" "$LOG" | awk '{s+=$1} END {print s+0}'; }
++scanned=$(sum scanned)
++total=$(sum total)
++named=$(sum named)
++missed=$(sum missed)
 +bust_caches
 +sync
 +dictn=$(sed -n 's/.*dict \([0-9]*\).*/\1/p' "$LOG" | head -1)
-+echo "$added $scanned ${dictn:-0}"
++# added, looked at (no name yet), dictionary size, all games, already named, still without a title
++echo "$added $scanned ${dictn:-0} $total $named $missed"
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
 new file mode 100755
-index 0000000..deed417
+index 0000000..5c9f0a6
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/launch.sh
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,25 @@
 +#!/bin/sh
-+# Tools/Русские названия игр.pak - re-scans Roms and adds Russian titles for
-+# newly copied games. Existing names (including your own) are kept.
++# Tools/Русские названия.pak - re-scans Roms and adds Russian titles for newly
++# copied games. Existing names (including your own) are kept. The result shows
++# on its own screen (B closes); games still without a title are listed in
++# RuNames/untranslated.txt for the author.
 +cd "$(dirname "$0")"
 +exec >"$LOGS_PATH/ru-names.txt" 2>&1
-+SHOW="show2.elf"
-+command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
-+[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++export SDL_NOMOUSE=1
 +# Always run the copy shipped with the firmware, so firmware updates fix the tool
 +# without a reinstall; fall back to the copy next to this script.
 +SYS="$SDCARD_PATH/.system/paks/Tools/Xtras.pak/catalog/ru-names/pak"
-+[ -f "$SYS/apply.sh" ] || SYS="."
-+r=$(sh "$SYS/apply.sh" apply)
-+set -- $r; n=${1:-0}; total=${2:-0}; dictn=${3:-0}
-+killall -9 show2.elf >/dev/null 2>&1
-+if [ -n "$SHOW" ]; then
-+	"$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
-+		--hint="Проверено игр: $total, в словаре: $dictn" --timeout=3
++[ -f "$SYS/apply.sh" ] || SYS="$(pwd)"
++CT="$SDCARD_PATH/.system/paks/Tools/Game Check.pak/cardtools.elf"
++if [ -x "$CT" ]; then
++	cd "$(dirname "$CT")" && exec ./cardtools.elf runames "$SYS"
 +fi
++# older firmware: the plain message
++SHOW="show2.elf"
++command -v "$SHOW" >/dev/null 2>&1 || SHOW=""
++[ -n "$SHOW" ] && "$SHOW" --mode=progress --image=/dev/null --text="Ищу игры…" --progress=-1 &
++r=$(sh "$SYS/apply.sh" apply)
++set -- $r; n=${1:-0}; dictn=${3:-0}; total=${4:-$2}
++killall -9 show2.elf >/dev/null 2>&1
++[ -n "$SHOW" ] && "$SHOW" --mode=simple --image=/dev/null --text="Добавлено русских названий: ${n:-0}" \
++	--hint="Игр: $total, в словаре: $dictn" --timeout=8
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
 index 0000000..e2f000a
@@ -22453,14 +22522,15 @@ index 0000000..11e1bc0
 +	rm -rf build/
 diff --git a/workspace/all/cardtools/cardtools.c b/workspace/all/cardtools/cardtools.c
 new file mode 100644
-index 0000000..1ab5fdd
+index 0000000..e6636c5
 --- /dev/null
 +++ b/workspace/all/cardtools/cardtools.c
-@@ -0,0 +1,566 @@
+@@ -0,0 +1,681 @@
 +// Card tools (NX Redux RU), one binary for three Apps entries:
 +//   cardtools.elf check  - BIOS and game check
 +//   cardtools.elf clean  - card cleanup
 +//   cardtools.elf pick   - "What to play?": a random game, A starts it
++//   cardtools.elf runames <pak dir> - Russian game titles: run apply.sh, show the result
 +//   cardtools.elf tidy   - folder tidy: games from untagged and duplicate Roms folders
 +//                          into the folder the launcher shows
 +#include <stdbool.h>
@@ -22994,6 +23064,118 @@ index 0000000..1ab5fdd
 +	Ct_tidyFree(&plan);
 +}
 +
++// ---- Russian titles ----------------------------------------------------------
++// Runs the names tool (apply.sh in `dir`) and shows what it did: four big
++// figures and where the list of untranslated games went. B closes.
++static void stat_card(TTF_Font* big, TTF_Font* small, int x, int y, int w, int h, const char* num, const char* label,
++					  SDL_Color num_c) {
++	SDL_Rect r = {x, y, w, h};
++	SDL_FillRect(screen, &r, SDL_MapRGB(screen->format, 0x1C, 0x1C, 0x21));
++	SDL_FillRect(screen, &(SDL_Rect){x, y, w, 1}, SDL_MapRGB(screen->format, 0x2E, 0x2E, 0x36));
++	SDL_Surface* t = TTF_RenderUTF8_Blended(big, num, num_c);
++	int th = 0;
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){x + (w - t->w) / 2, y + h / 2 - t->h + h / 10, 0, 0});
++		th = t->h;
++		SDL_FreeSurface(t);
++	}
++	(void)th;
++	t = TTF_RenderUTF8_Blended(small, label, (SDL_Color){0x9A, 0x9A, 0xA4, 255});
++	if (t) {
++		SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){x + (w - t->w) / 2, y + h / 2 + h / 10, 0, 0});
++		SDL_FreeSurface(t);
++	}
++}
++
++static void mode_runames(const char* dir) {
++	const char* title = L("Russian Game Titles", "Русские названия");
++	busy(title, L("Looking through your games…", "Смотрю ваши игры…"));
++	char cmd[1200];
++	snprintf(cmd, sizeof(cmd), "sh \"%s/apply.sh\" apply 2>/dev/null", dir);
++	int added = 0, looked = 0, dict = 0, total = 0, named = 0, missed = 0;
++	FILE* p = popen(cmd, "r");
++	if (p) {
++		char line[256] = "";
++		while (fgets(line, sizeof(line), p)) {
++			int a, b, c, d = -1, e = 0, f = 0;
++			int n = sscanf(line, "%d %d %d %d %d %d", &a, &b, &c, &d, &e, &f);
++			if (n >= 3) {
++				added = a, looked = b, dict = c;
++				if (n == 6)
++					total = d, named = e, missed = f;
++				else
++					total = b, missed = b - a;
++			}
++		}
++		pclose(p);
++	}
++	(void)looked;
++	int W = screen->w, H = screen->h;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 64 / 768);
++	TTF_Font* small = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 20 / 768);
++	TTF_Font* body = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 21 / 768);
++	if (!big || !small || !body) {
++		UI_showMessage(screen, L("Done", "Готово"), 1500);
++		return;
++	}
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_B) || PAD_justPressed(BTN_A))
++			break;
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, title);
++			int pad = W / 16, gap = W / 40;
++			int top = H * 150 / 768;
++			int cw = (W - pad * 2 - gap) / 2, ch = H * 150 / 768;
++			char n1[16], n2[16], n3[16], n4[16];
++			snprintf(n1, sizeof(n1), "%d", added);
++			snprintf(n2, sizeof(n2), "%d", total);
++			snprintf(n3, sizeof(n3), "%d", named + added);
++			snprintf(n4, sizeof(n4), "%d", missed);
++			SDL_Color green = {0x5B, 0xD6, 0x8A, 255}, white = {0xF2, 0xF2, 0xF2, 255}, amber = {0xF2, 0xB8, 0x4B, 255};
++			stat_card(big, small, pad, top, cw, ch, n1, L("titles added now", "добавлено сейчас"), green);
++			stat_card(big, small, pad + cw + gap, top, cw, ch, n2, L("games on the card", "игр на карте"), white);
++			stat_card(big, small, pad, top + ch + gap, cw, ch, n3, L("shown in Russian", "показаны по-русски"), white);
++			stat_card(big, small, pad + cw + gap, top + ch + gap, cw, ch, n4, L("without a Russian title", "без русского названия"),
++					  missed ? amber : white);
++			int ty = top + ch * 2 + gap * 2 + H / 40;
++			char msg[600];
++			if (missed)
++				snprintf(msg, sizeof(msg), "%s",
++						 L("The games without a title are listed in RuNames/untranslated.txt on the card. Send this file to the author "
++						   "(github.com/duck-px/nx-redux-ru) and they get Russian titles in the next releases.",
++						   "Игры без названия записаны в файл RuNames/untranslated.txt на карте. Отправьте его автору "
++						   "(github.com/duck-px/nx-redux-ru) — в следующих версиях они получат русские названия."));
++			else
++				snprintf(msg, sizeof(msg), "%s", L("Every game on the card has a Russian title.", "У всех игр на карте есть русские названия."));
++			SDL_Surface* t = GFX_renderTextWrapped(body, msg, (SDL_Color){0xC8, 0xC8, 0xD0, 255}, (uint32_t)(W - pad * 2));
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, ty, 0, 0});
++				SDL_FreeSurface(t);
++			}
++			char foot[96];
++			snprintf(foot, sizeof(foot), L("Dictionary: %d games", "В словаре: %d игр"), dict);
++			t = TTF_RenderUTF8_Blended(small, foot, (SDL_Color){0x70, 0x70, 0x7A, 255});
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, H - H * 110 / 768, 0, 0});
++				SDL_FreeSurface(t);
++			}
++			UI_renderButtonHintBar(screen, (char*[]){"B", "CLOSE", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	TTF_CloseFont(big);
++	TTF_CloseFont(small);
++	TTF_CloseFont(body);
++}
++
 +int main(int argc, char* argv[]) {
 +	const char* mode = argc > 1 ? argv[1] : "check";
 +	root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
@@ -23014,6 +23196,8 @@ index 0000000..1ab5fdd
 +		mode_pick();
 +	else if (!strcmp(mode, "tidy"))
 +		mode_tidy();
++	else if (!strcmp(mode, "runames") && argc > 2)
++		mode_runames(argv[2]);
 +	else
 +		mode_check();
 +
@@ -25239,10 +25423,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..92cd40c
+index 0000000..40a5d6e
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1614 @@
+@@ -0,0 +1,1615 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -26270,6 +26454,7 @@ index 0000000..92cd40c
 +	{"Right Stick - Rotate", "Правый стик — вращайте"},
 +	{"Roms", "Игры"},
 +	{"Rotate stick in full circles", "Вращайте стик по полному кругу"},
++	{"Russian Game Titles", "Русские названия"},
 +	{"SAVE", "СОХРАНИТЬ"},
 +	{"SAVE & QUIT", "СОХРАНИТЬ И ВЫЙТИ"},
 +	{"SCROLL", "ПРОКРУТКА"},
@@ -29614,10 +29799,10 @@ index 0000000..69f8226
 +}
 diff --git a/workspace/all/handbook/hb_text.c b/workspace/all/handbook/hb_text.c
 new file mode 100644
-index 0000000..54dc9ac
+index 0000000..8490d19
 --- /dev/null
 +++ b/workspace/all/handbook/hb_text.c
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,237 @@
 +// Texts of the Handbook (NX Redux RU). Markup, one line each:
 +//   "# Heading"   a heading inside the page
 +//   "- text"      a bullet
@@ -29716,7 +29901,13 @@ index 0000000..54dc9ac
 +	"Приложения → Обложки → Найти все обложки: скачает обложки и скриншоты для всех игр без картинок. Нужен Wi-Fi, регистрация не нужна.\n"
 +	"\n"
 +	"# Русские названия\n"
-+	"Приложения → Дополнения (Xtras) → Русские названия, потом Приложения → Русские названия: «Танчики», «Утиные истории» и ещё около 900 игр. Файлы не переименовываются — меняется только подпись в меню.\n";
++	"Один раз поставьте: Приложения → Дополнения (Xtras) → Русские названия игр. Дальше после каждой закачки игр запускайте Приложения → Русские названия: «Танчики», «Утиные истории» и ещё около 900 игр. Файлы не переименовываются — меняется только подпись в меню.\n"
++	"\n"
++	"# Если для игры нет перевода\n"
++	"Программа покажет, сколько игр осталось без русского названия, и запишет их список в файл RuNames/untranslated.txt на карте.\n"
++	"- Возьмите этот файл (через Передачу файлов или картридер).\n"
++	"- Отправьте его автору: github.com/duck-px/nx-redux-ru, раздел Issues.\n"
++	"- В следующих версиях прошивки эти игры получат русские названия — просто обновитесь и запустите Русские названия ещё раз.\n";
 +
 +static const char* GUIDE_MEDIA =
 +	"# Музыка\n"
