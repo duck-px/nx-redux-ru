@@ -434,10 +434,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..e0a094d
+index 0000000..67cce27
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1479 @@
+@@ -0,0 +1,1498 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -1917,6 +1917,25 @@ index 0000000..e0a094d
 +Find All Artwork	Найти все обложки
 +Looking for games without artwork...	Ищу игры без обложек…
 +Russian Game Titles	Русские названия
++No audiobooks yet	Аудиокниг пока нет
++Put audiobooks in the Audiobooks folder on your SD card, one folder per book	Положите аудиокниги в папку Audiobooks на карте — каждую книгу в свою папку
++No chiptunes yet	Чиптюна пока нет
++Put NSF, SPC, GBS or VGM files in the Chiptune folder on your SD card	Положите файлы NSF, SPC, GBS или VGM в папку Chiptune на карте
++Cheat Sheets	Шпаргалки
++Cheats for my games	Читы для моих игр
++Finding cheats for your games...	Ищу читы для ваших игр…
++Looking at cheat lists on GitHub…	Смотрю списки читов на GitHub…
++No cheats installed yet	Читы пока не установлены
++A: cheats only for the games on your card (quick). X: the whole database (256 MB).	A — читы только для игр на вашей карте (быстро). X — вся база (256 МБ).
++MY GAMES	МОИ ИГРЫ
++ALL	ВСЯ БАЗА
++cheats added now	добавлено сейчас
++games on the card	игр на карте
++games with cheats	игр с читами
++no cheats in the database	нет читов в базе
++Games without cheats are listed in Cheats/missing.txt. In a game: MENU > Options > Cheats.	Игры без читов перечислены в файле Cheats/missing.txt. В игре: MENU → Параметры → Читы.
++In a game: MENU > Options > Cheats.	В игре: MENU → Параметры → Читы.
++Could not reach GitHub (check WiFi)	Не удалось связаться с GitHub (проверьте Wi-Fi)
 diff --git a/skeleton/BASE/Audiobooks/.keep b/skeleton/BASE/Audiobooks/.keep
 new file mode 100644
 index 0000000..e69de29
@@ -3577,6 +3596,59 @@ zCE&^TD-0$lsD2=^o_VlE14|^Xr7iFr>5@59&VTIg4~`V(=2FVDzGrJvAOnGz*iMDG
 z_MkEphf#m0qmyv1nc)0FBCoNxIY$}(!8toMWv@}WU50im+Itt~n<_OA`MBDDbv-zH
 z7j{&cfxffD(S3;TlcN37Dt*bzc68g)Z|Y$^<Wh)L%4CU>!y;Y-blc}nkc7P?=Ewi&
 YD~9gydEs_7sR00hjg`G+g}FEGKeh!s=l}o!
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_icon_sheets.png b/skeleton/SYSTEM/res/menu/menu_icon_sheets.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..28f749bf9d8daf9076d362cea0de61505e594ce2
+GIT binary patch
+literal 2389
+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
 
 literal 0
 HcmV?d00001
@@ -17609,6 +17681,18 @@ index 0000000..5dc6e17
 +cd "$(dirname "$0")/../Game Check.pak"
 +export SDL_NOMOUSE=1
 +./cardtools.elf clean > "$LOGS_PATH/card-cleanup.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Cheat Sheets.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Cheat Sheets.pak/launch.sh
+new file mode 100755
+index 0000000..8211a5d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Tools/Cheat Sheets.pak/launch.sh	
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# Cheat Sheets (NX Redux RU): which games have a cheat sheet, and a request file
++# (Guides/my-games.txt) to hand to an AI for the rest. Uses the Game Check binary.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf guides > "$LOGS_PATH/cheat-sheets.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Clock.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Clock.pak/launch.sh
 new file mode 100755
 index 0000000..b798d4c
@@ -20757,6 +20841,18 @@ index 0000000..5dc6e17
 +cd "$(dirname "$0")/../Game Check.pak"
 +export SDL_NOMOUSE=1
 +./cardtools.elf clean > "$LOGS_PATH/card-cleanup.txt" 2>&1
+diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Cheat Sheets.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Cheat Sheets.pak/launch.sh
+new file mode 100755
+index 0000000..8211a5d
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Tools/Cheat Sheets.pak/launch.sh	
+@@ -0,0 +1,6 @@
++#!/bin/sh
++# Cheat Sheets (NX Redux RU): which games have a cheat sheet, and a request file
++# (Guides/my-games.txt) to hand to an AI for the rest. Uses the Game Check binary.
++cd "$(dirname "$0")/../Game Check.pak"
++export SDL_NOMOUSE=1
++./cardtools.elf guides > "$LOGS_PATH/cheat-sheets.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Clock.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Clock.pak/launch.sh
 new file mode 100755
 index 0000000..b798d4c
@@ -22522,18 +22618,21 @@ index 0000000..11e1bc0
 +	rm -rf build/
 diff --git a/workspace/all/cardtools/cardtools.c b/workspace/all/cardtools/cardtools.c
 new file mode 100644
-index 0000000..e6636c5
+index 0000000..0e2cf64
 --- /dev/null
 +++ b/workspace/all/cardtools/cardtools.c
-@@ -0,0 +1,681 @@
+@@ -0,0 +1,841 @@
 +// Card tools (NX Redux RU), one binary for three Apps entries:
 +//   cardtools.elf check  - BIOS and game check
 +//   cardtools.elf clean  - card cleanup
 +//   cardtools.elf pick   - "What to play?": a random game, A starts it
 +//   cardtools.elf runames <pak dir> - Russian game titles: run apply.sh, show the result
++//   cardtools.elf guides - cheat sheets: which games have none, a request file for an AI
 +//   cardtools.elf tidy   - folder tidy: games from untagged and duplicate Roms folders
 +//                          into the folder the launcher shows
++#include <dirent.h>
 +#include <stdbool.h>
++#include <sys/stat.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
@@ -23176,6 +23275,161 @@ index 0000000..e6636c5
 +	TTF_CloseFont(body);
 +}
 +
++// ---- Cheat sheets: what's missing, as a request an AI can answer -------------
++// Writes Guides/my-games.txt: how a cheat sheet file looks, a ready request for
++// an AI chat, and every game on the card without a sheet with the exact path its
++// sheet goes to. Shows how many games have one.
++static bool guide_exists(const char* guides, const char* tag, const char* game) {
++	char stem[400];
++	snprintf(stem, sizeof(stem), "%s", game);
++	char* dot = strrchr(stem, '.');
++	if (dot && strlen(dot) <= 6)
++		*dot = 0;
++	char p[1200];
++	snprintf(p, sizeof(p), "%s/%s/%s.txt", guides, tag, stem);
++	if (access(p, F_OK) == 0)
++		return true;
++	char bare[400];
++	snprintf(bare, sizeof(bare), "%s", stem);
++	for (char* c = bare; *c; c++)
++		if (*c == '(' || *c == '[') {
++			*c = 0;
++			break;
++		}
++	size_t n = strlen(bare);
++	while (n && bare[n - 1] == ' ')
++		bare[--n] = 0;
++	snprintf(p, sizeof(p), "%s/%s/%s.txt", guides, tag, bare);
++	return access(p, F_OK) == 0;
++}
++
++static void mode_guides(void) {
++	const char* title = L("Cheat Sheets", "Шпаргалки");
++	busy(title, L("Looking through your games…", "Смотрю ваши игры…"));
++	char roms[600], guides[600], out[700];
++	snprintf(roms, sizeof(roms), "%s/Roms", root);
++	snprintf(guides, sizeof(guides), "%s/Guides", root);
++	snprintf(out, sizeof(out), "%s/my-games.txt", guides);
++	mkdir(guides, 0755);
++	int total = 0, have = 0, without = 0;
++	FILE* f = fopen(out, "w");
++	if (f)
++		fprintf(f,
++				"# Шпаргалки для моих игр (NX Redux · Русское издание+)\n"
++				"#\n"
++				"# Как пользоваться: отправьте этот файл целиком в любой ИИ-чат (Claude, ChatGPT, Gemini)\n"
++				"# вместе с просьбой ниже. Готовые файлы положите на карту по указанным путям —\n"
++				"# в игре они откроются через MENU → Параметры → Шпаргалка.\n"
++				"#\n"
++				"# ---- Просьба для ИИ ----\n"
++				"# Напиши шпаргалки на русском для игр из списка ниже. Для каждой игры — отдельный\n"
++				"# текстовый файл UTF-8 с именем из строки «→ Guides/...». Формат: строки, начинающиеся\n"
++				"# с «#», — заголовки разделов, остальное — обычный текст, до 60 строк на игру.\n"
++				"# Разделы: # Управление, # Коды и секреты, # Советы, # Прохождение коротко.\n"
++				"# Только проверенные факты; если для игры кодов нет, так и напиши.\n"
++				"# ------------------------\n");
++	DIR* rd = opendir(roms);
++	struct dirent* ce;
++	while (rd && (ce = readdir(rd))) {
++		if (ce->d_name[0] == '.')
++			continue;
++		const char* o = strrchr(ce->d_name, '(');
++		const char* c = o ? strchr(o, ')') : NULL;
++		if (!o || !c || c - o - 1 <= 0 || c - o - 1 >= 32)
++			continue;
++		char tag[32];
++		snprintf(tag, sizeof(tag), "%.*s", (int)(c - o - 1), o + 1);
++		char cdir[1200];
++		snprintf(cdir, sizeof(cdir), "%s/%s", roms, ce->d_name);
++		DIR* gd = opendir(cdir);
++		if (!gd)
++			continue;
++		bool header = false;
++		struct dirent* ge;
++		while ((ge = readdir(gd))) {
++			if (ge->d_name[0] == '.' || !strcasecmp(ge->d_name, "map.txt"))
++				continue;
++			const char* dot = strrchr(ge->d_name, '.');
++			if (dot && (!strcasecmp(dot, ".txt") || !strcasecmp(dot, ".png") || !strcasecmp(dot, ".bin") ||
++						!strcasecmp(dot, ".cfg") || !strcasecmp(dot, ".sav") || !strcasecmp(dot, ".srm")))
++				continue;
++			total++;
++			if (guide_exists(guides, tag, ge->d_name)) {
++				have++;
++				continue;
++			}
++			without++;
++			if (f) {
++				if (!header) {
++					fprintf(f, "\n[%s]\n", ce->d_name);
++					header = true;
++				}
++				char stem[400];
++				snprintf(stem, sizeof(stem), "%s", ge->d_name);
++				char* d2 = strrchr(stem, '.');
++				if (d2 && strlen(d2) <= 6)
++					*d2 = 0;
++				fprintf(f, "%s   → Guides/%s/%s.txt\n", stem, tag, stem);
++			}
++		}
++		closedir(gd);
++	}
++	if (rd)
++		closedir(rd);
++	if (f)
++		fclose(f);
++	sync();
++
++	int W = screen->w, H = screen->h;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 64 / 768);
++	TTF_Font* small = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 20 / 768);
++	TTF_Font* body = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 21 / 768);
++	if (!big || !small || !body)
++		return;
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_B) || PAD_justPressed(BTN_A))
++			break;
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, title);
++			int pad = W / 16, gap = W / 40, top = H * 150 / 768;
++			int cw = (W - pad * 2 - gap * 2) / 3, ch = H * 170 / 768;
++			char n1[16], n2[16], n3[16];
++			snprintf(n1, sizeof(n1), "%d", total);
++			snprintf(n2, sizeof(n2), "%d", have);
++			snprintf(n3, sizeof(n3), "%d", without);
++			SDL_Color white = {0xF2, 0xF2, 0xF2, 255}, green = {0x5B, 0xD6, 0x8A, 255}, amber = {0xF2, 0xB8, 0x4B, 255};
++			stat_card(big, small, pad, top, cw, ch, n1, L("games on the card", "игр на карте"), white);
++			stat_card(big, small, pad + cw + gap, top, cw, ch, n2, L("with a cheat sheet", "со шпаргалкой"), green);
++			stat_card(big, small, pad + (cw + gap) * 2, top, cw, ch, n3, L("without one", "без шпаргалки"), without ? amber : white);
++			const char* msg =
++				without ? L("The list is in Guides/my-games.txt with a ready request: give the whole file to an AI chat (Claude, ChatGPT, "
++							"Gemini), then put the sheets it writes into Guides as the list says. In a game: MENU > Options > Cheat Sheet.",
++							"Список — в файле Guides/my-games.txt вместе с готовой просьбой: отдайте файл целиком ИИ-чату (Claude, ChatGPT, "
++							"Gemini), а готовые шпаргалки положите в Guides по путям из списка. В игре: MENU → Параметры → Шпаргалка.")
++						: L("Every game has a cheat sheet. In a game: MENU > Options > Cheat Sheet.",
++							"Для всех игр есть шпаргалки. В игре: MENU → Параметры → Шпаргалка.");
++			SDL_Surface* t = GFX_renderTextWrapped(body, msg, (SDL_Color){0xC8, 0xC8, 0xD0, 255}, (uint32_t)(W - pad * 2));
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, top + ch + gap * 2, 0, 0});
++				SDL_FreeSurface(t);
++			}
++			UI_renderButtonHintBar(screen, (char*[]){"B", "CLOSE", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	TTF_CloseFont(big);
++	TTF_CloseFont(small);
++	TTF_CloseFont(body);
++}
++
 +int main(int argc, char* argv[]) {
 +	const char* mode = argc > 1 ? argv[1] : "check";
 +	root = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : SDCARD_PATH;
@@ -23196,6 +23450,8 @@ index 0000000..e6636c5
 +		mode_pick();
 +	else if (!strcmp(mode, "tidy"))
 +		mode_tidy();
++	else if (!strcmp(mode, "guides"))
++		mode_guides();
 +	else if (!strcmp(mode, "runames") && argc > 2)
 +		mode_runames(argv[2]);
 +	else
@@ -24657,18 +24913,552 @@ index 0000000..0550fd4
 +int Md5_file(const char* path, char out[33]); // 0 on success
 +#endif
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
-index e5913f0..0539aa2 100644
+index e5913f0..4ea7e9f 100644
 --- a/workspace/all/cheatdb/Makefile
 +++ b/workspace/all/cheatdb/Makefile
-@@ -16,7 +16,7 @@ TARGET = cheatdb
+@@ -15,8 +15,8 @@ SDL?=SDL
+ TARGET = cheatdb
  INCDIR = -I. -I../common/ -I../../$(PLATFORM)/platform/
  include ../common/ui/ui.mk
- SOURCE = cheatdb.c cheatdb_data.c \
+-SOURCE = cheatdb.c cheatdb_data.c \
 -         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/audio_manager.c \
++SOURCE = cheatdb.c cheatdb_data.c cheatdb_mine.c ../common/cjson/cJSON.c \
 +         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
           ../common/config.c ../common/scaler.c ../common/wget_fetch.c \
           $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
           ../../$(PLATFORM)/platform/platform.c
+diff --git a/workspace/all/cheatdb/cheatdb.c b/workspace/all/cheatdb/cheatdb.c
+index a28ea08..ec4cbf9 100644
+--- a/workspace/all/cheatdb/cheatdb.c
++++ b/workspace/all/cheatdb/cheatdb.c
+@@ -10,6 +10,7 @@
+ #include "defines.h"
+ #include "api.h"
+ #include "cheatdb_data.h"
++#include "cheatdb_mine.h"
+ #include "ui_buttonhintbar.h"
+ #include "ui_confirmdialog.h"
+ #include "ui_downloadprogress.h"
+@@ -144,10 +145,84 @@ static void do_remove(void) {
+ 	UI_showMessage(screen, "Cheat database removed", 2000);
+ }
+ 
++
++// ---- cheats for my games (NX Redux RU) -----------------------------------------
++static void mine_progress(const char* status, int pct, void* ud) {
++	(void)ud;
++	PAD_poll();
++	render_progress("Finding cheats for your games...", pct, status, 0);
++}
++static void result_card(TTF_Font* big, TTF_Font* small, int x, int y, int w, int h, int num, const char* label, SDL_Color c) {
++	SDL_FillRect(screen, &(SDL_Rect){x, y, w, h}, SDL_MapRGB(screen->format, 0x1C, 0x1C, 0x21));
++	char t[16];
++	snprintf(t, sizeof(t), "%d", num);
++	SDL_Surface* s = TTF_RenderUTF8_Blended(big, t, c);
++	if (s) {
++		SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){x + (w - s->w) / 2, y + h / 2 - s->h + h / 10, 0, 0});
++		SDL_FreeSurface(s);
++	}
++	s = GFX_renderText(small, label, (SDL_Color){0x9A, 0x9A, 0xA4, 255});
++	if (s) {
++		SDL_BlitSurface(s, NULL, screen, &(SDL_Rect){x + (w - s->w) / 2, y + h / 2 + h / 10, 0, 0});
++		SDL_FreeSurface(s);
++	}
++}
++static void do_mine(void) {
++	CheatdbMineResult r;
++	const char* sd = getenv("SDCARD_PATH") ? getenv("SDCARD_PATH") : "/mnt/SDCARD";
++	char roms[600];
++	snprintf(roms, sizeof(roms), "%s/Roms", sd);
++	if (CheatdbMine_run(&P, roms, mine_progress, NULL, &r) != 0) {
++		UI_showMessage(screen, "Could not reach GitHub (check WiFi)", 3000);
++		return;
++	}
++	int W = screen->w, H = screen->h;
++	TTF_Font* big = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 64 / 768);
++	TTF_Font* small = TTF_OpenFont(RES_PATH "/font1-cyrillic.ttf", H * 20 / 768);
++	if (!big || !small) {
++		UI_showMessage(screen, "Done. Open a game and see Options > Cheats.", 2500);
++		return;
++	}
++	bool dirty = true;
++	IndicatorType ind = INDICATOR_NONE;
++	while (1) {
++		GFX_startFrame();
++		PAD_poll();
++		PWR_update(&dirty, &ind, NULL, NULL);
++		if (PAD_justPressed(BTN_B) || PAD_justPressed(BTN_A))
++			break;
++		if (dirty) {
++			GFX_clear(screen);
++			UI_renderMenuBar(screen, TITLE);
++			int pad = W / 16, gap = W / 40, top = H * 150 / 768;
++			int cw = (W - pad * 2 - gap) / 2, ch = H * 150 / 768;
++			SDL_Color green = {0x5B, 0xD6, 0x8A, 255}, white = {0xF2, 0xF2, 0xF2, 255}, amber = {0xF2, 0xB8, 0x4B, 255};
++			result_card(big, small, pad, top, cw, ch, r.added, "cheats added now", green);
++			result_card(big, small, pad + cw + gap, top, cw, ch, r.games, "games on the card", white);
++			result_card(big, small, pad, top + ch + gap, cw, ch, r.added + r.already, "games with cheats", white);
++			result_card(big, small, pad + cw + gap, top + ch + gap, cw, ch, r.missing, "no cheats in the database",
++						r.missing ? amber : white);
++			const char* msg = r.missing ? "Games without cheats are listed in Cheats/missing.txt. In a game: MENU > Options > Cheats."
++										: "In a game: MENU > Options > Cheats.";
++			SDL_Surface* t = GFX_renderTextWrapped(small, msg, (SDL_Color){0xC8, 0xC8, 0xD0, 255}, (uint32_t)(W - pad * 2));
++			if (t) {
++				SDL_BlitSurface(t, NULL, screen, &(SDL_Rect){(W - t->w) / 2, top + ch * 2 + gap * 2 + H / 40, 0, 0});
++				SDL_FreeSurface(t);
++			}
++			UI_renderButtonHintBar(screen, (char*[]){"B", "CLOSE", NULL});
++			GFX_flip(screen);
++			dirty = false;
++		} else
++			GFX_sync();
++	}
++	TTF_CloseFont(big);
++	TTF_CloseFont(small);
++}
++
+ // ---- empty state ----------------------------------------------------------
+-// Returns true if the user chose Download (A), false to exit (B).
+-static bool empty_screen(void) {
+-	char* btns[] = {"A", "Download", "B", "EXIT", NULL};
++// Returns 1 for "my games" (A), 2 for the whole database (X), 0 to exit (B).
++static int empty_screen(void) {
++	char* btns[] = {"A", "MY GAMES", "X", "ALL", "B", "EXIT", NULL};
+ 	bool dirty = true;
+ 	IndicatorType ind = INDICATOR_NONE;
+ 	while (1) {
+@@ -157,14 +232,16 @@ static bool empty_screen(void) {
+ 		if (UI_statusBarChanged())
+ 			dirty = true;
+ 		if (PAD_justPressed(BTN_A))
+-			return true;
++			return 1;
++		if (PAD_justPressed(BTN_X))
++			return 2;
+ 		if (PAD_justPressed(BTN_B))
+-			return false;
++			return 0;
+ 		if (dirty) {
+ 			GFX_clear(screen);
+ 			UI_renderMenuBar(screen, TITLE);
+-			UI_renderEmptyStateButtons(screen, "No cheat database installed",
+-									   "Download it to add cheats for your games.", btns);
++			UI_renderEmptyStateButtons(screen, "No cheats installed yet",
++									   "A: cheats only for the games on your card (quick). X: the whole database (256 MB).", btns);
+ 			GFX_flip(screen);
+ 			dirty = false;
+ 		} else
+@@ -176,8 +253,8 @@ static bool empty_screen(void) {
+ // A small action list; the status summary is drawn in the menu bar subtitle
+ // area via the list title. Returns when the user backs out (B).
+ static void status_screen(void) {
+-	const char* labels[] = {"Check for updates", "Remove cheat database"};
+-	int count = 2, selected = 0, scroll = 0;
++	const char* labels[] = {"Cheats for my games", "Check for updates", "Remove cheat database"};
++	int count = 3, selected = 0, scroll = 0;
+ 	bool dirty = true;
+ 	IndicatorType ind = INDICATOR_NONE;
+ 	while (1) {
+@@ -192,6 +269,8 @@ static void status_screen(void) {
+ 			return;
+ 		else if (PAD_justPressed(BTN_A)) {
+ 			if (selected == 0)
++				do_mine();
++			else if (selected == 1)
+ 				do_update();
+ 			else
+ 				do_remove();
+@@ -236,9 +315,14 @@ int main(int argc, char* argv[]) {
+ 	// Top-level: empty state until installed, then the status screen.
+ 	while (1) {
+ 		if (!Cheatdb_installed(&P)) {
+-			if (!empty_screen())
+-				break;			  // B on empty state exits the app
+-			if (!do_download()) { // A -> download; on cancel/failure,
++			int choice = empty_screen();
++			if (!choice)
++				break; // B on empty state exits the app
++			if (choice == 1) {
++				do_mine();
++				continue; // installed now (or still empty: the empty state again)
++			}
++			if (!do_download()) { // X -> the whole database; on cancel/failure,
+ 				if (!Cheatdb_installed(&P))
+ 					continue; // stay on empty state
+ 			}
+diff --git a/workspace/all/cheatdb/cheatdb_mine.c b/workspace/all/cheatdb/cheatdb_mine.c
+new file mode 100644
+index 0000000..6509ede
+--- /dev/null
++++ b/workspace/all/cheatdb/cheatdb_mine.c
+@@ -0,0 +1,342 @@
++#define _GNU_SOURCE
++// "Cheats for my games" (NX Redux RU): instead of the whole 256 MB cheats.zip,
++// look at the games on the card and fetch only their .cht files from the
++// libretro-database repository on GitHub:
++//   1. one api.github.com call lists the cht/ folders (and their tree ids),
++//   2. one more per console with games lists that folder's files,
++//   3. each game is matched by its title (tags, regions and "The" ignored),
++//   4. matches come from raw.githubusercontent.com (no rate limit).
++// Games with no cheat file are written to Cheats/missing.txt. Every file added
++// goes into the manifest, so "Remove" takes them away like the full database.
++#include "cheatdb_mine.h"
++
++#include <ctype.h>
++#include <dirent.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <sys/stat.h>
++#include <time.h>
++
++#include "cjson/cJSON.h"
++#include "wget_fetch.h"
++
++#define API_CHT "https://api.github.com/repos/libretro/libretro-database/contents/cht"
++#define API_TREE "https://api.github.com/repos/libretro/libretro-database/git/trees/"
++#define RAW_CHT "https://raw.githubusercontent.com/libretro/libretro-database/master/cht/"
++
++// the folder a console tag reads its cheats from (as minarch does)
++static const char* cheat_tag(const char* tag) {
++	static const struct {
++		const char *from, *to;
++	} alias[] = {{"MGBA", "GBA"}, {"SUPA", "SFC"},	  {"PSX", "PS"},	{"GPGX", "MD"},	  {"DCX", "DC"},
++				 {"CPS1", "FBN"}, {"CPS2", "FBN"},	  {"CPS3", "FBN"},	{"NEOGEO", "FBN"}, {"MAME", "FBN"}};
++	for (size_t i = 0; i < sizeof(alias) / sizeof(alias[0]); i++)
++		if (!strcasecmp(tag, alias[i].from))
++			return alias[i].to;
++	return tag;
++}
++static const char* repo_folder(const char* tag) {
++	for (int i = 0; i < CHEATDB_MAP_COUNT; i++)
++		if (!strcasecmp(CHEATDB_MAP[i].tag, tag))
++			return CHEATDB_MAP[i].folder;
++	return NULL;
++}
++
++// "The Legend of Zelda - A Link to the Past (USA) [!].sfc" -> "legendofzeldaalinktothepast"
++static void norm(const char* in, char* out, size_t sz) {
++	char t[512];
++	snprintf(t, sizeof(t), "%s", in);
++	char* dot = strrchr(t, '.');
++	if (dot && strlen(dot) <= 6)
++		*dot = 0;
++	for (char* p = t; *p; p++)
++		if (*p == '(' || *p == '[') {
++			*p = 0;
++			break;
++		}
++	// "Legend of Zelda, The" / "The Legend of Zelda"
++	char* the = strcasestr(t, ", the");
++	if (the)
++		memmove(the, the + 5, strlen(the + 5) + 1);
++	const char* s = t;
++	while (*s == ' ')
++		s++;
++	if (!strncasecmp(s, "the ", 4))
++		s += 4;
++	size_t o = 0;
++	for (; *s && o + 1 < sz; s++)
++		if (isalnum((unsigned char)*s))
++			out[o++] = (char)tolower((unsigned char)*s);
++	out[o] = 0;
++}
++
++static void enc(const char* in, char* out, size_t sz) {
++	size_t o = 0;
++	for (const unsigned char* p = (const unsigned char*)in; *p && o + 4 < sz; p++) {
++		if (isalnum(*p) || strchr("-_.~", *p))
++			out[o++] = (char)*p;
++		else
++			o += (size_t)snprintf(out + o, sz - o, "%%%02X", *p);
++	}
++	out[o] = 0;
++}
++
++typedef struct {
++	char** names; // the folder's .cht file names
++	char** keys;  // their normalized titles
++	int n;
++} Listing;
++static void listing_free(Listing* l) {
++	for (int i = 0; i < l->n; i++) {
++		free(l->names[i]);
++		free(l->keys[i]);
++	}
++	free(l->names);
++	free(l->keys);
++	memset(l, 0, sizeof(*l));
++}
++static bool fetch_listing(const char* sha, Listing* l) {
++	memset(l, 0, sizeof(*l));
++	char url[256];
++	snprintf(url, sizeof(url), "%s%s", API_TREE, sha);
++	uint8_t* buf = NULL;
++	int n = wget_fetch_alloc(url, 16 * 1024 * 1024, &buf);
++	if (n <= 0 || !buf)
++		return false;
++	cJSON* root = cJSON_ParseWithLength((const char*)buf, (size_t)n);
++	free(buf);
++	cJSON* tree = root ? cJSON_GetObjectItem(root, "tree") : NULL;
++	int cnt = tree ? cJSON_GetArraySize(tree) : 0;
++	l->names = calloc((size_t)(cnt ? cnt : 1), sizeof(char*));
++	l->keys = calloc((size_t)(cnt ? cnt : 1), sizeof(char*));
++	for (int i = 0; i < cnt; i++) {
++		cJSON* it = cJSON_GetArrayItem(tree, i);
++		cJSON* path = cJSON_GetObjectItem(it, "path");
++		if (!cJSON_IsString(path) || !strstr(path->valuestring, ".cht"))
++			continue;
++		char k[256];
++		norm(path->valuestring, k, sizeof(k));
++		if (!k[0])
++			continue;
++		l->names[l->n] = strdup(path->valuestring);
++		l->keys[l->n] = strdup(k);
++		l->n++;
++	}
++	cJSON_Delete(root);
++	return tree != NULL;
++}
++
++// The cheat file for a game: same title; among several, the one whose region
++// matches the game's file name, else a USA/World one, else the first.
++static const char* best_match(const Listing* l, const char* game_file, const char* key) {
++	const char* first = NULL;
++	const char* usa = NULL;
++	for (int i = 0; i < l->n; i++) {
++		if (strcmp(l->keys[i], key))
++			continue;
++		const char* name = l->names[i];
++		if (!first)
++			first = name;
++		static const char* regions[] = {"USA", "Europe", "Japan", "World"};
++		static const char* codes[] = {"(U)", "(E)", "(J)", "(W)"};
++		for (int r = 0; r < 4; r++)
++			if (strstr(game_file, codes[r]) && strstr(name, regions[r]))
++				return name;
++		if (!usa && (strstr(name, "USA") || strstr(name, "World")))
++			usa = name;
++	}
++	return usa ? usa : first;
++}
++
++static int folder_tag(const char* name, char* tag, size_t sz) {
++	const char* o = strrchr(name, '(');
++	const char* c = o ? strchr(o, ')') : NULL;
++	if (!o || !c || c - o - 1 <= 0 || (size_t)(c - o - 1) >= sz)
++		return 0;
++	snprintf(tag, sz, "%.*s", (int)(c - o - 1), o + 1);
++	return 1;
++}
++
++static bool is_game(const char* d_name, bool is_dir) {
++	if (d_name[0] == '.' || !strcasecmp(d_name, "map.txt"))
++		return false;
++	if (is_dir)
++		return true;
++	const char* dot = strrchr(d_name, '.');
++	if (!dot)
++		return false;
++	static const char* skip[] = {".txt", ".png", ".jpg", ".cfg", ".srm", ".sav", ".state", ".bin", ".img",
++								 ".sub", ".wav", ".ogg", ".flac", ".mp3", ".xml", ".nfo", ".dat", NULL};
++	for (int i = 0; skip[i]; i++)
++		if (!strcasecmp(dot, skip[i]))
++			return false;
++	return true;
++}
++
++int CheatdbMine_run(const CheatdbPaths* p, const char* roms, CheatdbMineProgress cb, void* ud, CheatdbMineResult* r) {
++	memset(r, 0, sizeof(*r));
++	if (cb)
++		cb("Looking at cheat lists on GitHub…", -1, ud);
++	uint8_t* buf = NULL;
++	int n = wget_fetch_alloc(API_CHT, 1024 * 1024, &buf);
++	if (n <= 0 || !buf) {
++		snprintf(r->error, sizeof(r->error), "%s", "github");
++		return -1;
++	}
++	cJSON* top = cJSON_ParseWithLength((const char*)buf, (size_t)n);
++	free(buf);
++	if (!cJSON_IsArray(top)) {
++		cJSON_Delete(top);
++		snprintf(r->error, sizeof(r->error), "%s", "github");
++		return -1;
++	}
++
++	char missing_path[700];
++	snprintf(missing_path, sizeof(missing_path), "%s/missing.txt", p->cheats_dir);
++	mkdir(p->cheats_dir, 0755);
++	FILE* miss = fopen(missing_path, "w");
++	if (miss) {
++		time_t t = time(NULL);
++		char when[32];
++		strftime(when, sizeof(when), "%d.%m.%Y %H:%M", localtime(&t));
++		fprintf(miss,
++				"# Игры, для которых в базе libretro нет читов (NX Redux · Русское издание+)\n"
++				"# Создан: %s\n"
++				"# Читы можно написать самому: Cheats/<ТЕГ>/<название игры>.cht (формат RetroArch).\n",
++				when);
++	}
++	FILE* man = fopen(p->manifest, "a");
++
++	DIR* rd = opendir(roms);
++	struct dirent* ce;
++	// consoles first, so progress can say "3 of 8"
++	char consoles[128][256];
++	int nc = 0;
++	while (rd && (ce = readdir(rd)) && nc < 128) {
++		if (ce->d_name[0] == '.')
++			continue;
++		char tag[32];
++		if (!folder_tag(ce->d_name, tag, sizeof(tag)) || !repo_folder(cheat_tag(tag)))
++			continue;
++		snprintf(consoles[nc++], sizeof(consoles[0]), "%s", ce->d_name);
++	}
++	if (rd)
++		closedir(rd);
++
++	for (int ci = 0; ci < nc; ci++) {
++		char tag[32];
++		folder_tag(consoles[ci], tag, sizeof(tag));
++		const char* ctag = cheat_tag(tag);
++		const char* folder = repo_folder(ctag);
++		char cdir[700];
++		snprintf(cdir, sizeof(cdir), "%s/%s", roms, consoles[ci]);
++		// the console's games
++		DIR* gd = opendir(cdir);
++		if (!gd)
++			continue;
++		char** games = NULL;
++		int ng = 0;
++		while ((ce = readdir(gd))) {
++			char gp[1200];
++			snprintf(gp, sizeof(gp), "%s/%s", cdir, ce->d_name);
++			struct stat st;
++			bool dir = stat(gp, &st) == 0 && S_ISDIR(st.st_mode);
++			if (!is_game(ce->d_name, dir))
++				continue;
++			games = realloc(games, sizeof(char*) * (size_t)(ng + 1));
++			games[ng++] = strdup(ce->d_name);
++		}
++		closedir(gd);
++		if (!ng) {
++			free(games);
++			continue;
++		}
++		char status[300];
++		snprintf(status, sizeof(status), "%s (%d/%d)", consoles[ci], ci + 1, nc);
++		if (cb)
++			cb(status, ci * 100 / nc, ud);
++		// the repo folder's listing (its tree id from the top listing)
++		const char* sha = NULL;
++		for (int i = 0; i < cJSON_GetArraySize(top); i++) {
++			cJSON* it = cJSON_GetArrayItem(top, i);
++			cJSON* nm = cJSON_GetObjectItem(it, "name");
++			cJSON* sh = cJSON_GetObjectItem(it, "sha");
++			if (cJSON_IsString(nm) && cJSON_IsString(sh) && !strcmp(nm->valuestring, folder))
++				sha = sh->valuestring;
++		}
++		Listing l;
++		if (!sha || !fetch_listing(sha, &l)) {
++			r->failed_consoles++;
++			for (int g = 0; g < ng; g++)
++				free(games[g]);
++			free(games);
++			continue;
++		}
++		char dest_dir[700];
++		snprintf(dest_dir, sizeof(dest_dir), "%s/%s", p->cheats_dir, ctag);
++		mkdir(dest_dir, 0755);
++		bool header = false;
++		for (int g = 0; g < ng; g++) {
++			r->games++;
++			char key[256];
++			norm(games[g], key, sizeof(key));
++			const char* hit = key[0] ? best_match(&l, games[g], key) : NULL;
++			if (!hit) {
++				r->missing++;
++				if (miss) {
++					if (!header) {
++						fprintf(miss, "\n[%s]\n", consoles[ci]);
++						header = true;
++					}
++					fprintf(miss, "%s\n", games[g]);
++				}
++				continue;
++			}
++			char dest[1200];
++			snprintf(dest, sizeof(dest), "%s/%s", dest_dir, hit);
++			struct stat st;
++			if (stat(dest, &st) == 0 && st.st_size > 0) {
++				r->already++;
++				continue;
++			}
++			char ef[600], en[600], url[1400];
++			enc(folder, ef, sizeof(ef));
++			enc(hit, en, sizeof(en));
++			snprintf(url, sizeof(url), "%s%s/%s", RAW_CHT, ef, en);
++			if (cb) {
++				char det[400];
++				snprintf(det, sizeof(det), "%s (%d/%d) — %s", consoles[ci], ci + 1, nc, hit);
++				cb(det, (ci * 100 + g * 100 / ng) / nc, ud);
++			}
++			if (wget_download_file(url, dest, NULL, NULL, NULL, NULL) > 0) {
++				r->added++;
++				if (man)
++					fprintf(man, "%s\n", dest);
++			} else {
++				remove(dest);
++				r->missing++;
++				if (miss) {
++					if (!header) {
++						fprintf(miss, "\n[%s]\n", consoles[ci]);
++						header = true;
++					}
++					fprintf(miss, "%s   (не скачалось)\n", games[g]);
++				}
++			}
++		}
++		listing_free(&l);
++		for (int g = 0; g < ng; g++)
++			free(games[g]);
++		free(games);
++	}
++	cJSON_Delete(top);
++	if (miss)
++		fclose(miss);
++	if (man)
++		fclose(man);
++	if (cb)
++		cb("", 100, ud);
++	return 0;
++}
+diff --git a/workspace/all/cheatdb/cheatdb_mine.h b/workspace/all/cheatdb/cheatdb_mine.h
+new file mode 100644
+index 0000000..2835ab2
+--- /dev/null
++++ b/workspace/all/cheatdb/cheatdb_mine.h
+@@ -0,0 +1,19 @@
++#pragma once
++// "Cheats for my games" (NX Redux RU): fetch only the .cht files of the games on
++// the card from libretro-database on GitHub; list the rest in Cheats/missing.txt.
++#include "cheatdb_data.h"
++
++typedef struct {
++	int games;			 // games looked at
++	int added;			 // cheat files downloaded now
++	int already;		 // already had their cheat file
++	int missing;		 // no cheats in the database (listed in Cheats/missing.txt)
++	int failed_consoles; // consoles whose list could not be fetched
++	char error[64];		 // "github" when GitHub could not be reached at all
++} CheatdbMineResult;
++
++// status: what is going on; pct: 0..100, or -1 for "busy".
++typedef void (*CheatdbMineProgress)(const char* status, int pct, void* ud);
++
++// roms: the card's Roms folder. 0 on success, -1 when GitHub could not be reached.
++int CheatdbMine_run(const CheatdbPaths* p, const char* roms, CheatdbMineProgress cb, void* ud, CheatdbMineResult* r);
 diff --git a/workspace/all/common/api.c b/workspace/all/common/api.c
 index bee8b4b..a38d4db 100644
 --- a/workspace/all/common/api.c
@@ -25423,10 +26213,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..40a5d6e
+index 0000000..a1a0670
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1615 @@
+@@ -0,0 +1,1634 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -25461,8 +26251,10 @@ index 0000000..40a5d6e
 +	{"A game's play time and achievements, in the menus and the Game Switcher.", "Время в игре и достижения в меню и переключателе игр."},
 +	{"A ring in the Main color around the selected item in every Grid layout.", "Рамка основного цвета вокруг выбранного элемента в сетке."},
 +	{"A secondary highlight color.", "Дополнительный цвет выделения."},
++	{"A: cheats only for the games on your card (quick). X: the whole database (256 MB).", "A — читы только для игр на вашей карте (быстро). X — вся база (256 МБ)."},
 +	{"ADD", "ДОБАВИТЬ"},
 +	{"ALBUM ARTIST", "ИСПОЛНИТЕЛЬ АЛЬБОМА"},
++	{"ALL", "ВСЯ БАЗА"},
 +	{"ANOTHER", "ДРУГАЯ"},
 +	{"API requests used today", "Использовано запросов API сегодня"},
 +	{"About", "Об устройстве"},
@@ -25582,10 +26374,12 @@ index 0000000..40a5d6e
 +	{"Change the device boot logo.", "Сменить логотип при включении."},
 +	{"Channels", "Каналы"},
 +	{"Cheat Database", "База читов"},
++	{"Cheat Sheets", "Шпаргалки"},
 +	{"Cheat database is up to date", "База читов актуальна"},
 +	{"Cheat database removed", "База читов удалена"},
 +	{"Cheats", "Читы"},
 +	{"Cheats disabled in Hardcore mode", "Читы отключены в режиме Hardcore"},
++	{"Cheats for my games", "Читы для моих игр"},
 +	{"Check credentials and connection.", "Проверьте логин и подключение."},
 +	{"Check for updates", "Проверить обновления"},
 +	{"Checking", "Проверка"},
@@ -25674,6 +26468,7 @@ index 0000000..40a5d6e
 +	{"Could not copy the host's saves.", "Не удалось скопировать сохранения хоста."},
 +	{"Could not determine download URL", "Не удалось определить адрес загрузки"},
 +	{"Could not listen for hosts.\n\nPlease try again.", "Не удалось начать поиск хостов.\n\nПопробуйте ещё раз."},
++	{"Could not reach GitHub (check WiFi)", "Не удалось связаться с GitHub (проверьте Wi-Fi)"},
 +	{"Could not reach the host.\n\nInvalid host address.", "Хост недоступен.\n\nНеверный адрес хоста."},
 +	{"Could not reach the host.\n\nMake sure the host is\nwaiting for a player.", "Хост недоступен.\n\nУбедитесь, что хост\nждёт игрока."},
 +	{"Could not refresh cloud status. Try again.", "Не удалось обновить статус. Попробуйте ещё раз."},
@@ -25879,6 +26674,7 @@ index 0000000..40a5d6e
 +	{"Find All Artwork", "Найти все обложки"},
 +	{"Find more stations at: fmstream.org", "Больше станций: fmstream.org"},
 +	{"Finding art files...", "Поиск картинок..."},
++	{"Finding cheats for your games...", "Ищу читы для ваших игр…"},
 +	{"Firmware version", "Версия прошивки"},
 +	{"Folder Tidy", "Порядок в папках"},
 +	{"Folder deleted", "Папка удалена"},
@@ -25913,6 +26709,7 @@ index 0000000..40a5d6e
 +	{"Game lists orientation", "Направление списков игр"},
 +	{"Game not recognized", "Игра не опознана"},
 +	{"Game too big to unzip", "Игра слишком большая для распаковки"},
++	{"Games without cheats are listed in Cheats/missing.txt. In a game: MENU > Options > Cheats.", "Игры без читов перечислены в файле Cheats/missing.txt. В игре: MENU → Параметры → Читы."},
 +	{"General", "Общие"},
 +	{"Generate mix", "Собрать микс"},
 +	{"Generic", "Общий"},
@@ -25966,6 +26763,7 @@ index 0000000..40a5d6e
 +	{"Image Viewer", "Фото"},
 +	{"Image too large", "Изображение слишком большое"},
 +	{"Images", "Изображения"},
++	{"In a game: MENU > Options > Cheats.", "В игре: MENU → Параметры → Читы."},
 +	{"In-game Notifications", "Уведомления в игре"},
 +	{"In-game shortcuts for every console", "Сочетания кнопок в играх"},
 +	{"Incorrect password", "Неверный пароль"},
@@ -26063,6 +26861,7 @@ index 0000000..40a5d6e
 +	{"Login check failed", "Ошибка проверки входа"},
 +	{"Logo", "Логотип"},
 +	{"Logout", "Выйти"},
++	{"Looking at cheat lists on GitHub…", "Смотрю списки читов на GitHub…"},
 +	{"Looking for games without artwork...", "Ищу игры без обложек…"},
 +	{"Low", "Низкое"},
 +	{"Lower values let the wallpaper show through main pills.", "Чем меньше, тем сильнее просвечивают обои."},
@@ -26073,6 +26872,7 @@ index 0000000..40a5d6e
 +	{"MORE", "ЕЩЁ"},
 +	{"MUTE", "ЗАГЛУШИТЬ"},
 +	{"MUTED: Will not show in notifications", "ЗАГЛУШЕНО: не будет в уведомлениях"},
++	{"MY GAMES", "МОИ ИГРЫ"},
 +	{"Magnitude", "Амплитуда"},
 +	{"Main color", "Основной цвет"},
 +	{"Main color opacity", "Прозрачность основного цвета"},
@@ -26161,11 +26961,14 @@ index 0000000..40a5d6e
 +	{"No achievements yet", "Достижений пока нет"},
 +	{"No art files found", "Картинки не найдены"},
 +	{"No art found", "Обложка не найдена"},
++	{"No audiobooks yet", "Аудиокниг пока нет"},
 +	{"No box art", "Нет обложки"},
 +	{"No cached games", "Нет скачанных игр"},
 +	{"No channels for this country", "Нет каналов для этой страны"},
 +	{"No channels saved", "Нет сохранённых каналов"},
 +	{"No cheat database installed", "База читов не установлена"},
++	{"No cheats installed yet", "Читы пока не установлены"},
++	{"No chiptunes yet", "Чиптюна пока нет"},
 +	{"No consoles found", "Консоли не найдены"},
 +	{"No countries", "Нет стран"},
 +	{"No downloads", "Нет загрузок"},
@@ -26325,6 +27128,8 @@ index 0000000..40a5d6e
 +	{"Pushing missing art", "Отправка недостающих обложек"},
 +	{"Pushing saves", "Отправка сохранений"},
 +	{"Pushing states", "Отправка состояний"},
++	{"Put NSF, SPC, GBS or VGM files in the Chiptune folder on your SD card", "Положите файлы NSF, SPC, GBS или VGM в папку Chiptune на карте"},
++	{"Put audiobooks in the Audiobooks folder on your SD card, one folder per book", "Положите аудиокниги в папку Audiobooks на карте — каждую книгу в свою папку"},
 +	{"Put both devices on the same Wi-Fi,\nthen pick Wi-Fi on both.", "Подключите оба устройства к одной сети Wi-Fi\nи выберите Wi-Fi на обоих."},
 +	{"QUEUE", "В ОЧЕРЕДЬ"},
 +	{"QUEUE ALL", "ВСЁ В ОЧЕРЕДЬ"},
@@ -26873,6 +27678,7 @@ index 0000000..40a5d6e
 +	{"[Missable]", "[Можно пропустить]"},
 +	{"[Progression]", "[Прохождение]"},
 +	{"[Win Condition]", "[Условие победы]"},
++	{"cheats added now", "добавлено сейчас"},
 +	{"curl not found", "curl не найден"},
 +	{"disabled", "выкл"},
 +	{"empty", "пусто"},
@@ -26880,8 +27686,11 @@ index 0000000..40a5d6e
 +	{"false", "нет"},
 +	{"file", "файл"},
 +	{"files", "файлов"},
++	{"games on the card", "игр на карте"},
++	{"games with cheats", "игр с читами"},
 +	{"image", "картинка"},
 +	{"images", "картинок"},
++	{"no cheats in the database", "нет читов в базе"},
 +	{"rsync daemon started, waiting for client...", "rsync запущен, ожидание клиента..."},
 +	{"to the other device's bottom port", "с нижним портом другого"},
 +	{"true", "да"},
@@ -29799,10 +30608,10 @@ index 0000000..69f8226
 +}
 diff --git a/workspace/all/handbook/hb_text.c b/workspace/all/handbook/hb_text.c
 new file mode 100644
-index 0000000..8490d19
+index 0000000..140e1cb
 --- /dev/null
 +++ b/workspace/all/handbook/hb_text.c
-@@ -0,0 +1,237 @@
+@@ -0,0 +1,243 @@
 +// Texts of the Handbook (NX Redux RU). Markup, one line each:
 +//   "# Heading"   a heading inside the page
 +//   "- text"      a bullet
@@ -29857,9 +30666,15 @@ index 0000000..8490d19
 +	"- Продолжить.\n"
 +	"- Сохранить и Загрузить — слоты сохранений со снимком экрана.\n"
 +	"- Параметры — экран, звук, управление и настройки эмулятора.\n"
-+	"- Читы — скачиваются прямо на приставке.\n"
++	"- Читы — сначала скачайте их: Приложения → База читов → «Мои игры».\n"
 +	"- Шпаргалка — коды и советы к игре из папки Guides.\n"
 +	"- Выход.\n"
++	"\n"
++	"# Читы для своих игр\n"
++	"Приложения → База читов → A «Мои игры»: скачает читы только для игр на вашей карте (с GitHub, быстро). Игры без читов окажутся в файле Cheats/missing.txt.\n"
++	"\n"
++	"# Шпаргалки\n"
++	"Приложения → Шпаргалки: покажет, для каких игр шпаргалок нет, и создаст файл Guides/my-games.txt с готовой просьбой. Отдайте этот файл целиком ИИ-чату (Claude, ChatGPT, Gemini) — он напишет шпаргалки, а вы положите их в Guides по путям из списка.\n"
 +	"\n"
 +	"# Выход из игры\n"
 +	"@MENU + SELECT|Быстро выйти из игры\n"
@@ -31095,7 +31910,7 @@ index 87765f1..04bec31 100644
  
  // Set toast message (called by modules returning to menu with a message)
 diff --git a/workspace/all/musicplayer/module_player.c b/workspace/all/musicplayer/module_player.c
-index 5a1ca91..57b8400 100644
+index 5a1ca91..eaebe8d 100644
 --- a/workspace/all/musicplayer/module_player.c
 +++ b/workspace/all/musicplayer/module_player.c
 @@ -19,6 +19,8 @@
@@ -31241,7 +32056,7 @@ index 5a1ca91..57b8400 100644
  
  			GFX_flip(screen);
  			dirty = 0;
-@@ -1054,6 +1113,13 @@ void PlayerModule_setResumePlaylistPath(const char* m3u_path) {
+@@ -1054,6 +1113,28 @@ void PlayerModule_setResumePlaylistPath(const char* m3u_path) {
  }
  
  // Run player restoring a saved resume state
@@ -31249,13 +32064,28 @@ index 5a1ca91..57b8400 100644
 +ModuleExitReason PlayerModule_runRoot(SDL_Surface* screen, const char* root) {
 +	snprintf(music_root, sizeof(music_root), "%s", root);
 +	mkdir(music_root, 493);
++	// Nothing in the new folder yet: books or chiptunes kept inside Music (as before
++	// these sections existed) are opened instead.
++	if (!Browser_hasAudioRecursive(music_root)) {
++		static const char* books[] = {"/Music/Аудиокниги", "/Music/Audiobooks", "/Music/audiobooks", "/Music/Книги", NULL};
++		static const char* chips[] = {"/Music/Чиптюн", "/Music/Chiptune", "/Music/chiptune", "/Music/Chiptunes", NULL};
++		const char** alt = strstr(root, "/Audiobooks") ? books : strstr(root, "/Chiptune") ? chips : NULL;
++		for (int i = 0; alt && alt[i]; i++) {
++			char p[256];
++			snprintf(p, sizeof(p), "%s%s", SDCARD_PATH, alt[i]);
++			if (Browser_hasAudioRecursive(p)) {
++				snprintf(music_root, sizeof(music_root), "%s", p);
++				break;
++			}
++		}
++	}
 +	return PlayerModule_run(screen);
 +}
 +
  ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState* resume) {
  	if (!resume)
  		return MODULE_EXIT_TO_MENU;
-@@ -1071,6 +1137,7 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
+@@ -1071,6 +1152,7 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
  		resume_playlist_path[0] = '\0';
  		resume_folder_path[0] = '\0';
  		// Initialize browser with saved folder
@@ -31263,7 +32093,7 @@ index 5a1ca91..57b8400 100644
  		init_player();
  		load_directory(resume->folder_path);
  
-@@ -1191,6 +1258,8 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
+@@ -1191,6 +1273,8 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
  				if (atp_toast && atp_toast[0]) {
  					UI_renderToast(screen, atp_toast, AddToPlaylist_getToastTime());
  				}
@@ -31286,10 +32116,18 @@ index 2446feb..1ab14dc 100644
  // Run the player directly with a pre-built playlist (used by PlaylistModule)
  // Enters playing state immediately, returns when user presses B or all tracks end.
 diff --git a/workspace/all/musicplayer/music_format.c b/workspace/all/musicplayer/music_format.c
-index a6bf624..2f5dad2 100644
+index a6bf624..411fb34 100644
 --- a/workspace/all/musicplayer/music_format.c
 +++ b/workspace/all/musicplayer/music_format.c
-@@ -26,5 +26,11 @@ AudioFormat MusicFormat_detect(const char* filepath) {
+@@ -19,12 +19,18 @@ AudioFormat MusicFormat_detect(const char* filepath) {
+ 		return AUDIO_FORMAT_OPUS;
+ 	if (strcasecmp(ext, "flac") == 0)
+ 		return AUDIO_FORMAT_FLAC;
+-	if (strcasecmp(ext, "m4a") == 0)
++	if (strcasecmp(ext, "m4a") == 0 || strcasecmp(ext, "m4b") == 0) // m4b: the audiobook flavour of m4a (NX Redux RU)
+ 		return AUDIO_FORMAT_M4A;
+ 	if (strcasecmp(ext, "aac") == 0)
+ 		return AUDIO_FORMAT_AAC;
  	if (strcasecmp(ext, "mod") == 0 || strcasecmp(ext, "xm") == 0 ||
  		strcasecmp(ext, "s3m") == 0 || strcasecmp(ext, "it") == 0)
  		return AUDIO_FORMAT_MOD;
@@ -31513,6 +32351,43 @@ index b42c748..98d026d 100644
  
  	GFX_clear(screen);
  	ListView* v = &main_menu_view;
+diff --git a/workspace/all/musicplayer/ui_music.c b/workspace/all/musicplayer/ui_music.c
+index ea06ddf..b32896f 100644
+--- a/workspace/all/musicplayer/ui_music.c
++++ b/workspace/all/musicplayer/ui_music.c
+@@ -108,10 +108,19 @@ void render_browser(SDL_Surface* screen, IndicatorType show_setting, BrowserCont
+ 	}
+ 	UI_renderMenuBar(screen, header_title);
+ 
+-	// Empty state at root: no playable music anywhere
++	// Empty state at root: no playable music anywhere (the hint names the section's own folder)
++	const char* empty_t = "No music files found";
++	const char* empty_s = "Add music to /Music on your SD card";
++	if (strstr(browser->current_path, "/Audiobooks")) {
++		empty_t = "No audiobooks yet";
++		empty_s = "Put audiobooks in the Audiobooks folder on your SD card, one folder per book";
++	} else if (strstr(browser->current_path, "/Chiptune")) {
++		empty_t = "No chiptunes yet";
++		empty_s = "Put NSF, SPC, GBS or VGM files in the Chiptune folder on your SD card";
++	}
+ 	if (Browser_countAudioFiles(browser) == 0 && !Browser_hasParent(browser)) {
+ 		if (!Browser_hasAudioRecursive(browser->current_path)) {
+-			UI_renderEmptyState(screen, "No music files found", "Add music to /Music on your SD card", NULL);
++			UI_renderEmptyState(screen, empty_t, empty_s, NULL);
+ 			return;
+ 		}
+ 	}
+@@ -123,8 +132,8 @@ void render_browser(SDL_Surface* screen, IndicatorType show_setting, BrowserCont
+ 	v->get_row = browser_get_row;
+ 	v->ctx = browser;
+ 	v->list_id = (const void*)browser->entries;
+-	v->empty_title = "No music files found";
+-	v->empty_subtitle = "Add music to /Music on your SD card";
++	v->empty_title = empty_t;
++	v->empty_subtitle = empty_s;
+ 	v->hint_pairs = (char*[]){"B", "BACK", "A", "SELECT", NULL};
+ 	UI_listViewRender(v, screen);
+ }
 diff --git a/workspace/all/musicplayer/ui_podcast.c b/workspace/all/musicplayer/ui_podcast.c
 index c63905b..a1a2473 100644
 --- a/workspace/all/musicplayer/ui_podcast.c
@@ -31553,7 +32428,7 @@ index d7a729f..687c5f2 100644
  CC = $(CROSS_COMPILE)gcc
  CFLAGS  += $(OPT)
 diff --git a/workspace/all/nextui/content.c b/workspace/all/nextui/content.c
-index 36c7bc9..f035338 100644
+index 36c7bc9..a4e47b5 100644
 --- a/workspace/all/nextui/content.c
 +++ b/workspace/all/nextui/content.c
 @@ -9,6 +9,7 @@
@@ -31588,6 +32463,39 @@ index 36c7bc9..f035338 100644
  		if (!alias && use_arcade && entry->type == ENTRY_ROM)
  			alias = (char*)arcadeName(entry->path);
  		if (alias) {
+@@ -530,7 +544,7 @@ int isConsoleDir(char* path) {
+ 
+ // Bump this whenever the index-building logic changes, so existing caches are
+ // rebuilt once after an upgrade without users clearing them.
+-#define CACHE_SCHEMA_TAG "romindex-v7"
++#define CACHE_SCHEMA_TAG "romindex-v7-ru1"
+ static uint64_t fnv1a64(const char* str) {
+ 	uint64_t h = 0xCBF29CE484222325ULL;
+ 	for (; *str; str++)
+@@ -598,6 +612,23 @@ static uint64_t cacheSourcesFingerprint(void) {
+ 		snprintf(path, sizeof(path), "%s/%s", ROMS_PATH, dp->d_name);
+ 		if (stat(path, &st) == 0 && S_ISDIR(st.st_mode)) {
+ 			fingerprintMix(&fp, path);
++			// NX Redux RU: whether the folder has any game. Windows doesn't bump a FAT/exFAT
++			// folder's mtime when files are copied into it from a PC, so a console folder that
++			// shipped empty (Neo Geo CD, CPS, MAME...) would otherwise stay hidden after games
++			// were added; this costs one readdir per console folder.
++			{
++				DIR* cd = opendir(path);
++				int has = 0;
++				if (cd) {
++					struct dirent* ce;
++					while (!has && (ce = readdir(cd)) != NULL)
++						if (!hide(ce->d_name))
++							has = 1;
++					closedir(cd);
++				}
++				if (has)
++					fp += fnv1a64(path) * 0x2545F4914F6CDD1DULL;
++			}
+ 			// per-console map.txt: appearing, vanishing, or being edited all
+ 			// change the fingerprint (a missing file is a stable contribution)
+ 			snprintf(map_path, sizeof(map_path), "%s/map.txt", path);
 diff --git a/workspace/all/nextui/controller_art_model.c b/workspace/all/nextui/controller_art_model.c
 index 34163c5..197ea1d 100644
 --- a/workspace/all/nextui/controller_art_model.c
@@ -31762,7 +32670,7 @@ index dad976c..2aa4602 100644
  
  	// Now safe to free surfaces after GPU threads are stopped
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..c2dfe12 100644
+index 3eed737..55a52cf 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -31846,7 +32754,7 @@ index 3eed737..c2dfe12 100644
  	int pad = NX_DPF(TOOL_PAD_DP * s);
  	int icon_px = t->carousel ? (int)(r.h * CAROUSEL_TOOL_ICON_SHARE + 0.5f) : NX_DPF(TOOL_ICON_DP * s);
  	// the icon by what it shows: its pixels one height on every tile (Tiles_toolIconSized), a wide one capped and centred
-@@ -1119,12 +1167,34 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1167,35 @@ const char* Tiles_toolIcon(const char* pak_name) {
  		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
@@ -31856,6 +32764,7 @@ index 3eed737..c2dfe12 100644
 +		{"What to Play", "menu_icon_dice.png"},
 +		{"Folder Tidy", "menu_icon_tidy.png"},
 +		{"Handbook", "menu_icon_handbook.png"},
++		{"Cheat Sheets", "menu_icon_sheets.png"},
 +		{"Themes", "menu_icon_themes.png"},
 +		{"Clock", "menu_icon_clock.png"},
 +		{"Reader", "menu_icon_reader.png"},
