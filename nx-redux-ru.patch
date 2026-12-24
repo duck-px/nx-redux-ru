@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index bc29e47..821b892 100644
+index bc29e47..d6c4182 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -178,6 +178,14 @@ ifneq (,$(filter $(PLATFORM),tg5040 tg5050))
@@ -17,22 +17,24 @@ index bc29e47..821b892 100644
  	# Netplay pre-launch wizard (run bare off PATH by netplay-prelaunch.sh and the
  	# DC/N64 netplay helpers);
  	# gated here, not with the other SYSTEM bin copies, because it is only built
-@@ -277,6 +285,9 @@ cores: # TODO: can't assume every platform will have the same stock cores (platf
+@@ -277,6 +285,11 @@ cores: # TODO: can't assume every platform will have the same stock cores (platf
  	cp ./workspace/$(PLATFORM)/cores/output/licenses/race.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/NGPC.pak/LICENSE-race.txt
  	cp ./workspace/$(PLATFORM)/cores/output/fbneo_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/FBN.pak
  	cp ./workspace/$(PLATFORM)/cores/output/licenses/fbneo.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/FBN.pak/LICENSE-fbneo.txt
-+	# Neo Geo CD (Russian Edition+)
-+	cp ./workspace/$(PLATFORM)/cores/output/neocd_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/NEOCD.pak
-+	cp ./workspace/$(PLATFORM)/cores/output/licenses/neocd.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/NEOCD.pak/LICENSE-neocd.txt
++	# Neo Geo CD and MAME 2003-Plus (Russian Edition+): copied when their builds succeeded
++	-[ -f ./workspace/$(PLATFORM)/cores/output/neocd_libretro.so ] && cp ./workspace/$(PLATFORM)/cores/output/neocd_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/NEOCD.pak
++	-[ -f ./workspace/$(PLATFORM)/cores/output/licenses/neocd.txt ] && cp ./workspace/$(PLATFORM)/cores/output/licenses/neocd.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/NEOCD.pak/LICENSE-neocd.txt
++	-[ -f ./workspace/$(PLATFORM)/cores/output/mame2003_plus_libretro.so ] && cp ./workspace/$(PLATFORM)/cores/output/mame2003_plus_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/MAME.pak
++	-[ -f ./workspace/$(PLATFORM)/cores/output/licenses/mame2003_plus.txt ] && cp ./workspace/$(PLATFORM)/cores/output/licenses/mame2003_plus.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/MAME.pak/LICENSE-mame2003_plus.txt
  	cp ./workspace/$(PLATFORM)/cores/output/mednafen_supafaust_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/SUPA.pak
  	cp ./workspace/$(PLATFORM)/cores/output/licenses/mednafen_supafaust.txt ./build/SYSTEM/$(PLATFORM)/paks/Emus/SUPA.pak/LICENSE-mednafen_supafaust.txt
  	cp ./workspace/$(PLATFORM)/cores/output/mednafen_vb_libretro.so ./build/SYSTEM/$(PLATFORM)/paks/Emus/VB.pak
-@@ -546,7 +557,7 @@ package: tidy
+@@ -546,7 +559,7 @@ package: tidy
  		\
  		echo "  creating release zip"; \
  		cd ./build/BASE && zip -r ../../releases/$(RELEASE_NAME)-$$dev.zip \
 -			Bios Cheats Collections Emus Favorites Music Overlays \
-+			Bios Cheats Collections Emus Favorites Guides Music Overlays \
++			Audiobooks Bios Cheats Chiptune Collections Emus Favorites Guides Music Overlays \
  			"Recently Played" Roms Saves Shaders Tools trimui Videos *.pakz README.txt \
  			-x '*/720p/*' -x '*/768p/*' -x 'Emus/shared/*' \
  			&& cd ../..; \
@@ -432,10 +434,10 @@ index 0000000..e6736e8
 +%s | %s	{1} | {2}
 diff --git a/scripts/i18n/ru.tsv b/scripts/i18n/ru.tsv
 new file mode 100644
-index 0000000..2cb220c
+index 0000000..900b594
 --- /dev/null
 +++ b/scripts/i18n/ru.tsv
-@@ -0,0 +1,1474 @@
+@@ -0,0 +1,1476 @@
 +# NX Redux — Russian UI phrases. Format: English<TAB>Russian. \n = new line. Lines starting with # are comments.
 +# ===== Common words / values =====
 +On	Вкл
@@ -685,9 +687,9 @@ index 0000000..2cb220c
 +Game lists alignment	Выравнивание списков игр
 +Which side a vertical game list's stack sits on; its details take the other side.	С какой стороны стоит вертикальный список; подробности — с другой.
 +List art	Картинка в списке
-+The picture behind the List. Mix, 2D box art and Wheel come from Artwork Manager > Settings. None shows a plain list with no picture or background.	Картинка за списком. Микс, 2D-обложка и логотип берутся из «Менеджер обложек > Настройки». «Нет» — простой список без картинки.
++The picture behind the List. Mix, 2D box art and Wheel come from Artwork Manager > Settings. None shows a plain list with no picture or background.	Картинка за списком. Микс, 2D-обложка и логотип берутся из «Обложки > Настройки». «Нет» — простой список без картинки.
 +Backdrop art	Картинки ленты
-+The pictures in the Backdrop's row. 2D box art and Wheel come from Artwork Manager > Settings.	Картинки в ленте. 2D-обложка и логотип берутся из «Менеджер обложек > Настройки».
++The pictures in the Backdrop's row. 2D box art and Wheel come from Artwork Manager > Settings.	Картинки в ленте. 2D-обложка и логотип берутся из «Обложки > Настройки».
 +Grid selection ring	Рамка выбора в сетке
 +A ring in the Main color around the selected item in every Grid layout.	Рамка основного цвета вокруг выбранного элемента в сетке.
 +Extra info	Доп. информация
@@ -988,7 +990,7 @@ index 0000000..2cb220c
 +Recent	Недавние
 +Recents	Недавние
 +Building mix...	Сборка микса...
-+Artwork Manager	Менеджер обложек
++Artwork Manager	Обложки
 +Next: 	Далее: 
 +The name can't be empty.	Имя не может быть пустым.
 +The name can't start with a dot.	Имя не может начинаться с точки.
@@ -1036,7 +1038,7 @@ index 0000000..2cb220c
 +This month	В этом месяце
 + achievements	 достижений
 +Most played	Чаще всего
-+Game Tracker	Учёт игрового времени
++Game Tracker	Игровое время
 +# ===== Shared (common) =====
 +Quicksave created,\npowering off	Быстрое сохранение создано,\nвыключение
 +Powering off	Выключение
@@ -1274,10 +1276,10 @@ index 0000000..2cb220c
 +1 point	1 очко
 +# ===== Tool names =====
 +Device Sync	Синхронизация
-+Emulator Settings	Настройки эмуляторов
++Emulator Settings	Эмуляторы
 +Files	Файлы
-+Image Viewer	Просмотр фото
-+Media Player	Видеоплеер
++Image Viewer	Фото
++Media Player	Видео
 +Music Player	Музыка
 +Xtra Games (EXTRAS)	Доп. игры (EXTRAS)
 +# ===== Xtras =====
@@ -1536,14 +1538,14 @@ index 0000000..2cb220c
 +No screenshot	Нет скриншота
 +No box art	Нет обложки
 +Optimize images	Оптимизировать картинки
-+Artwork Manager | Library	Менеджер обложек | Библиотека
++Artwork Manager | Library	Обложки | Библиотека
 +No systems found	Консоли не найдены
 +Add ROMs to your SD card	Добавьте игры на SD-карту
 +No ROMs found	Игры не найдены
-+Artwork Manager | Progress	Менеджер обложек | Прогресс
++Artwork Manager | Progress	Обложки | Прогресс
 +Queue is empty	Очередь пуста
 +Add ROMs from Library	Добавьте игры из библиотеки
-+Artwork Manager | Settings	Менеджер обложек | Настройки
++Artwork Manager | Settings	Обложки | Настройки
 +Always downloaded	Скачивается всегда
 +Also download the flat 2D box art	Скачивать также плоскую 2D-обложку
 +Needed by Generate mix	Нужно для «Собрать микс»
@@ -1572,7 +1574,7 @@ index 0000000..2cb220c
 +Reset artwork?	Сбросить обложки?
 +Deletes downloaded images only	Удаляются только скачанные картинки
 +Reset complete	Сброс завершён
-+Artwork Manager | Optimize images	Менеджер обложек | Оптимизация
++Artwork Manager | Optimize images	Обложки | Оптимизация
 +Optimize images?	Оптимизировать картинки?
 +Shrinks the art files on the card to 256 colours. They look the same on screen and take far less space. This can't be undone.	Сжимает картинки на карте до 256 цветов. На экране выглядят так же, а места занимают гораздо меньше. Отменить нельзя.
 +Finding art files...	Поиск картинок...
@@ -1648,14 +1650,14 @@ index 0000000..2cb220c
 +Browse Channels	Каналы
 +Remove Channel	Удалить канал
 +Play from Start	Сначала
-+Media Player | Online TV	Видеоплеер | Онлайн-ТВ
++Media Player | Online TV	Видео | Онлайн-ТВ
 +No channels saved	Нет сохранённых каналов
 +Press A to browse channels	Нажмите A, чтобы выбрать каналы
-+Media Player | Browse Channels	Видеоплеер | Каналы
++Media Player | Browse Channels	Видео | Каналы
 +Couldn't load channel list	Не удалось загрузить список каналов
 +Press MENU to refresh, or check Wi-Fi	Нажмите MENU для обновления или проверьте Wi-Fi
 +Channels	Каналы
-+Media Player | Videos	Видеоплеер | Видео
++Media Player | Videos	Видео | Видео
 +Videos	Видео
 +No videos found	Видео не найдено
 +Add videos to /Videos on your SD card	Добавьте видео в папку /Videos на SD-карте
@@ -1894,7 +1896,7 @@ index 0000000..2cb220c
 +false	нет
 +File Transfer	Передача файлов
 +Lights pulse with the music	Подсветка мигает и меняет цвет под музыку
-+Game Check	Проверка игр и BIOS
++Game Check	Проверка игр
 +Card Cleanup	Уборка карты
 +What to Play	Во что поиграть?
 +ANOTHER	ДРУГАЯ
@@ -1910,7 +1912,30 @@ index 0000000..2cb220c
 +TIDY UP	НАВЕСТИ ПОРЯДОК
 +Neo Geo CD	Neo Geo CD
 +Handbook	Справочник
++Audiobooks	Аудиокниги
++Chiptune	Чиптюн
+diff --git a/skeleton/BASE/Audiobooks/.keep b/skeleton/BASE/Audiobooks/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Bios/CPS1/.keep b/skeleton/BASE/Bios/CPS1/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Bios/CPS2/.keep b/skeleton/BASE/Bios/CPS2/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Bios/CPS3/.keep b/skeleton/BASE/Bios/CPS3/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Bios/MAME/.keep b/skeleton/BASE/Bios/MAME/.keep
+new file mode 100644
+index 0000000..e69de29
 diff --git a/skeleton/BASE/Bios/NEOCD/neocd/.keep b/skeleton/BASE/Bios/NEOCD/neocd/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Bios/NEOGEO/.keep b/skeleton/BASE/Bios/NEOGEO/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Chiptune/.keep b/skeleton/BASE/Chiptune/.keep
 new file mode 100644
 index 0000000..e69de29
 diff --git a/skeleton/BASE/Guides/FC/Battle City.txt b/skeleton/BASE/Guides/FC/Battle City.txt
@@ -2067,10 +2092,40 @@ index 0000000..57b35e0
 +# Йоши
 +Синий Йоши летает, жёлтый — топчет землю, красный — плюётся огнём
 +(если держит во рту панцирь соответствующего цвета).
+diff --git a/skeleton/BASE/Roms/Arcade CPS-1 (CPS1)/.keep b/skeleton/BASE/Roms/Arcade CPS-1 (CPS1)/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Roms/Arcade CPS-2 (CPS2)/.keep b/skeleton/BASE/Roms/Arcade CPS-2 (CPS2)/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Roms/Arcade CPS-3 (CPS3)/.keep b/skeleton/BASE/Roms/Arcade CPS-3 (CPS3)/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Roms/Arcade MAME (MAME)/.keep b/skeleton/BASE/Roms/Arcade MAME (MAME)/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Roms/Arcade Neo-Geo (NEOGEO)/.keep b/skeleton/BASE/Roms/Arcade Neo-Geo (NEOGEO)/.keep
+new file mode 100644
+index 0000000..e69de29
 diff --git a/skeleton/BASE/Roms/Neo Geo CD (NEOCD)/.keep b/skeleton/BASE/Roms/Neo Geo CD (NEOCD)/.keep
 new file mode 100644
 index 0000000..e69de29
+diff --git a/skeleton/BASE/Saves/CPS1/.keep b/skeleton/BASE/Saves/CPS1/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Saves/CPS2/.keep b/skeleton/BASE/Saves/CPS2/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Saves/CPS3/.keep b/skeleton/BASE/Saves/CPS3/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Saves/MAME/.keep b/skeleton/BASE/Saves/MAME/.keep
+new file mode 100644
+index 0000000..e69de29
 diff --git a/skeleton/BASE/Saves/NEOCD/.keep b/skeleton/BASE/Saves/NEOCD/.keep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/skeleton/BASE/Saves/NEOGEO/.keep b/skeleton/BASE/Saves/NEOGEO/.keep
 new file mode 100644
 index 0000000..e69de29
 diff --git a/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json b/skeleton/SYSTEM/osd/common/widgets/slider_backlight/config.json
@@ -3757,6 +3812,343 @@ d{<-y=JLBcz`h@t6Y5)Mh#L(h&g}&?EzX3jIEKUFb
 literal 0
 HcmV?d00001
 
+diff --git a/skeleton/SYSTEM/res/menu/menu_logo_cps1.png b/skeleton/SYSTEM/res/menu/menu_logo_cps1.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..fba6c35c521979be1e9a31ac10040f32124d0a65
+GIT binary patch
+literal 3791
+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
+SjsCx~0-&iiy7rR$!~X&o$R&RO
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_logo_cps2.png b/skeleton/SYSTEM/res/menu/menu_logo_cps2.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0492041a449476b3e4e0273c2c133dc369904739
+GIT binary patch
+literal 4438
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_logo_cps3.png b/skeleton/SYSTEM/res/menu/menu_logo_cps3.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..a9de5d7ac2d90d0ba1517fafd5bd85048e56d11e
+GIT binary patch
+literal 4638
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_logo_mame.png b/skeleton/SYSTEM/res/menu/menu_logo_mame.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..44753dbd030a839867b1827d6562d6e543770476
+GIT binary patch
+literal 2818
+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
+
+literal 0
+HcmV?d00001
+
 diff --git a/skeleton/SYSTEM/res/menu/menu_logo_neocd.png b/skeleton/SYSTEM/res/menu/menu_logo_neocd.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..624765978f4905a4861a6150ded2307c9189f92a
@@ -3879,6 +4271,96 @@ z4uejIvluGmIg&ZTQ(qg>D%gn7*a%13TK~}p-Rgsy#bZL=n(q?9YTQ~0i)yCLr*wB9
 zDZ;(y{&k=f1kC8`tod%Ss-fkie6cu->c@JRp)a!1TTnjrUOdHrm~PD3;^Gx6JOEMU
 zqb6JR$#_fEnV2A9B2H6y0F~4qz2KlH5w4j2&$)QajiYu<anO_q*q#Xh0063Gq*<x%
 H81w%C2SL%Y
+
+literal 0
+HcmV?d00001
+
+diff --git a/skeleton/SYSTEM/res/menu/menu_logo_neogeo.png b/skeleton/SYSTEM/res/menu/menu_logo_neogeo.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..474c9a3cf88d34772d59dc7fb6ea78689feb9bf3
+GIT binary patch
+literal 4271
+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
 
 literal 0
 HcmV?d00001
@@ -7289,6 +7771,516 @@ index c5d1a5d..9ac353d 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brick.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brick.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brick.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brickpro.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brickpro.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default-brickpro.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/launch.sh
+new file mode 100755
+index 0000000..b511319
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/launch.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/netplay b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/options.sh
+new file mode 100755
+index 0000000..0edf36a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS1.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-1 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-1 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brick.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brick.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brick.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brickpro.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brickpro.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default-brickpro.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/launch.sh
+new file mode 100755
+index 0000000..b511319
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/launch.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/netplay b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/options.sh
+new file mode 100755
+index 0000000..13d2fa9
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS2.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-2 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-2 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brick.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brick.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brick.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brickpro.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brickpro.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default-brickpro.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/launch.sh
+new file mode 100755
+index 0000000..b511319
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/launch.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/netplay b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/options.sh
+new file mode 100755
+index 0000000..a01b85b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/CPS3.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-3 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-3 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh
 index c40fc4b..59afd1e 100755
 --- a/skeleton/SYSTEM/tg5040/paks/Emus/DC.pak/options.sh
@@ -7498,6 +8490,124 @@ index ba12072..d53daf4 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/default.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/default.cfg
+new file mode 100644
+index 0000000..8b08cbc
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/default.cfg
+@@ -0,0 +1,16 @@
++minarch_screen_scaling = Aspect
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind B Button = B
++bind A Button = A
++bind Y Button = Y
++bind X Button = X
++bind L1 Button = L1
++bind R1 Button = R1
++bind L2 Button = L2
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh
+new file mode 100755
+index 0000000..cd7154a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++
++EMU_EXE=mame2003_plus
++CORES_PATH=$(dirname "$0")
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/options.sh
+new file mode 100755
+index 0000000..b956264
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade MAME (mame2003_plus)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=mame2003_plus
++CORES_PATH="$(dirname "$0")"
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade MAME (mame2003_plus)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh
 index cc58131..0e1af1b 100755
 --- a/skeleton/SYSTEM/tg5040/paks/Emus/MD.pak/options.sh
@@ -7687,6 +8797,176 @@ index 0000000..18027a5
 +        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
 +        --minarch-dir "$CONFIG_DIR" \
 +        --game "Neo Geo CD (neocd)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brick.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brick.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brick.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brickpro.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brickpro.cfg
+new file mode 100755
+index 0000000..65a012b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default-brickpro.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default.cfg b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh
+new file mode 100755
+index 0000000..b511319
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/netplay b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/options.sh
+new file mode 100755
+index 0000000..3b54294
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade Neo-Geo (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade Neo-Geo (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
 +fi
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NGP.pak/options.sh
 index e4ac44c..ff925a6 100755
@@ -8088,13 +9368,18 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-index 833c477..8b93ada 100755
+index 833c477..5ddcfcd 100755
 --- a/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5040/paks/MinUI.pak/launch.sh
-@@ -98,6 +98,18 @@ syslogd -S
+@@ -98,6 +98,23 @@ syslogd -S
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
++# NX Redux RU: the Russian names tool got a shorter name (ru15)
++if [ -d "$SDCARD_PATH/Tools/Русские названия игр.pak" ] && [ ! -d "$SDCARD_PATH/Tools/Русские названия.pak" ]; then
++	mv "$SDCARD_PATH/Tools/Русские названия игр.pak" "$SDCARD_PATH/Tools/Русские названия.pak"
++fi
++
 +# NX Redux RU: animated boot screen until the launcher is up (killed with the
 +# other show2 below). Off with .userdata/shared/boot-anim-off (Themes app).
 +if [ ! -f "$SHARED_USERDATA_PATH/boot-anim-off" ] && [ ! -f /tmp/nx_boot_anim ]; then
@@ -8225,15 +9510,17 @@ index 0000000..6c184dd
 +./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..97a46ab
+index 0000000..017e9b9
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,20 @@
 +#!/bin/sh
 +# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
 +# runs it once. No network.
 +set -u
-+TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия.pak"
++OLD_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak" # the name before ru15
++rm -rf "$OLD_PAK"
 +fail() { echo "ERROR: $1"; exit 1; }
 +echo "@20 Копирую инструмент..."
 +mkdir -p "$TOOLS_PAK" || fail "cannot create the pak"
@@ -8249,7 +9536,7 @@ index 0000000..97a46ab
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..e533de6
+index 0000000..2dd26bc
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -8257,10 +9544,10 @@ index 0000000..e533de6
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24c
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
++version=2026-12-24d
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
-+done_msg=Готово. Новые игры: Приложения → Русские названия игр
++done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
 index 0000000..4f06566
@@ -9477,15 +10764,17 @@ index 0000000..e2f000a
 +TMNT	Черепашки-ниндзя
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
-index 0000000..cae1602
+index 0000000..8049d67
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +#!/bin/sh
 +# Xtras catalog: remove Russian game titles - only the lines this tool added.
 +set -u
 +: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
-+TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия.pak"
++OLD_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak" # the name before ru15
++rm -rf "$OLD_PAK"
 +echo "@20 Убираю русские названия..."
 +if [ -f "$TOOLS_PAK/apply.sh" ]; then
 +	SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" remove >/dev/null
@@ -9752,6 +11041,393 @@ index c5d1a5d..9ac353d 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/default.cfg b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/launch.sh
+new file mode 100755
+index 0000000..a8578db
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/launch.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
++. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
++nx_gpu_shader_boost
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/netplay b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/options.sh
+new file mode 100755
+index 0000000..0edf36a
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS1.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-1 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-1 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/default.cfg b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/launch.sh
+new file mode 100755
+index 0000000..a8578db
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/launch.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
++. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
++nx_gpu_shader_boost
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/netplay b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/options.sh
+new file mode 100755
+index 0000000..13d2fa9
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS2.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-2 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-2 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/default.cfg b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/launch.sh
+new file mode 100755
+index 0000000..a8578db
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/launch.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
++. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
++nx_gpu_shader_boost
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/netplay b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/options.sh
+new file mode 100755
+index 0000000..a01b85b
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/CPS3.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade CPS-3 (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade CPS-3 (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh
 index c40fc4b..59afd1e 100755
 --- a/skeleton/SYSTEM/tg5050/paks/Emus/DC.pak/options.sh
@@ -9961,6 +11637,127 @@ index ba12072..d53daf4 100755
  fi
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/default.cfg b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/default.cfg
+new file mode 100644
+index 0000000..8b08cbc
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/default.cfg
+@@ -0,0 +1,16 @@
++minarch_screen_scaling = Aspect
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind B Button = B
++bind A Button = A
++bind Y Button = Y
++bind X Button = X
++bind L1 Button = L1
++bind R1 Button = R1
++bind L2 Button = L2
++bind R2 Button = R2
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh
+new file mode 100755
+index 0000000..5671043
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++
++EMU_EXE=mame2003_plus
++CORES_PATH=$(dirname "$0")
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
++. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
++nx_gpu_shader_boost
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/options.sh
+new file mode 100755
+index 0000000..b956264
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade MAME (mame2003_plus)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=mame2003_plus
++CORES_PATH="$(dirname "$0")"
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade MAME (mame2003_plus)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh
 index cc58131..0e1af1b 100755
 --- a/skeleton/SYSTEM/tg5050/paks/Emus/MD.pak/options.sh
@@ -10153,6 +11950,135 @@ index 0000000..18027a5
 +        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
 +        --minarch-dir "$CONFIG_DIR" \
 +        --game "Neo Geo CD (neocd)" 2>> "$LOGS_PATH/emu-options.txt"
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/default.cfg b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/default.cfg
+new file mode 100755
+index 0000000..f940d7e
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/default.cfg
+@@ -0,0 +1,16 @@
++-fbneo-vertical-mode = disabled
++
++bind Up = UP
++bind Down = DOWN
++bind Left = LEFT
++bind Right = RIGHT
++bind Select = SELECT
++bind Start = START
++bind X Button = X
++bind Y Button = Y
++bind B Button = B
++bind A Button = A
++bind L1 Button = L1
++bind L2 Button = L2
++bind R1 Button = R1
++bind R2 Button = R2
+\ No newline at end of file
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh
+new file mode 100755
+index 0000000..a8578db
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++###############################
++
++EMU_TAG=$(basename "$(dirname "$0")" .pak)
++ROM="$1"
++HOME="$USERDATA_PATH"
++cd "$HOME"
++. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
++. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
++nx_gpu_shader_boost
++minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
++if [ -f /tmp/netplay_session ]; then
++	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
++fi
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/netplay b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/netplay
+new file mode 100644
+index 0000000..a0c12fd
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/netplay
+@@ -0,0 +1 @@
++nxredux marker: this pak supports "Y = Launch with Netplay" from the game list
+diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/options.sh
+new file mode 100755
+index 0000000..3b54294
+--- /dev/null
++++ b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/options.sh
+@@ -0,0 +1,69 @@
++#!/bin/sh
++# NAME: Arcade Neo-Geo (fbneo)
++# Pre-launch options editor entry point (minarch core options). Its existence
++# is the capability marker nxredux probes for the "Emulator Options"
++# context-menu entry, and the Emulator Settings picker lists it.
++# Usage: options.sh [rom-path]   (no arg: edit the console-wide config)
++
++EMU_EXE=fbneo
++CORES_PATH="$(dirname "$0")/../FBN.pak" # shares FinalBurn Neo with Arcade (FBN)
++
++###############################
++
++PAK_DIR="$(dirname "$0")"
++EMU_TAG="$(basename "$PAK_DIR" .pak)"
++CORE="$CORES_PATH/${EMU_EXE}_libretro.so"
++CORE_BASE="$(basename "$CORE")"
++CORE_NAME="${CORE_BASE%_*}"
++CONFIG_DIR="$USERDATA_PATH/$EMU_TAG-$CORE_NAME"
++CACHE="$CONFIG_DIR/options.json"
++BIOS_DIR="$SDCARD_PATH/Bios/$EMU_TAG"
++mkdir -p "$CONFIG_DIR"
++
++# Schema cache: regenerate when missing, older than the core .so, or older than
++# the BIOS dir. The BIOS-dir check lets cores that build option lists by
++# scanning 'system' (e.g. PUAE's Kickstart ROM list) pick up ROMs added after
++# the cache was written. BIOS_DIR is passed to the dump so the core scans the
++# real dir instead of /tmp. A failed dump leaves any existing (stale) cache
++# usable; with no cache at all options.elf shows its "Settings unavailable"
++# message.
++# Labels are cached in the UI language (Russian unless .userdata/shared/lang-en exists, see i18n.h): a cache
++# written in the other language is regenerated.
++UI_LANG=ru
++[ -f "$SDCARD_PATH/.userdata/shared/lang-en" ] && UI_LANG=en
++if [ "$(cat "$CONFIG_DIR/options.lang" 2>/dev/null)" != "$UI_LANG" ] || [ ! -f "$CACHE" ] || [ "$CORE" -nt "$CACHE" ] || { [ -d "$BIOS_DIR" ] && [ "$BIOS_DIR" -nt "$CACHE" ]; }; then
++    minarch.elf --dump-options "$CORE" "$CACHE" "$BIOS_DIR" >> "$LOGS_PATH/emu-options.txt" 2>&1 && echo "$UI_LANG" > "$CONFIG_DIR/options.lang"
++fi
++
++# Read-only lower layers, device variant preferred (mirrors Config_load,
++# ma_config.c). The user tier's strict -$DEVICE suffix is handled
++# inside options.elf.
++SYS_CFG="$SYSTEM_PATH/system.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$SYSTEM_PATH/system-$DEVICE.cfg" ] && SYS_CFG="$SYSTEM_PATH/system-$DEVICE.cfg"
++DEF_CFG="$PAK_DIR/default.cfg"
++[ -n "${DEVICE:-}" ] && [ -f "$PAK_DIR/default-$DEVICE.cfg" ] && DEF_CFG="$PAK_DIR/default-$DEVICE.cfg"
++
++# Per-game key: minarch's alt_name — the basename WITH extension, collapsed
++# to the folder-named .m3u for multi-disc folder games (ma_game.c, M3U_findForRom).
++nx_minarch_alt_name() {
++    _dir="$(dirname "$1")"
++    _dirbase="${_dir##*/}"
++    if [ -f "$_dir/$_dirbase.m3u" ]; then
++        printf '%s.m3u' "$_dirbase"
++    else
++        printf '%s' "${1##*/}"
++    fi
++}
++
++if [ -n "${1:-}" ]; then
++    ALT="$(nx_minarch_alt_name "$1")"
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" --minarch-game "$ALT" \
++        --game "$ALT" 2>> "$LOGS_PATH/emu-options.txt"
++else
++    options.elf --json "$CACHE" \
++        --minarch-system "$SYS_CFG" --minarch-default "$DEF_CFG" \
++        --minarch-dir "$CONFIG_DIR" \
++        --game "Arcade Neo-Geo (fbneo)" 2>> "$LOGS_PATH/emu-options.txt"
 +fi
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NGP.pak/options.sh
 index e4ac44c..ff925a6 100755
@@ -10554,13 +12480,18 @@ index e50e590..1d4af93 100755
  
  # Read-only lower layers, device variant preferred (mirrors Config_load,
 diff --git a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-index 29b3b21..d7c1079 100755
+index 29b3b21..fbf781b 100755
 --- a/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
 +++ b/skeleton/SYSTEM/tg5050/paks/MinUI.pak/launch.sh
-@@ -59,6 +59,18 @@ echo 0 > /sys/class/motor/level
+@@ -59,6 +59,23 @@ echo 0 > /sys/class/motor/level
  export LD_LIBRARY_PATH=$SYSTEM_PATH/lib:$SHARED_SYSTEM_PATH/lib:/usr/trimui/lib:$LD_LIBRARY_PATH
  export PATH=$SYSTEM_PATH/bin:$SHARED_SYSTEM_PATH/bin:$PATH
  
++# NX Redux RU: the Russian names tool got a shorter name (ru15)
++if [ -d "$SDCARD_PATH/Tools/Русские названия игр.pak" ] && [ ! -d "$SDCARD_PATH/Tools/Русские названия.pak" ]; then
++	mv "$SDCARD_PATH/Tools/Русские названия игр.pak" "$SDCARD_PATH/Tools/Русские названия.pak"
++fi
++
 +# NX Redux RU: animated boot screen until the launcher is up (killed with the
 +# other show2 below). Off with .userdata/shared/boot-anim-off (Themes app).
 +if [ ! -f "$SHARED_USERDATA_PATH/boot-anim-off" ] && [ ! -f /tmp/nx_boot_anim ]; then
@@ -10691,15 +12622,17 @@ index 0000000..6c184dd
 +./cardtools.elf pick > "$LOGS_PATH/what-to-play.txt" 2>&1
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
 new file mode 100755
-index 0000000..97a46ab
+index 0000000..017e9b9
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/install.sh
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,20 @@
 +#!/bin/sh
 +# Xtras catalog: Russian game titles (NX Redux RU). Installs the Tools pak and
 +# runs it once. No network.
 +set -u
-+TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия.pak"
++OLD_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak" # the name before ru15
++rm -rf "$OLD_PAK"
 +fail() { echo "ERROR: $1"; exit 1; }
 +echo "@20 Копирую инструмент..."
 +mkdir -p "$TOOLS_PAK" || fail "cannot create the pak"
@@ -10715,7 +12648,7 @@ index 0000000..97a46ab
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..e533de6
+index 0000000..2dd26bc
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -10723,10 +12656,10 @@ index 0000000..e533de6
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24c
-+desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия игр» в Приложениях.
++version=2026-12-24d
++desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
-+done_msg=Готово. Новые игры: Приложения → Русские названия игр
++done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
 index 0000000..4f06566
@@ -11943,15 +13876,17 @@ index 0000000..e2f000a
 +TMNT	Черепашки-ниндзя
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
-index 0000000..cae1602
+index 0000000..8049d67
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +#!/bin/sh
 +# Xtras catalog: remove Russian game titles - only the lines this tool added.
 +set -u
 +: "${XTRAS_STATE_DIR:=$SDCARD_PATH/.userdata/shared/xtras}"
-+TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak"
++TOOLS_PAK="$SDCARD_PATH/Tools/Русские названия.pak"
++OLD_PAK="$SDCARD_PATH/Tools/Русские названия игр.pak" # the name before ru15
++rm -rf "$OLD_PAK"
 +echo "@20 Убираю русские названия..."
 +if [ -f "$TOOLS_PAK/apply.sh" ]; then
 +	SDCARD_PATH="$SDCARD_PATH" sh "$TOOLS_PAK/apply.sh" remove >/dev/null
@@ -12708,10 +14643,10 @@ index 0000000..1ab5fdd
 +}
 diff --git a/workspace/all/cardtools/ct_core.c b/workspace/all/cardtools/ct_core.c
 new file mode 100644
-index 0000000..12eadec
+index 0000000..94cc8fb
 --- /dev/null
 +++ b/workspace/all/cardtools/ct_core.c
-@@ -0,0 +1,762 @@
+@@ -0,0 +1,763 @@
 +// See ct_core.h.
 +#define _GNU_SOURCE
 +#include "ct_core.h"
@@ -12832,6 +14767,7 @@ index 0000000..12eadec
 +	{"COLECO", "colecovision.rom", B_REQ, "2c66f5911e5b42b8ebe113403548eee7", "ColecoVision", "ColecoVision"},
 +	{"PKM", "bios.min", B_OPT, "1e4fb124a3a886865acb574f388c803d", "boot screen", "заставка"},
 +	{"FBN", "neogeo.zip", B_OPT, NULL, "only for Neo Geo games", "только для игр Neo Geo"},
++	{"NEOGEO", "neogeo.zip", B_REQ, NULL, "needed by every Neo-Geo game", "нужен для всех игр Neo-Geo"},
 +	{"NEOCD", "neocd/neocd_z.rom", B_OPT, NULL, "better compatibility (any Neo Geo CD BIOS in Bios/NEOCD/neocd)", "лучше совместимость (любой BIOS Neo Geo CD в Bios/NEOCD/neocd)"},
 +	{"DC", "dc/dc_boot.bin", B_OPT, "e10c53c2f8b90bab96ead2d368858623", "better compatibility", "лучше совместимость"},
 +};
@@ -13529,10 +15465,10 @@ index 0000000..771c1cb
 +#endif
 diff --git a/workspace/all/cardtools/ct_tidy.c b/workspace/all/cardtools/ct_tidy.c
 new file mode 100644
-index 0000000..5bdfddd
+index 0000000..a473a59
 --- /dev/null
 +++ b/workspace/all/cardtools/ct_tidy.c
-@@ -0,0 +1,470 @@
+@@ -0,0 +1,475 @@
 +// Folder tidy (NX Redux RU): puts games from folders the launcher does not see
 +// (no "(TAG)" at the end, left over from other firmware) and from second folders
 +// of the same console into the one folder NX Redux uses. No SDL, tested on a PC.
@@ -13588,7 +15524,12 @@ index 0000000..5bdfddd
 +	{"Sony PlayStation (PS)", "ps|psx|ps1|playstation|sonyplaystation|psone"},
 +	{"Sony Playstation Portable (PSP)", "psp|playstationportable|sonyplaystationportable"},
 +	{"TurboGrafx-16 (PCE)", "pce|tg16|turbografx|turbografx16|pcengine|pcenginecd|pcecd|tgcd"},
-+	{"Arcade (FBN)", "arcade|fbn|fba|fbneo|finalburn|finalburnneo|mame|neogeo|neo|cps1|cps2|cps3"},
++	{"Arcade (FBN)", "arcade|fbn|fba|fbneo|finalburn|finalburnneo|arcadefbn"},
++	{"Arcade CPS-1 (CPS1)", "cps1|cps|capcom|arcadecps1"},
++	{"Arcade CPS-2 (CPS2)", "cps2|arcadecps2"},
++	{"Arcade CPS-3 (CPS3)", "cps3|arcadecps3"},
++	{"Arcade MAME (MAME)", "mame|mame2003|mame2003plus|mame2010|arcademame"},
++	{"Arcade Neo-Geo (NEOGEO)", "neogeo|neo|ng|mvs|aes|arcadeneogeo"},
 +	{"Neo Geo CD (NEOCD)", "neocd|neogeocd|ngcd"},
 +	{"Neo Geo Pocket (NGP)", "ngp|neogeopocket"},
 +	{"Neo Geo Pocket Color (NGPC)", "ngpc|neogeopocketcolor|neogeopocketcolour"},
@@ -14902,10 +16843,10 @@ index 0000000..dd988e5
 +#endif
 diff --git a/workspace/all/common/i18n_ru.inc b/workspace/all/common/i18n_ru.inc
 new file mode 100644
-index 0000000..9cc66cf
+index 0000000..6294ddd
 --- /dev/null
 +++ b/workspace/all/common/i18n_ru.inc
-@@ -0,0 +1,1610 @@
+@@ -0,0 +1,1612 @@
 +// Generated by scripts/i18n/gen-i18n.py — do not edit.
 +static const I18N_Pair ru_exact[] = {
 +	{" (pending sync)", " (ждёт отправки)"},
@@ -14978,11 +16919,11 @@ index 0000000..9cc66cf
 +	{"Argentina", "Аргентина"},
 +	{"Art fetch failed", "Не удалось загрузить обложку"},
 +	{"Art fetch timed out", "Время загрузки обложки истекло"},
-+	{"Artwork Manager", "Менеджер обложек"},
-+	{"Artwork Manager | Library", "Менеджер обложек | Библиотека"},
-+	{"Artwork Manager | Optimize images", "Менеджер обложек | Оптимизация"},
-+	{"Artwork Manager | Progress", "Менеджер обложек | Прогресс"},
-+	{"Artwork Manager | Settings", "Менеджер обложек | Настройки"},
++	{"Artwork Manager", "Обложки"},
++	{"Artwork Manager | Library", "Обложки | Библиотека"},
++	{"Artwork Manager | Optimize images", "Обложки | Оптимизация"},
++	{"Artwork Manager | Progress", "Обложки | Прогресс"},
++	{"Artwork Manager | Settings", "Обложки | Настройки"},
 +	{"Artwork added", "Обложка добавлена"},
 +	{"Asia", "Азия"},
 +	{"Aspect", "Пропорции"},
@@ -14991,6 +16932,7 @@ index 0000000..9cc66cf
 +	{"Audio Buffer", "Аудиобуфер"},
 +	{"Audio Resampling Quality", "Качество ресэмплинга"},
 +	{"Audio route unavailable for saved playback", "Звуковой выход для сохранённого воспроизведения недоступен"},
++	{"Audiobooks", "Аудиокниги"},
 +	{"Aug", "авг"},
 +	{"Australia", "Австралия"},
 +	{"Austria", "Австрия"},
@@ -15073,6 +17015,7 @@ index 0000000..9cc66cf
 +	{"Checking for update..", "Проверка обновлений.."},
 +	{"Checking for updates...", "Проверка обновлений..."},
 +	{"China", "Китай"},
++	{"Chiptune", "Чиптюн"},
 +	{"Choose a custom overlay png from the Overlays folder", "Выберите PNG-рамку из папки Overlays"},
 +	{"Choose what should be used as a\nreference for the frame rate.\n\"Native\" uses the emulator frame rate,\n\"Screen\" uses the frame rate of the screen,\n\"Emulated\" follows the game's own timing\n(GPU cores).", "По чему выравнивать частоту кадров.\n«Нативный» — частота эмулятора,\n«Экран» — частота экрана,\n«Эмуляция» — собственный тайминг игры\n(ядра с GPU)."},
 +	{"Clean dot files", "Удалить служебные файлы"},
@@ -15261,7 +17204,7 @@ index 0000000..9cc66cf
 +	{"Empty response", "Пустой ответ"},
 +	{"Emulated", "Эмуляция"},
 +	{"Emulator Options", "Параметры эмулятора"},
-+	{"Emulator Settings", "Настройки эмуляторов"},
++	{"Emulator Settings", "Эмуляторы"},
 +	{"Emulator Shortcuts", "Горячие клавиши"},
 +	{"Enable Bluetooth diagnostic logging", "Вести журнал диагностики Bluetooth"},
 +	{"Enable RetroAchievements integration", "Включить интеграцию с RetroAchievements"},
@@ -15377,13 +17320,13 @@ index 0000000..9cc66cf
 +	{"GB Link ready", "Связь GB готова"},
 +	{"GBA Link ready", "Связь GBA готова"},
 +	{"Game", "Игра"},
-+	{"Game Check", "Проверка игр и BIOS"},
++	{"Game Check", "Проверка игр"},
 +	{"Game Mastered!", "Игра пройдена на 100%!"},
 +	{"Game Switcher", "Переключатель игр"},
 +	{"Game Switcher games", "Игры в переключателе"},
 +	{"Game Switcher layout", "Вид переключателя игр"},
 +	{"Game Time", "Игровое время"},
-+	{"Game Tracker", "Учёт игрового времени"},
++	{"Game Tracker", "Игровое время"},
 +	{"Game lists alignment", "Выравнивание списков игр"},
 +	{"Game lists layout", "Вид списков игр"},
 +	{"Game lists orientation", "Направление списков игр"},
@@ -15439,7 +17382,7 @@ index 0000000..9cc66cf
 +	{"INSTALL", "УСТАНОВИТЬ"},
 +	{"If shaders have extra settings they will show up in this settings menu", "Если у шейдеров есть доп. настройки, они появятся здесь"},
 +	{"If this keeps happening, reinstall or update NX Redux.", "Если это повторяется, переустановите или обновите NX Redux."},
-+	{"Image Viewer", "Просмотр фото"},
++	{"Image Viewer", "Фото"},
 +	{"Image too large", "Изображение слишком большое"},
 +	{"Images", "Изображения"},
 +	{"In-game Notifications", "Уведомления в игре"},
@@ -15564,10 +17507,10 @@ index 0000000..9cc66cf
 +	{"Max Requests", "Лимит запросов"},
 +	{"Maximum 32 stations reached", "Достигнут предел в 32 станции"},
 +	{"May", "мая"},
-+	{"Media Player", "Видеоплеер"},
-+	{"Media Player | Browse Channels", "Видеоплеер | Каналы"},
-+	{"Media Player | Online TV", "Видеоплеер | Онлайн-ТВ"},
-+	{"Media Player | Videos", "Видеоплеер | Видео"},
++	{"Media Player", "Видео"},
++	{"Media Player | Browse Channels", "Видео | Каналы"},
++	{"Media Player | Online TV", "Видео | Онлайн-ТВ"},
++	{"Media Player | Videos", "Видео | Видео"},
 +	{"Medium", "Среднее"},
 +	{"Memory allocation failed", "Не удалось выделить память"},
 +	{"Memory reserved for rewind snapshots.\nIncrease for longer rewind times.", "Память для снимков перемотки.\nБольше — длиннее перемотка."},
@@ -16170,8 +18113,8 @@ index 0000000..9cc66cf
 +	{"The name can't start with a dot.", "Имя не может начинаться с точки."},
 +	{"The name is too long.", "Слишком длинное имя."},
 +	{"The other player left or the connection was lost.", "Другой игрок вышел или связь потеряна."},
-+	{"The picture behind the List. Mix, 2D box art and Wheel come from Artwork Manager > Settings. None shows a plain list with no picture or background.", "Картинка за списком. Микс, 2D-обложка и логотип берутся из «Менеджер обложек > Настройки». «Нет» — простой список без картинки."},
-+	{"The pictures in the Backdrop's row. 2D box art and Wheel come from Artwork Manager > Settings.", "Картинки в ленте. 2D-обложка и логотип берутся из «Менеджер обложек > Настройки»."},
++	{"The picture behind the List. Mix, 2D box art and Wheel come from Artwork Manager > Settings. None shows a plain list with no picture or background.", "Картинка за списком. Микс, 2D-обложка и логотип берутся из «Обложки > Настройки». «Нет» — простой список без картинки."},
++	{"The pictures in the Backdrop's row. 2D box art and Wheel come from Artwork Manager > Settings.", "Картинки в ленте. 2D-обложка и логотип берутся из «Обложки > Настройки»."},
 +	{"The save format to use.", "Формат файлов сохранений."},
 +	{"The save state format to use.", "Формат файлов быстрых сохранений."},
 +	{"The tabs and the button hints. Hidden, L1/R1 still switch tabs; Lists show play time there.", "Вкладки и подсказки кнопок. Если скрыта, L1/R1 всё равно листают вкладки."},
@@ -16890,7 +18833,7 @@ index 0000000..a5cff05
 +	rm -rf build/
 diff --git a/workspace/all/filedrop/fd_page.h b/workspace/all/filedrop/fd_page.h
 new file mode 100644
-index 0000000..b8d8e83
+index 0000000..faa037b
 --- /dev/null
 +++ b/workspace/all/filedrop/fd_page.h
 @@ -0,0 +1,125 @@
@@ -16962,7 +18905,7 @@ index 0000000..b8d8e83
 +	"<div id=\"queue\"><div class=\"row\"><span id=\"qname\"></span><span id=\"qpct\"></span></div><div class=\"bar\"><i id=\"qbar\"></i></div><div class=\"sub\" id=\"qleft\"></div></div>\n"
 +	"<div id=\"toast\"></div>\n"
 +	"<script>\n"
-+	"const SHORT=[[\"\320\230\320\263\321\200\321\213\",\"Roms\"],[\"BIOS\",\"Bios\"],[\"\320\234\321\203\320\267\321\213\320\272\320\260\",\"Music\"],[\"\320\222\320\270\320\264\320\265\320\276\",\"Videos\"],[\"\320\232\320\260\321\200\321\202\320\270\320\275\320\272\320\270\",\"Images\"],[\"\320\232\320\275\320\270\320\263\320\270\",\"Books\"],[\"\320\227\320\260\320\263\321\200\321\203\320\267\320\272\320\270\",\"Downloads\"],[\"\320\222\321\201\321\217 \320\272\320\260\321\200\321\202\320\260\",\"\"]];\n"
++	"const SHORT=[[\"\320\230\320\263\321\200\321\213\",\"Roms\"],[\"BIOS\",\"Bios\"],[\"\320\234\321\203\320\267\321\213\320\272\320\260\",\"Music\"],[\"\320\220\321\203\320\264\320\270\320\276\320\272\320\275\320\270\320\263\320\270\",\"Audiobooks\"],[\"\320\247\320\270\320\277\321\202\321\216\320\275\",\"Chiptune\"],[\"\320\222\320\270\320\264\320\265\320\276\",\"Videos\"],[\"\320\232\320\260\321\200\321\202\320\270\320\275\320\272\320\270\",\"Images\"],[\"\320\232\320\275\320\270\320\263\320\270\",\"Books\"],[\"\320\227\320\260\320\263\321\200\321\203\320\267\320\272\320\270\",\"Downloads\"],[\"\320\222\321\201\321\217 \320\272\320\260\321\200\321\202\320\260\",\"\"]];\n"
 +	"let cur=\"\";\n"
 +	"const $=id=>document.getElementById(id);\n"
 +	"function fmt(b){const u=[\"\320\221\",\"\320\232\320\221\",\"\320\234\320\221\",\"\320\223\320\221\",\"\320\242\320\221\"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i?b.toFixed(b<10?1:0):b)+\" \"+u[i]}\n"
@@ -17292,10 +19235,10 @@ index 0000000..f14000d
 +#endif
 diff --git a/workspace/all/filedrop/fd_server.c b/workspace/all/filedrop/fd_server.c
 new file mode 100644
-index 0000000..3a28252
+index 0000000..991fe63
 --- /dev/null
 +++ b/workspace/all/filedrop/fd_server.c
-@@ -0,0 +1,951 @@
+@@ -0,0 +1,953 @@
 +// File Transfer server. See fd_server.h.
 +#define _GNU_SOURCE
 +#include "fd_server.h"
@@ -17579,6 +19522,8 @@ index 0000000..3a28252
 +	const char* exts;
 +	const char* tag; // Roms/<... (TAG)>, or a plain folder when it starts with '/'
 +} AUTO[] = {
++	{".m4b.", "/Audiobooks"},
++	{".nsf.nsfe.spc.gbs.vgm.vgz.hes.kss.ay.sap.gym.", "/Chiptune"},
 +	{".mp3.flac.ogg.m4a.wav.aac.opus.", "/Music"},
 +	{".mp4.mkv.avi.mov.webm.m4v.", "/Videos"},
 +	{".jpg.jpeg.png.gif.webp.bmp.", "/Images"},
@@ -18514,7 +20459,7 @@ index 0000000..169afac
 +open(os.path.join(here, 'fd_page.h'), 'w').write(''.join(out))
 diff --git a/workspace/all/filedrop/page.html b/workspace/all/filedrop/page.html
 new file mode 100644
-index 0000000..9360b26
+index 0000000..56ef0fc
 --- /dev/null
 +++ b/workspace/all/filedrop/page.html
 @@ -0,0 +1,118 @@
@@ -18582,7 +20527,7 @@ index 0000000..9360b26
 +<div id="queue"><div class="row"><span id="qname"></span><span id="qpct"></span></div><div class="bar"><i id="qbar"></i></div><div class="sub" id="qleft"></div></div>
 +<div id="toast"></div>
 +<script>
-+const SHORT=[["Игры","Roms"],["BIOS","Bios"],["Музыка","Music"],["Видео","Videos"],["Картинки","Images"],["Книги","Books"],["Загрузки","Downloads"],["Вся карта",""]];
++const SHORT=[["Игры","Roms"],["BIOS","Bios"],["Музыка","Music"],["Аудиокниги","Audiobooks"],["Чиптюн","Chiptune"],["Видео","Videos"],["Картинки","Images"],["Книги","Books"],["Загрузки","Downloads"],["Вся карта",""]];
 +let cur="";
 +const $=id=>document.getElementById(id);
 +function fmt(b){const u=["Б","КБ","МБ","ГБ","ТБ"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i?b.toFixed(b<10?1:0):b)+" "+u[i]}
@@ -18738,10 +20683,10 @@ index 0000000..0ee3330
 +	rm -rf build/
 diff --git a/workspace/all/handbook/handbook.c b/workspace/all/handbook/handbook.c
 new file mode 100644
-index 0000000..3f3ae4a
+index 0000000..69f8226
 --- /dev/null
 +++ b/workspace/all/handbook/handbook.c
-@@ -0,0 +1,489 @@
+@@ -0,0 +1,527 @@
 +// Handbook (NX Redux RU): a short manual for the console and the firmware.
 +// Two tabs (L1/R1): "Guide" — buttons, games, menus; "About" — what the
 +// firmware is built on, what was added, the version and an Update button that
@@ -18822,9 +20767,9 @@ index 0000000..3f3ae4a
 +	SDL_FillRect(dst, &(SDL_Rect){x + w - r, y + r, r, h - 2 * r}, c);
 +}
 +
-+// Word wrap into dst (NULL: measure only). Returns the height.
-+static int wrap(SDL_Surface* dst, TTF_Font* f, const char* s, int x, int y, int w, SDL_Color c) {
-+	int lh = TTF_FontLineSkip(f), lines = 0;
++// Word wrap into dst (NULL: measure only), lines `lh` apart. Returns the height.
++static int wrap(SDL_Surface* dst, TTF_Font* f, const char* s, int x, int y, int w, int lh, SDL_Color c) {
++	int lines = 0;
 +	const char* p = s;
 +	while (*p) {
 +		while (*p == ' ')
@@ -18923,12 +20868,19 @@ index 0000000..3f3ae4a
 +static SDL_Surface* page_surf;
 +static int page_for_tab = -1, page_for_ch = -1, page_for_state = -1;
 +
++// Typography of a chapter: body 21 px with 1.5 line spacing, headings 25 px in the
++// accent colour with space above, bullets with a hanging indent, key caps in a
++// table with a fixed key column and a thin rule between rows.
++static const SDL_Color BODY = {0xD6, 0xD6, 0xDA, 255}, SOFT = {0x8E, 0x8E, 0x96, 255};
 +static int render_body(SDL_Surface* dst, const char* body, int w) {
-+	TTF_Font* f = font_px(S(22));
++	TTF_Font* f = font_px(S(21));
 +	TTF_Font* fh = font_px(S(25));
 +	TTF_Font* fk = font_px(S(17));
-+	int y = 0, gap = S(14);
++	int lh = TTF_FontLineSkip(f) * 3 / 2;
++	int y = 0;
++	bool first = true, prev_key = false;
 +	const char* p = body;
++	SDL_Color acc = {ACC[0], ACC[1], ACC[2], 255};
 +	while (*p) {
 +		const char* e = strchr(p, '\n');
 +		size_t n = e ? (size_t)(e - p) : strlen(p);
@@ -18936,81 +20888,87 @@ index 0000000..3f3ae4a
 +		snprintf(line, sizeof(line), "%.*s", (int)n, p);
 +		p += n + (e ? 1 : 0);
 +		if (!line[0]) {
-+			y += gap;
++			y += S(10);
++			prev_key = false;
 +			continue;
 +		}
 +		if (line[0] == '#' && line[1] == ' ') {
-+			if (y > 0)
-+				y += S(10);
-+			if (dst) {
-+				SDL_FillRect(dst, &(SDL_Rect){0, y + S(6), S(5), TTF_FontHeight(fh) - S(10)},
-+							 SDL_MapRGB(dst->format, ACC[0], ACC[1], ACC[2]));
-+				draw_text(dst, fh, line + 2, S(16), y, WHITE, 0);
-+			}
-+			y += TTF_FontLineSkip(fh) + S(6);
-+		} else if (line[0] == '-' && line[1] == ' ') {
++			y += first ? 0 : S(26);
 +			if (dst)
-+				SDL_FillRect(dst, &(SDL_Rect){S(8), y + TTF_FontHeight(f) / 2 - S(3), S(7), S(7)},
-+							 SDL_MapRGB(dst->format, ACC[0], ACC[1], ACC[2]));
-+			y += wrap(dst, f, line + 2, S(28), y, w - S(28), WHITE) + S(4);
++				draw_text(dst, fh, line + 2, 0, y, acc, 0);
++			y += TTF_FontLineSkip(fh) + S(10);
++			prev_key = false;
++		} else if (line[0] == '-' && line[1] == ' ') {
++			int ind = S(30);
++			if (dst)
++				SDL_FillRect(dst, &(SDL_Rect){S(8), y + (lh - S(8)) / 2, S(8), S(8)}, SDL_MapRGB(dst->format, ACC[0], ACC[1], ACC[2]));
++			y += wrap(dst, f, line + 2, ind, y, w - ind, lh, BODY) + S(4);
++			prev_key = false;
 +		} else if (line[0] == '@') {
-+			// a key cap and what it does
 +			char* bar = strchr(line, '|');
 +			if (!bar)
 +				continue;
 +			*bar = 0;
 +			const char* key = line + 1;
++			int col = S(196);
 +			int kw = 0;
 +			TTF_SizeUTF8(fk, key, &kw, NULL);
-+			int cap_w = kw + S(24), cap_h = TTF_FontHeight(fk) + S(12);
-+			int col = S(200);
-+			if (cap_w > col - S(10))
-+				col = cap_w + S(10);
++			int cap_w = kw + S(28), cap_h = TTF_FontHeight(fk) + S(14);
++			if (cap_w > col - S(16))
++				cap_w = col - S(16);
++			int row_pad = S(10);
++			if (prev_key && dst)
++				SDL_FillRect(dst, &(SDL_Rect){0, y, w, 1}, SDL_MapRGB(dst->format, 0x2A, 0x2A, 0x30));
++			int text_h = wrap(NULL, f, bar + 1, col, 0, w - col, lh, BODY);
++			int row_h = (text_h > cap_h ? text_h : cap_h) + row_pad * 2;
 +			if (dst) {
-+				int cy = y + (TTF_FontLineSkip(f) - cap_h) / 2;
-+				Uint32 edge = SDL_MapRGB(dst->format, 0x5A, 0x5A, 0x5A), face = SDL_MapRGB(dst->format, 0x2C, 0x2C, 0x2C);
-+				round_rect(dst, 0, cy, cap_w, cap_h, cap_h / 2, edge);
-+				round_rect(dst, S(2), cy + S(2), cap_w - S(4), cap_h - S(4), (cap_h - S(4)) / 2, face);
-+				draw_text(dst, fk, key, cap_w / 2, cy + S(6), WHITE, 1);
++				int cy = y + (row_h - cap_h) / 2;
++				round_rect(dst, 0, cy, cap_w, cap_h, S(10), SDL_MapRGB(dst->format, 0x4A, 0x4A, 0x52));
++				round_rect(dst, S(2), cy + S(2), cap_w - S(4), cap_h - S(5), S(8), SDL_MapRGB(dst->format, 0x26, 0x26, 0x2C));
++				draw_text(dst, fk, key, cap_w / 2, cy + (cap_h - TTF_FontHeight(fk)) / 2 - S(1), WHITE, 1);
++				wrap(dst, f, bar + 1, col, y + (row_h - text_h) / 2, w - col, lh, BODY);
 +			}
-+			int h = wrap(dst, f, bar + 1, col, y, w - col, (SDL_Color){0xD8, 0xD8, 0xD8, 255});
-+			y += (h > TTF_FontLineSkip(f) ? h : TTF_FontLineSkip(f)) + S(8);
++			y += row_h;
++			prev_key = true;
 +		} else {
-+			y += wrap(dst, f, line, 0, y, w, (SDL_Color){0xD8, 0xD8, 0xD8, 255}) + S(4);
++			y += wrap(dst, f, line, 0, y, w, lh, BODY) + S(6);
++			prev_key = false;
 +		}
++		first = false;
 +	}
-+	return y + S(20);
++	return y + S(40);
 +}
 +
 +// The "Version and update" chapter is written from the current state.
 +static void version_body(char* out, size_t sz) {
-+	char latest_line[300];
++	char status[300];
 +	switch (check_state) {
-+	case 1: snprintf(latest_line, sizeof(latest_line), "Проверяю, нет ли новой версии…"); break;
++	case 1: snprintf(status, sizeof(status), "проверяю…"); break;
 +	case 2:
 +		if (update_available())
-+			snprintf(latest_line, sizeof(latest_line), "Доступна новая версия: %s. Нажмите A — откроется установка обновления.",
-+					 short_tag(latest));
++			snprintf(status, sizeof(status), "%s — доступно обновление", short_tag(latest));
 +		else
-+			snprintf(latest_line, sizeof(latest_line), "У вас последняя версия (%s).", short_tag(latest));
++			snprintf(status, sizeof(status), "%s — у вас последняя", short_tag(latest));
 +		break;
-+	case 3: snprintf(latest_line, sizeof(latest_line), "Не удалось проверить обновления. Нажмите A, чтобы попробовать ещё раз."); break;
-+	case 4:
-+		snprintf(latest_line, sizeof(latest_line),
-+				 "Нет подключения к Wi-Fi. Подключитесь в Настройках → Сеть и нажмите A, чтобы проверить обновления.");
-+		break;
-+	default: snprintf(latest_line, sizeof(latest_line), "Нажмите A, чтобы проверить обновления."); break;
++	case 3: snprintf(status, sizeof(status), "не удалось проверить — A, чтобы повторить"); break;
++	case 4: snprintf(status, sizeof(status), "нет Wi-Fi — подключитесь в Настройках → Сеть"); break;
++	default: snprintf(status, sizeof(status), "A — проверить"); break;
 +	}
 +	snprintf(out, sz,
-+			 "# Установлена\n"
-+			 "NX Redux · Русское издание+ %s\n"
-+			 "Основа: NX Redux 2.5.1. Полная версия: %s\n"
++			 "@Установлена|%s\n"
++			 "@На сервере|%s\n"
++			 "@Основа|NX Redux 2.5.1\n"
++			 "@Полный номер|%s\n"
 +			 "\n"
-+			 "# Обновление\n"
++			 "# Как обновиться\n"
 +			 "%s\n"
 +			 "\n"
-+			 "Обновление скачивается по Wi-Fi из GitHub (duck-px/nx-redux-ru). Игры, сохранения и настройки остаются на месте. Перед установкой нужно около 1 ГБ свободного места и заряд от 20%%.\n",
-+			 cur_tag[0] ? short_tag(cur_tag) : "", cur_tag[0] ? cur_tag : "неизвестно", latest_line);
++			 "- Обновление скачивается по Wi-Fi со страницы duck-px/nx-redux-ru на GitHub.\n"
++			 "- Игры, сохранения и настройки остаются на месте.\n"
++			 "- Нужно около 1 ГБ свободного места на карте; лучше подключить зарядку.\n",
++			 cur_tag[0] ? short_tag(cur_tag) : "неизвестно", status, cur_tag[0] ? cur_tag : "—",
++			 update_available() ? "Нажмите A или кнопку «Обновить»: откроется установка в Настройках, приставка всё сделает сама и перезагрузится."
++								: "Когда выйдет новая версия, здесь появится кнопка «Обновить». Проверка идёт сама при открытии Справочника, если есть Wi-Fi.");
 +}
 +
 +static SDL_Surface* chapter_surface(int tab, int ch, int w) {
@@ -19038,11 +20996,32 @@ index 0000000..3f3ae4a
 +}
 +
 +// ---- the screen
++// Header (title, tabs, clock), a sidebar of numbered chapters, the chapter as a
++// readable column with wide margins, and a footer of hints that the text never runs under.
 +static void draw(int tab, int ch, int focus, int scroll, int* max_scroll) {
-+	SDL_FillRect(screen, NULL, rgb(0x0B, 0x0B, 0x0D));
-+	int pad = S(28);
++	SDL_FillRect(screen, NULL, rgb(0x0E, 0x0E, 0x11));
++	int pad = S(32);
++	int header_h = S(84), footer_h = S(48);
 +	// header
-+	draw_text(screen, font_px(S(30)), "Справочник", pad, S(18), WHITE, 0);
++	SDL_FillRect(screen, &(SDL_Rect){0, 0, W, header_h}, rgb(0x15, 0x15, 0x19));
++	SDL_FillRect(screen, &(SDL_Rect){0, header_h - 1, W, 1}, rgb(0x26, 0x26, 0x2C));
++	TTF_Font* titlef = font_px(S(28));
++	int tw = draw_text(screen, titlef, "Справочник", pad, (header_h - TTF_FontHeight(titlef)) / 2, WHITE, 0);
++	// tabs: a segmented control after the title
++	const char* tabs[] = {"Инструкция", "О прошивке"};
++	TTF_Font* tf = font_px(S(19));
++	int seg_h = S(44), seg_y = (header_h - seg_h) / 2, seg_x = pad + tw + S(36);
++	int w0 = 0, w1 = 0;
++	TTF_SizeUTF8(tf, tabs[0], &w0, NULL);
++	TTF_SizeUTF8(tf, tabs[1], &w1, NULL);
++	int segw = (w0 > w1 ? w0 : w1) + S(48);
++	round_rect(screen, seg_x, seg_y, segw * 2 + S(8), seg_h, seg_h / 2, rgb(0x24, 0x24, 0x2A));
++	for (int i = 0; i < 2; i++) {
++		int x = seg_x + S(4) + i * segw;
++		if (i == tab)
++			round_rect(screen, x, seg_y + S(4), segw, seg_h - S(8), (seg_h - S(8)) / 2, rgb(ACC[0], ACC[1], ACC[2]));
++		draw_text(screen, tf, tabs[i], x + segw / 2, seg_y + (seg_h - TTF_FontHeight(tf)) / 2, i == tab ? DARK : BODY, 1);
++	}
 +	char clock[16];
 +	time_t t = time(NULL);
 +	strftime(clock, sizeof(clock), "%H:%M", localtime(&t));
@@ -19050,82 +21029,86 @@ index 0000000..3f3ae4a
 +	PLAT_getBatteryStatusFine(&charging, &charge);
 +	char bat[16];
 +	snprintf(bat, sizeof(bat), "%s%d%%", charging ? "+" : "", charge);
-+	int bw = draw_text(screen, font_px(S(19)), bat, W - pad, S(26), GREY, 2);
-+	draw_text(screen, font_px(S(19)), clock, W - pad - bw - S(18), S(26), GREY, 2);
-+	// tabs as two pills
-+	const char* tabs[] = {"Инструкция", "О прошивке"};
-+	TTF_Font* tf = font_px(S(21));
-+	int tx = pad, ty = S(70), th = S(42);
-+	for (int i = 0; i < 2; i++) {
-+		int w = 0;
-+		TTF_SizeUTF8(tf, tabs[i], &w, NULL);
-+		w += S(44);
-+		if (i == tab)
-+			round_rect(screen, tx, ty, w, th, th / 2, rgb(ACC[0], ACC[1], ACC[2]));
-+		else
-+			round_rect(screen, tx, ty, w, th, th / 2, rgb(0x24, 0x24, 0x28));
-+		draw_text(screen, tf, tabs[i], tx + w / 2, ty + (th - TTF_FontHeight(tf)) / 2, i == tab ? DARK : WHITE, 1);
-+		tx += w + S(12);
-+	}
-+	draw_text(screen, font_px(S(16)), "L1 / R1", tx + S(6), ty + (th - TTF_FontHeight(font_px(S(16)))) / 2, GREY, 0);
++	TTF_Font* sf = font_px(S(18));
++	int bw = draw_text(screen, sf, bat, W - pad, (header_h - TTF_FontHeight(sf)) / 2, SOFT, 2);
++	draw_text(screen, sf, clock, W - pad - bw - S(20), (header_h - TTF_FontHeight(sf)) / 2, SOFT, 2);
 +
-+	// chapters on the left
-+	int top = S(132), bottom = H - S(52);
-+	int lw = W * 30 / 100;
-+	TTF_Font* cf = font_px(S(21));
-+	int rh = S(50);
++	// sidebar: numbered chapters
++	int top = header_h + S(20), bottom = H - footer_h;
++	int side_w = W * 28 / 100;
++	TTF_Font* cf = font_px(S(19));
++	TTF_Font* nf = font_px(S(15));
++	int rh = S(54);
 +	for (int i = 0; i < HB_count(tab); i++) {
-+		int y = top + i * rh;
++		int y = top + i * (rh + S(4));
 +		bool on = i == ch;
-+		if (on)
-+			round_rect(screen, pad - S(8), y, lw - pad + S(8), rh - S(6), S(12),
-+					   focus == 0 ? rgb(0xF2, 0xF2, 0xF2) : rgb(0x30, 0x30, 0x34));
++		if (on) {
++			round_rect(screen, S(14), y, side_w - S(14), rh, S(12), focus == 0 ? rgb(0x2C, 0x2C, 0x34) : rgb(0x1E, 0x1E, 0x24));
++			SDL_FillRect(screen, &(SDL_Rect){S(14), y + S(12), S(4), rh - S(24)}, rgb(ACC[0], ACC[1], ACC[2]));
++		}
++		char num[8];
++		snprintf(num, sizeof(num), "%02d", i + 1);
++		SDL_Color nc = on ? (SDL_Color){ACC[0], ACC[1], ACC[2], 255} : SOFT;
++		draw_text(screen, nf, num, S(34), y + (rh - TTF_FontHeight(nf)) / 2, nc, 0);
 +		const char* title = HB_title(tab, i);
-+		SDL_Color c = on && focus == 0 ? DARK : on ? WHITE : (SDL_Color){0xB8, 0xB8, 0xB8, 255};
-+		// a long title still fits: smaller text
 +		int w = 0;
 +		TTF_SizeUTF8(cf, title, &w, NULL);
-+		TTF_Font* use = w > lw - pad - S(16) ? font_px(S(18)) : cf;
-+		draw_text(screen, use, title, pad + S(8), y + (rh - S(6) - TTF_FontHeight(use)) / 2, c, 0);
++		TTF_Font* use = w > side_w - S(90) ? font_px(S(16)) : cf;
++		draw_text(screen, use, title, S(72), y + (rh - TTF_FontHeight(use)) / 2, on ? WHITE : BODY, 0);
 +	}
-+	// the page on the right
-+	int px = lw + S(24), pw = W - px - pad, ph = bottom - top;
-+	SDL_FillRect(screen, &(SDL_Rect){lw + S(8), top, S(2), ph}, rgb(0x26, 0x26, 0x2A));
-+	SDL_Surface* pg = chapter_surface(tab, ch, pw - S(14));
++	SDL_FillRect(screen, &(SDL_Rect){side_w + S(14), top, 1, bottom - top - S(16)}, rgb(0x26, 0x26, 0x2C));
++
++	// the chapter: a column with wide margins, its own title on top
++	int px = side_w + S(48), pw = W - px - pad - S(12);
++	TTF_Font* ctf = font_px(S(30));
++	draw_text(screen, ctf, HB_title(tab, ch), px, top, WHITE, 0);
++	int body_top = top + TTF_FontLineSkip(ctf) + S(18);
++	int ph = bottom - body_top - S(10);
++	SDL_Surface* pg = chapter_surface(tab, ch, pw);
 +	*max_scroll = pg->h > ph ? pg->h - ph : 0;
 +	if (scroll > *max_scroll)
 +		scroll = *max_scroll;
-+	SDL_BlitSurface(pg, &(SDL_Rect){0, scroll, pg->w, ph}, screen, &(SDL_Rect){px, top, 0, 0});
-+	// scrollbar
++	SDL_BlitSurface(pg, &(SDL_Rect){0, scroll, pg->w, ph}, screen, &(SDL_Rect){px, body_top, 0, 0});
++	// more below: a soft fade at the bottom edge
++	if (scroll < *max_scroll)
++		for (int k = 0; k < S(28); k++) {
++			Uint8 a = (Uint8)(k * 255 / S(28));
++			SDL_Surface* band = SDL_CreateRGBSurfaceWithFormat(0, pw, 1, 32, SDL_PIXELFORMAT_ARGB8888);
++			SDL_FillRect(band, NULL, SDL_MapRGBA(band->format, 0x0E, 0x0E, 0x11, a));
++			SDL_SetSurfaceBlendMode(band, SDL_BLENDMODE_BLEND);
++			SDL_BlitSurface(band, NULL, screen, &(SDL_Rect){px, body_top + ph - S(28) + k, 0, 0});
++			SDL_FreeSurface(band);
++		}
 +	if (*max_scroll > 0) {
-+		int bh = ph * ph / pg->h, by = top + (ph - bh) * scroll / *max_scroll;
-+		round_rect(screen, W - pad + S(10), by, S(5), bh, S(2), focus ? rgb(ACC[0], ACC[1], ACC[2]) : rgb(0x50, 0x50, 0x54));
++		int bh = ph * ph / pg->h, by = body_top + (ph - bh) * scroll / *max_scroll;
++		round_rect(screen, W - S(18), body_top, S(4), ph, S(2), rgb(0x22, 0x22, 0x28));
++		round_rect(screen, W - S(18), by, S(4), bh, S(2), focus ? rgb(ACC[0], ACC[1], ACC[2]) : rgb(0x55, 0x55, 0x5E));
 +	}
-+	// the update button in the version chapter
 +	bool dyn = !strcmp(HB_body(tab, ch), HB_DYNAMIC_VERSION);
-+	// footer
-+	const char* hint;
-+	if (dyn && update_available())
-+		hint = "A — обновить   ↑↓ — главы   L1/R1 — вкладки   B — выход";
-+	else if (dyn)
-+		hint = "A — проверить обновления   ↑↓ — главы   L1/R1 — вкладки   B — выход";
-+	else if (focus == 0)
-+		hint = "↑↓ — главы   → или A — читать   L1/R1 — вкладки   B — выход";
-+	else
-+		hint = "↑↓ — листать   ← или B — к главам   L1/R1 — вкладки";
-+	SDL_FillRect(screen, &(SDL_Rect){0, H - S(46), W, S(46)}, rgb(0x16, 0x16, 0x19));
-+	draw_text(screen, font_px(S(17)), hint, W / 2, H - S(46) + (S(46) - TTF_FontHeight(font_px(S(17)))) / 2, GREY, 1);
 +	if (dyn && update_available()) {
-+		// a big button above the footer
 +		const char* b = "Обновить";
 +		TTF_Font* bf = font_px(S(24));
 +		int w = 0;
 +		TTF_SizeUTF8(bf, b, &w, NULL);
-+		w += S(80);
-+		int bh2 = S(56), bx = px + (pw - w) / 2, by = bottom - bh2 - S(14);
++		w += S(96);
++		int bh2 = S(58), bx = px, by = bottom - bh2 - S(20);
 +		round_rect(screen, bx, by, w, bh2, bh2 / 2, rgb(ACC[0], ACC[1], ACC[2]));
 +		draw_text(screen, bf, b, bx + w / 2, by + (bh2 - TTF_FontHeight(bf)) / 2, DARK, 1);
 +	}
++	// footer
++	const char* hint;
++	if (dyn && update_available())
++		hint = "A  обновить     ↑↓  главы     L1 / R1  вкладки     B  выход";
++	else if (dyn)
++		hint = "A  проверить обновления     ↑↓  главы     L1 / R1  вкладки     B  выход";
++	else if (focus == 0)
++		hint = "↑↓  главы     →  читать     L1 / R1  вкладки     B  выход";
++	else
++		hint = "↑↓  листать     ←  к главам     L1 / R1  вкладки";
++	SDL_FillRect(screen, &(SDL_Rect){0, H - footer_h, W, footer_h}, rgb(0x15, 0x15, 0x19));
++	SDL_FillRect(screen, &(SDL_Rect){0, H - footer_h, W, 1}, rgb(0x26, 0x26, 0x2C));
++	TTF_Font* hf = font_px(S(17));
++	draw_text(screen, hf, hint, W / 2, H - footer_h + (footer_h - TTF_FontHeight(hf)) / 2, SOFT, 1);
 +	GFX_flip(screen);
 +}
 +
@@ -19233,14 +21216,14 @@ index 0000000..3f3ae4a
 +}
 diff --git a/workspace/all/handbook/hb_text.c b/workspace/all/handbook/hb_text.c
 new file mode 100644
-index 0000000..746b94b
+index 0000000..933fca5
 --- /dev/null
 +++ b/workspace/all/handbook/hb_text.c
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,227 @@
 +// Texts of the Handbook (NX Redux RU). Markup, one line each:
 +//   "# Heading"   a heading inside the page
 +//   "- text"      a bullet
-+//   "@KEY|text"   a key cap and what it does
++//   "@KEY|Text"   a key cap and what it does
 +//   ""            a gap between paragraphs
 +//   anything else is a paragraph
 +#include "hb_text.h"
@@ -19263,30 +21246,30 @@ index 0000000..746b94b
 +
 +static const char* GUIDE_KEYS =
 +	"# Везде\n"
-+	"@Крестовина|перемещение по меню\n"
-+	"@A|выбрать, открыть, запустить\n"
-+	"@B|назад\n"
-+	"@L1 R1|переключить вкладку; в списке игр — прыжок по буквам\n"
-+	"@START|поиск игр (короткое нажатие)\n"
-+	"@SELECT|переключатель игр — продолжить любую недавнюю игру\n"
-+	"@MENU|меню выбранной игры: в коллекцию, закрепить, переименовать, удалить, настройки эмулятора\n"
-+	"@Y|сетевая игра для выбранной игры (если поддерживается)\n"
++	"@Крестовина|Перемещение по меню\n"
++	"@A|Выбрать, открыть, запустить\n"
++	"@B|Назад\n"
++	"@L1 R1|Переключить вкладку; в списке игр — прыжок по буквам\n"
++	"@START|Поиск игр (короткое нажатие)\n"
++	"@SELECT|Переключатель игр — продолжить любую недавнюю игру\n"
++	"@MENU|Меню выбранной игры: в коллекцию, закрепить, переименовать, удалить, настройки эмулятора\n"
++	"@Y|Сетевая игра для выбранной игры (если поддерживается)\n"
 +	"\n"
 +	"# Быстрые сочетания\n"
-+	"@HOME|быстрая панель (то же — удерживать MENU)\n"
-+	"@ГРОМК. + −|громкость\n"
-+	"@SELECT + ГРОМК.|яркость экрана\n"
-+	"@START + ГРОМК.|теплота цвета экрана\n"
-+	"@F1 F2|запуск приложения, назначенного в Настройках\n"
-+	"@FN|переключатель «ночного режима»; в Настройках можно сделать, чтобы он гасил подсветку\n"
-+	"@ПИТАНИЕ|короткое нажатие — сон и пробуждение\n"
++	"@HOME|Быстрая панель (то же — удерживать MENU)\n"
++	"@ГРОМК. + −|Громкость\n"
++	"@SELECT + ГРОМК.|Яркость экрана\n"
++	"@START + ГРОМК.|Теплота цвета экрана\n"
++	"@F1 F2|Запуск приложения, назначенного в Настройках\n"
++	"@FN|Переключатель «ночного режима»; в Настройках можно сделать, чтобы он гасил подсветку\n"
++	"@ПИТАНИЕ|Короткое нажатие — сон и пробуждение\n"
 +	"\n"
 +	"# Стики\n"
 +	"Два аналоговых стика работают в играх, которые их поддерживают. Если стик «уплывает», откалибруйте его: в Настройках откройте «Проверка кнопок» и нажмите оба стика (L3 + R3).\n";
 +
 +static const char* GUIDE_GAME =
 +	"# Меню паузы\n"
-+	"@MENU|пауза и меню игры\n"
++	"@MENU|Пауза и меню игры\n"
 +	"В меню паузы есть:\n"
 +	"- Продолжить.\n"
 +	"- Сохранить и Загрузить — слоты сохранений со снимком экрана.\n"
@@ -19296,7 +21279,7 @@ index 0000000..746b94b
 +	"- Выход.\n"
 +	"\n"
 +	"# Выход из игры\n"
-+	"@MENU + SELECT|быстро выйти из игры\n"
++	"@MENU + SELECT|Быстро выйти из игры\n"
 +	"При выходе игра сохраняется сама: в следующий раз она продолжится с того же места — через карточку «Продолжить» или SELECT.\n"
 +	"\n"
 +	"# Быстрая панель в игре\n"
@@ -19310,9 +21293,17 @@ index 0000000..746b94b
 +	"- Sega Mega Drive → Roms/Sega Genesis (MD)\n"
 +	"- Game Boy Advance → Roms/Game Boy Advance (GBA)\n"
 +	"- PlayStation → Roms/Sony PlayStation (PS)\n"
-+	"- Neo Geo (автоматы) → Roms/Arcade (FBN)\n"
 +	"- Neo Geo CD → Roms/Neo Geo CD (NEOCD)\n"
 +	"Папку без тега приставка не увидит.\n"
++	"\n"
++	"# Аркадные автоматы\n"
++	"Аркадные игры — это zip-архивы, их нельзя распаковывать и переименовывать.\n"
++	"- CPS-1 (Street Fighter II, Final Fight) → Roms/Arcade CPS-1 (CPS1)\n"
++	"- CPS-2 (Street Fighter Alpha, Marvel vs. Capcom) → Roms/Arcade CPS-2 (CPS2)\n"
++	"- CPS-3 (Street Fighter III) → Roms/Arcade CPS-3 (CPS3)\n"
++	"- Neo-Geo (Metal Slug, King of Fighters) → Roms/Arcade Neo-Geo (NEOGEO), плюс файл neogeo.zip в Bios/NEOGEO\n"
++	"- Остальные автоматы → Roms/Arcade (FBN) или Roms/Arcade MAME (MAME)\n"
++	"Первые четыре и Arcade (FBN) работают на эмуляторе FinalBurn Neo — ему нужны архивы из свежих наборов FBNeo. MAME — это MAME 2003-Plus, ему нужны наборы MAME 0.78. Архив из чужого набора может не запуститься.\n"
 +	"\n"
 +	"# Как закинуть без компьютера\n"
 +	"Приложения → Передача файлов: наведите камеру телефона на QR-код и отправляйте файлы прямо из браузера. Или через LocalSend — игры сами разложатся по папкам.\n"
@@ -19321,21 +21312,25 @@ index 0000000..746b94b
 +	"Приложения → Порядок в папках: найдёт папки без тега и вторые папки одной консоли и перенесёт игры куда нужно.\n"
 +	"\n"
 +	"# BIOS\n"
-+	"Некоторым консолям нужен файл BIOS в папке Bios/<ТЕГ>. Что именно нужно для ваших игр, покажет Приложения → Проверка игр и BIOS.\n"
++	"Некоторым консолям нужен файл BIOS в папке Bios/<ТЕГ>. Что именно нужно для ваших игр, покажет Приложения → Проверка игр.\n"
 +	"\n"
 +	"# Русские названия\n"
-+	"Приложения → Дополнения (Xtras) → Русские названия игр: «Танчики», «Утиные истории» и ещё около 900 игр. Файлы не переименовываются — меняется только подпись в меню.\n";
++	"Приложения → Дополнения (Xtras) → Русские названия, потом Приложения → Русские названия: «Танчики», «Утиные истории» и ещё около 900 игр. Файлы не переименовываются — меняется только подпись в меню.\n";
 +
 +static const char* GUIDE_MEDIA =
 +	"# Музыка\n"
-+	"Приложения → Музыка: файлы из папки Music, интернет-радио (русские станции — в Дополнениях) и подкасты. Музыка играет и в фоне.\n"
-+	"Длинные треки (аудиокниги) запоминают место. Чиптюн — музыка из игр NSF, SPC, GBS, VGM — играет там же.\n"
++	"Приложения → Музыка. В главном меню плеера:\n"
++	"- Библиотека — музыка из папки Music.\n"
++	"- Аудиокниги — папка Audiobooks: каждая книга помнит место, ←/→ — 30 секунд, ↑/↓ — скорость.\n"
++	"- Чиптюн — папка Chiptune: музыка из игр в форматах NSF, SPC, GBS, VGM и других.\n"
++	"- Онлайн-радио (русские станции — в Дополнениях) и Подкасты.\n"
++	"Всё играет и в фоне.\n"
 +	"\n"
 +	"# Книги\n"
 +	"Приложения → Читалка: FB2, EPUB и TXT из папки Books. Библиотека с обложками, START в книге — настройки: шрифт, размер, цвет страницы, режим экрана как у PocketBook 640.\n"
 +	"\n"
 +	"# Фото и видео\n"
-+	"Приложения → Просмотр фото и Видеоплеер. Любое фото из Images можно сделать обоями: Приложения → Темы → Обои из фото.\n"
++	"Приложения → Фото и Видео. Любое фото из Images можно сделать обоями: Приложения → Темы → Обои из фото.\n"
 +	"\n"
 +	"# Часы\n"
 +	"Приложения → Часы — большие перекидные часы для подставки.\n";
@@ -19357,7 +21352,7 @@ index 0000000..746b94b
 +	"Создайте на карте пустой файл .userdata/shared/lang-en и перезагрузите приставку. Удалите файл — вернётся русский.\n"
 +	"\n"
 +	"# Если что-то пошло не так\n"
-+	"- Игра не запускается — Приложения → Проверка игр и BIOS покажет, не нужен ли BIOS и цел ли файл.\n"
++	"- Игра не запускается — Приложения → Проверка игр покажет, не нужен ли BIOS и цел ли файл.\n"
 +	"- Карта забита — Приложения → Уборка карты.\n"
 +	"- Приставка зависла — удерживайте кнопку питания до выключения.\n";
 +
@@ -19388,6 +21383,7 @@ index 0000000..746b94b
 +	"\n"
 +	"# Игры\n"
 +	"- Эмулятор Neo Geo CD.\n"
++	"- Аркадные папки: CPS-1, CPS-2, CPS-3, Neo-Geo и MAME 2003-Plus.\n"
 +	"- Русские названия около 900 игр.\n"
 +	"- Шпаргалки к играм в меню паузы.\n"
 +	"- «Во что поиграть?» — случайная игра с обложкой.\n"
@@ -19400,8 +21396,7 @@ index 0000000..746b94b
 +	"\n"
 +	"# Музыка и чтение\n"
 +	"- Читалка в стиле PocketBook 640: обложки, шрифты, цвета страницы, экран «электронная бумага».\n"
-+	"- Аудиокниги: место, перемотка, скорость.\n"
-+	"- Чиптюн: NSF, SPC, GBS, VGM и другие.\n"
++	"- Аудиокниги и Чиптюн — свои разделы в Музыке и свои папки.\n"
 +	"- 26 русских радиостанций и топ русских подкастов.\n"
 +	"\n"
 +	"# Оформление\n"
@@ -19416,14 +21411,16 @@ index 0000000..746b94b
 +	"- Bios — файлы BIOS, по папкам с тегом консоли.\n"
 +	"- Saves — сохранения игр.\n"
 +	"- Books — книги для Читалки.\n"
-+	"- Music — музыка, аудиокниги, чиптюн.\n"
++	"- Music — музыка.\n"
++	"- Audiobooks — аудиокниги.\n"
++	"- Chiptune — музыка из игр (NSF, SPC, GBS, VGM…).\n"
 +	"- Images — фото и скриншоты.\n"
 +	"- Guides — шпаргалки: Guides/<ТЕГ>/<игра>.txt.\n"
 +	"- Collections — ваши коллекции.\n"
 +	"- .userdata — настройки (скрытая папка).\n"
 +	"\n"
 +	"# Консоли\n"
-+	"Денди, NES и Famicom Disk System, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Nintendo DS, Virtual Boy, Pokémon mini, Sega Master System, Game Gear, SG-1000, Mega Drive, Sega CD, 32X, Dreamcast, PlayStation, PSP, TurboGrafx-16, Neo Geo (автоматы), Neo Geo CD, Neo Geo Pocket, WonderSwan, Atari 2600, 5200, 7800 и Lynx, ColecoVision, MSX, Commodore 64, 128, VIC-20, Plus/4 и PET, Amiga, Amstrad CPC, PICO-8, Doom и порты PortMaster.\n";
++	"Денди, NES и Famicom Disk System, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Nintendo DS, Virtual Boy, Pokémon mini, Sega Master System, Game Gear, SG-1000, Mega Drive, Sega CD, 32X, Dreamcast, PlayStation, PSP, TurboGrafx-16, аркадные автоматы (FinalBurn Neo, CPS-1, CPS-2, CPS-3, Neo-Geo, MAME), Neo Geo CD, Neo Geo Pocket, WonderSwan, Atari 2600, 5200, 7800 и Lynx, ColecoVision, MSX, Commodore 64, 128, VIC-20, Plus/4 и PET, Amiga, Amstrad CPC, PICO-8, Doom и порты PortMaster.\n";
 +
 +static const char* ABOUT_CREDITS =
 +	"# Авторы\n"
@@ -20053,14 +22050,19 @@ index 36b0575..e8fe25c 100644
 +
  #endif
 diff --git a/workspace/all/minarch/ra_consoles.h b/workspace/all/minarch/ra_consoles.h
-index fb7f584..6d892fd 100644
+index fb7f584..a03088e 100644
 --- a/workspace/all/minarch/ra_consoles.h
 +++ b/workspace/all/minarch/ra_consoles.h
-@@ -48,6 +48,7 @@ static const RA_ConsoleMapping ra_console_table[] = {
+@@ -48,6 +48,12 @@ static const RA_ConsoleMapping ra_console_table[] = {
  	{"FC", RC_CONSOLE_NINTENDO},
  	// FinalBurn Neo
  	{"FBN", RC_CONSOLE_ARCADE},
 +	{"NEOCD", RC_CONSOLE_NEO_GEO_CD},
++	{"CPS1", RC_CONSOLE_ARCADE},
++	{"CPS2", RC_CONSOLE_ARCADE},
++	{"CPS3", RC_CONSOLE_ARCADE},
++	{"MAME", RC_CONSOLE_ARCADE},
++	{"NEOGEO", RC_CONSOLE_ARCADE},
  	// Famicom Disk System
  	{"FDS", RC_CONSOLE_FAMICOM_DISK_SYSTEM},
  	// Game Boy
@@ -20436,8 +22438,71 @@ index 0000000..162a9a5
 +#define USE_GME_SPC
 +#define USE_GME_VGM
 +#endif
+diff --git a/workspace/all/musicplayer/module_library.c b/workspace/all/musicplayer/module_library.c
+index 02b3767..3937483 100644
+--- a/workspace/all/musicplayer/module_library.c
++++ b/workspace/all/musicplayer/module_library.c
+@@ -85,7 +85,7 @@ ModuleExitReason LibraryModule_run(SDL_Surface* screen) {
+ 
+ 			switch (act.index) {
+ 			case LIBRARY_FILES:
+-				reason = PlayerModule_run(screen);
++				reason = PlayerModule_runRoot(screen, SDCARD_PATH "/Music");
+ 				break;
+ 			case LIBRARY_PLAYLISTS:
+ 				reason = PlaylistModule_run(screen);
+diff --git a/workspace/all/musicplayer/module_menu.c b/workspace/all/musicplayer/module_menu.c
+index f7188c4..ef34560 100644
+--- a/workspace/all/musicplayer/module_menu.c
++++ b/workspace/all/musicplayer/module_menu.c
+@@ -48,7 +48,7 @@ int MenuModule_run(SDL_Surface* screen) {
+ 	// starts at row 0. render_menu supplies the
+ 	// real items pointer as list_id on the first frame.
+ 	ListView* v = MusicMainMenu_view();
+-	int entry_count = (Background_isPlaying() || Resume_isAvailable()) ? 5 : 4;
++	int entry_count = (Background_isPlaying() || Resume_isAvailable()) ? 7 : 6;
+ 	UI_listViewReset(v, entry_count, NULL);
+ 	int prev_first_item_mode = -1;
+ 
+@@ -74,7 +74,7 @@ int MenuModule_run(SDL_Surface* screen) {
+ 		// meaning. Rebuild the view and force a redraw so the displayed list
+ 		// matches has_first — otherwise A on the stale list opens the wrong page.
+ 		if (first_item_mode != prev_first_item_mode) {
+-			UI_listViewReset(v, has_first ? 5 : 4, NULL);
++			UI_listViewReset(v, has_first ? 7 : 6, NULL);
+ 			prev_first_item_mode = first_item_mode;
+ 			dirty = 1;
+ 		}
+diff --git a/workspace/all/musicplayer/module_menu.h b/workspace/all/musicplayer/module_menu.h
+index 87765f1..04bec31 100644
+--- a/workspace/all/musicplayer/module_menu.h
++++ b/workspace/all/musicplayer/module_menu.h
+@@ -7,9 +7,11 @@
+ #define MENU_RESUME 0
+ #define MENU_NOW_PLAYING 0 // Same slot as RESUME — routed differently
+ #define MENU_LIBRARY 1
+-#define MENU_RADIO 2
+-#define MENU_PODCAST 3
+-#define MENU_SETTINGS 4
++#define MENU_AUDIOBOOKS 2 // NX Redux RU: Audiobooks and Chiptune folders, each its own entry
++#define MENU_CHIPTUNE 3
++#define MENU_RADIO 4
++#define MENU_PODCAST 5
++#define MENU_SETTINGS 6
+ #define MENU_QUIT -1
+ 
+ // First-item mode for the menu
+@@ -18,7 +20,7 @@
+ #define MENU_FIRST_NOW_PLAYING 2
+ 
+ // Run the main menu
+-// Returns: menu item index (0-4) or MENU_QUIT (-1) if user wants to exit
++// Returns: menu item index (0-6) or MENU_QUIT (-1) if user wants to exit
+ int MenuModule_run(SDL_Surface* screen);
+ 
+ // Set toast message (called by modules returning to menu with a message)
 diff --git a/workspace/all/musicplayer/module_player.c b/workspace/all/musicplayer/module_player.c
-index 5a1ca91..cb13e73 100644
+index 5a1ca91..57b8400 100644
 --- a/workspace/all/musicplayer/module_player.c
 +++ b/workspace/all/musicplayer/module_player.c
 @@ -19,6 +19,8 @@
@@ -20449,7 +22514,27 @@ index 5a1ca91..cb13e73 100644
  #include "module_player.h"
  #include "music_client.h"
  #include "spectrum.h"
-@@ -76,6 +78,40 @@ static void player_show_toast(const char* msg) {
+@@ -41,6 +43,19 @@ extern uint32_t SDL_GetTicks(void);
+ 
+ // Music folder path
+ #define MUSIC_PATH SDCARD_PATH "/Music"
++// NX Redux RU: the browser's top folder — Music, Audiobooks or Chiptune (their own main-menu entries)
++static char music_root[256] = MUSIC_PATH;
++// The top folder a path belongs to (a resumed audiobook goes back to Audiobooks).
++static void root_for(const char* path) {
++	static const char* roots[] = {SDCARD_PATH "/Audiobooks", SDCARD_PATH "/Chiptune", MUSIC_PATH};
++	for (int i = 0; i < 3; i++) {
++		size_t n = strlen(roots[i]);
++		if (path && !strncmp(path, roots[i], n) && (path[n] == '/' || path[n] == 0)) {
++			snprintf(music_root, sizeof(music_root), "%s", roots[i]);
++			return;
++		}
++	}
++}
+ 
+ // Internal states
+ typedef enum {
+@@ -76,6 +91,40 @@ static void player_show_toast(const char* msg) {
  	player_toast_time = SDL_GetTicks();
  }
  
@@ -20490,7 +22575,36 @@ index 5a1ca91..cb13e73 100644
  // Screen off state (module-local)
  static bool screen_off = false;
  
-@@ -483,7 +519,9 @@ static bool handle_playing_input(SDL_Surface* screen, PlayerInternalState* state
+@@ -145,7 +194,7 @@ static void clear_gpu_layers(void) {
+ // directory starts at row 0 (Browser_loadDirectory used to zero the
+ // context's selection/scroll; the ListView owns them now).
+ static void load_directory(const char* path) {
+-	Browser_loadDirectory(&browser, path, MUSIC_PATH);
++	Browser_loadDirectory(&browser, path, music_root);
+ 	UI_listViewReset(MusicBrowser_view(), browser.entry_count, browser.entries);
+ }
+ 
+@@ -153,8 +202,8 @@ static void load_directory(const char* path) {
+ static void init_player(void) {
+ 	if (initialized)
+ 		return;
+-	mkdir(MUSIC_PATH, 493);
+-	load_directory(MUSIC_PATH);
++	mkdir(music_root, 493);
++	load_directory(music_root);
+ 	initialized = true;
+ }
+ 
+@@ -408,7 +457,7 @@ static bool handle_browser_input(PlayerInternalState* state, bool* dirty) {
+ 	ListViewAction act = UI_listViewHandleInput(v);
+ 	switch (act.type) {
+ 	case LISTVIEW_BACK:
+-		if (strcmp(browser.current_path, MUSIC_PATH) != 0) {
++		if (strcmp(browser.current_path, music_root) != 0) {
+ 			// Copy to a local first: load_directory → Browser_loadDirectory does
+ 			// strncpy(ctx->current_path, path), and passing browser.current_path
+ 			// directly makes src and dst the same buffer (restrict/aliasing UB).
+@@ -483,7 +532,9 @@ static bool handle_playing_input(SDL_Surface* screen, PlayerInternalState* state
  		return true;
  	}
  
@@ -20501,7 +22615,20 @@ index 5a1ca91..cb13e73 100644
  		MusicClient_toggle();
  		*dirty = 1;
  	} else if (PAD_justPressed(BTN_B)) {
-@@ -928,7 +966,9 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
+@@ -572,7 +623,11 @@ static bool handle_playing_input(SDL_Surface* screen, PlayerInternalState* state
+ 
+ ModuleExitReason PlayerModule_run(SDL_Surface* screen) {
+ 	init_player();
+-	load_directory(browser.current_path[0] ? browser.current_path : MUSIC_PATH);
++	// a folder from another top folder (Music opened after Audiobooks) starts at this one's top
++	size_t rn = strlen(music_root);
++	bool inside = browser.current_path[0] && !strncmp(browser.current_path, music_root, rn) &&
++				  (browser.current_path[rn] == '/' || browser.current_path[rn] == 0);
++	load_directory(inside ? browser.current_path : music_root);
+ 
+ 	PlayerInternalState state = PLAYER_INTERNAL_BROWSER;
+ 	bool dirty = true;
+@@ -928,7 +983,9 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
  			return MODULE_EXIT_QUIT;
  		}
  
@@ -20512,7 +22639,7 @@ index 5a1ca91..cb13e73 100644
  			MusicClient_toggle();
  			dirty = 1;
  		} else if (PAD_justPressed(BTN_B)) {
-@@ -1038,6 +1078,8 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
+@@ -1038,6 +1095,8 @@ ModuleExitReason PlayerModule_runWithPlaylist(SDL_Surface* screen,
  			if (atp_toast && atp_toast[0]) {
  				UI_renderToast(screen, atp_toast, AddToPlaylist_getToastTime());
  			}
@@ -20521,7 +22648,29 @@ index 5a1ca91..cb13e73 100644
  
  			GFX_flip(screen);
  			dirty = 0;
-@@ -1191,6 +1233,8 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
+@@ -1054,6 +1113,13 @@ void PlayerModule_setResumePlaylistPath(const char* m3u_path) {
+ }
+ 
+ // Run player restoring a saved resume state
++// NX Redux RU: the file browser on one top folder (Music, Audiobooks or Chiptune).
++ModuleExitReason PlayerModule_runRoot(SDL_Surface* screen, const char* root) {
++	snprintf(music_root, sizeof(music_root), "%s", root);
++	mkdir(music_root, 493);
++	return PlayerModule_run(screen);
++}
++
+ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState* resume) {
+ 	if (!resume)
+ 		return MODULE_EXIT_TO_MENU;
+@@ -1071,6 +1137,7 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
+ 		resume_playlist_path[0] = '\0';
+ 		resume_folder_path[0] = '\0';
+ 		// Initialize browser with saved folder
++		root_for(resume->folder_path);
+ 		init_player();
+ 		load_directory(resume->folder_path);
+ 
+@@ -1191,6 +1258,8 @@ ModuleExitReason PlayerModule_runResume(SDL_Surface* screen, const ResumeState*
  				if (atp_toast && atp_toast[0]) {
  					UI_renderToast(screen, atp_toast, AddToPlaylist_getToastTime());
  				}
@@ -20530,6 +22679,19 @@ index 5a1ca91..cb13e73 100644
  
  				GFX_flip(screen);
  				dirty = 0;
+diff --git a/workspace/all/musicplayer/module_player.h b/workspace/all/musicplayer/module_player.h
+index 2446feb..1ab14dc 100644
+--- a/workspace/all/musicplayer/module_player.h
++++ b/workspace/all/musicplayer/module_player.h
+@@ -10,6 +10,8 @@
+ // Run the local files player module
+ // Handles: File browser, music playback, playlist, shuffle/repeat
+ ModuleExitReason PlayerModule_run(SDL_Surface* screen);
++// The browser on one top folder: Music, Audiobooks or Chiptune (NX Redux RU)
++ModuleExitReason PlayerModule_runRoot(SDL_Surface* screen, const char* root);
+ 
+ // Run the player directly with a pre-built playlist (used by PlaylistModule)
+ // Enters playing state immediately, returns when user presses B or all tracks end.
 diff --git a/workspace/all/musicplayer/music_format.c b/workspace/all/musicplayer/music_format.c
 index a6bf624..2f5dad2 100644
 --- a/workspace/all/musicplayer/music_format.c
@@ -20560,6 +22722,23 @@ index 5125409..4f1aac2 100644
  } AudioFormat;
  
  AudioFormat MusicFormat_detect(const char* filepath);
+diff --git a/workspace/all/musicplayer/musicplayer.c b/workspace/all/musicplayer/musicplayer.c
+index d6ab42b..91de018 100644
+--- a/workspace/all/musicplayer/musicplayer.c
++++ b/workspace/all/musicplayer/musicplayer.c
+@@ -207,6 +207,12 @@ int main(int argc, char* argv[]) {
+ 		case MENU_LIBRARY:
+ 			reason = LibraryModule_run(screen);
+ 			break;
++		case MENU_AUDIOBOOKS:
++			reason = PlayerModule_runRoot(screen, SDCARD_PATH "/Audiobooks");
++			break;
++		case MENU_CHIPTUNE:
++			reason = PlayerModule_runRoot(screen, SDCARD_PATH "/Chiptune");
++			break;
+ 		case MENU_RADIO:
+ 			reason = RadioModule_run(screen);
+ 			break;
 diff --git a/workspace/all/musicplayer/musicplayerd.c b/workspace/all/musicplayer/musicplayerd.c
 index fce4c9b..9a00b0a 100644
 --- a/workspace/all/musicplayer/musicplayerd.c
@@ -20717,6 +22896,30 @@ index 07c0f12..6e25a35 100644
  	} else {
  		const char* lang = getenv("LANG");
  		if (lang && strlen(lang) >= 5 && lang[2] == '_') {
+diff --git a/workspace/all/musicplayer/ui_main.c b/workspace/all/musicplayer/ui_main.c
+index b42c748..98d026d 100644
+--- a/workspace/all/musicplayer/ui_main.c
++++ b/workspace/all/musicplayer/ui_main.c
+@@ -11,8 +11,8 @@
+ #include "background.h"
+ 
+ // Menu items variants (first entry is mutable for Resume/Now Playing swap)
+-static const char* menu_items_with_first[] = {"Resume", "Library", "Online Radio", "Podcasts", "Settings"};
+-static const char* menu_items_no_first[] = {"Library", "Online Radio", "Podcasts", "Settings"};
++static const char* menu_items_with_first[] = {"Resume", "Library", "Audiobooks", "Chiptune", "Online Radio", "Podcasts", "Settings"};
++static const char* menu_items_no_first[] = {"Library", "Audiobooks", "Chiptune", "Online Radio", "Podcasts", "Settings"};
+ 
+ // Cached first_item_mode for callbacks
+ static int current_first_item_mode = MENU_FIRST_NONE;
+@@ -87,7 +87,7 @@ void render_menu(SDL_Surface* screen, IndicatorType show_setting,
+ 	}
+ 
+ 	const char** items = has_first ? menu_items_with_first : menu_items_no_first;
+-	int count = has_first ? 5 : 4;
++	int count = has_first ? 7 : 6;
+ 
+ 	GFX_clear(screen);
+ 	ListView* v = &main_menu_view;
 diff --git a/workspace/all/musicplayer/ui_podcast.c b/workspace/all/musicplayer/ui_podcast.c
 index c63905b..a1a2473 100644
 --- a/workspace/all/musicplayer/ui_podcast.c
@@ -20756,6 +22959,23 @@ index d7a729f..687c5f2 100644
  
  CC = $(CROSS_COMPILE)gcc
  CFLAGS  += $(OPT)
+diff --git a/workspace/all/nextui/content.c b/workspace/all/nextui/content.c
+index 36c7bc9..a41dfb8 100644
+--- a/workspace/all/nextui/content.c
++++ b/workspace/all/nextui/content.c
+@@ -239,7 +239,11 @@ static void Directory_index(Directory* self) {
+ 			continue;
+ 		char* filename = slash + 1;
+ 		char* alias = collection_games ? consoleAlias(&console_maps, entry->path) : NULL;
+-		if (!alias && map)
++		// NX Redux RU: the firmware's own apps keep the names of this edition (short,
++		// in the interface language); a Tools/map.txt left by another patch would
++		// otherwise rename them for good
++		bool system_tool = exactMatch(TOOLS_PATH, self->path) && prefixMatch(SYSTEM_PATH "/", entry->path);
++		if (!alias && map && !system_tool)
+ 			alias = Hash_get(map, filename);
+ 		bool from_map = alias != NULL;
+ 		if (!alias && use_arcade && entry->type == ENTRY_ROM)
 diff --git a/workspace/all/nextui/grid_layout.c b/workspace/all/nextui/grid_layout.c
 index c209e0a..fe46c44 100644
 --- a/workspace/all/nextui/grid_layout.c
@@ -20840,14 +23060,19 @@ index 7ff9fb2..097233e 100644
  		if (!t->icon_file) {
  			const char* slash = strrchr(e->path, '/');
 diff --git a/workspace/all/nextui/menulogo.c b/workspace/all/nextui/menulogo.c
-index 8eb54e9..b93fe1c 100644
+index 8eb54e9..c396f53 100644
 --- a/workspace/all/nextui/menulogo.c
 +++ b/workspace/all/nextui/menulogo.c
-@@ -50,6 +50,7 @@ static const struct {
+@@ -50,6 +50,12 @@ static const struct {
  	{"COLECO", "coleco"},
  	{"P8", "p8"},
  	{"PRBOOM", "prboom"},
 +	{"NEOCD", "neocd"},
++	{"CPS1", "cps1"},
++	{"CPS2", "cps2"},
++	{"CPS3", "cps3"},
++	{"MAME", "mame"},
++	{"NEOGEO", "neogeo"},
  	{"FBN", "fbn"},
  	{"PORTS", "ports"},
  	{"EXTRAS", "extras"},
@@ -20893,7 +23118,7 @@ index dad976c..2aa4602 100644
  
  	// Now safe to free surfaces after GPU threads are stopped
 diff --git a/workspace/all/nextui/tiles.c b/workspace/all/nextui/tiles.c
-index 3eed737..b14e297 100644
+index 3eed737..c2dfe12 100644
 --- a/workspace/all/nextui/tiles.c
 +++ b/workspace/all/nextui/tiles.c
 @@ -3,6 +3,7 @@
@@ -20922,55 +23147,51 @@ index 3eed737..b14e297 100644
  	if (camel_split && textWidth(f, buf) > max_w)
  		Tiles_camelSplit(buf, sizeof(buf));
  	GFX_wrapText(f, buf, max_w, max_lines);
-@@ -609,7 +610,58 @@ static TTF_Font* carouselToolFont(int tile_w, int avail) {
+@@ -609,7 +610,54 @@ static TTF_Font* carouselToolFont(int tile_w, int avail) {
  }
  
  // Tool: the icon and the name centred together as one group (name alone when there's no icon).
 +// NX Redux RU: the Apps 3x3 grid - icon on the left, the name on its right in up to three lines, the two
 +// centred in the tile as one block (name lines left-aligned).
 +static void drawToolHorizontal(SDL_Surface* dst, SDL_Rect r, const TileSpec* t, float s, SDL_Color c, Uint8 a) {
-+	int pad = NX_DPF(TOOL_PAD_DP * s);
-+	if (pad < r.h / 10)
-+		pad = r.h / 10;
-+	int slot_h = r.h * 46 / 100;
++	// Apps 3x3 (NX Redux RU): one column for every icon — a fixed square slot at the
++	// tile's left edge — then a gap and the name, left-aligned and centred
++	// vertically, so icons and names line up down the whole grid.
++	int pad = r.h * 16 / 100;
++	int slot = r.h * 36 / 100;
 +	SDL_Rect ink = {0, 0, 0, 0};
-+	SDL_Surface* icon = t->icon_file ? Tiles_toolIconSized(t->icon_file, slot_h, &ink) : NULL;
++	SDL_Surface* icon = t->icon_file ? Tiles_toolIconSized(t->icon_file, slot, &ink) : NULL;
++	if (icon && ink.w > slot && ink.w > 0) {
++		// a wide icon: smaller, so its width fits the slot too
++		int h2 = slot * slot / ink.w;
++		icon = Tiles_toolIconSized(t->icon_file, h2 > 4 ? h2 : 4, &ink);
++	}
 +	char name[LINE_MAX];
 +	snprintf(name, sizeof(name), "%s", t->name ? t->name : "");
-+	int icon_w = t->icon_file ? slot_h : 0;
-+	int gap = icon_w ? pad * 2 / 3 : 0;
-+	int text_w = r.w - 2 * pad - icon_w - gap;
++	int gap = t->icon_file ? r.h * 14 / 100 : 0;
++	int text_x = r.x + pad + (t->icon_file ? slot : 0) + gap;
++	int text_w = r.x + r.w - pad * 2 / 3 - text_x;
 +	if (text_w < 10)
 +		text_w = 10;
 +	float tool_px = TextPx_for(TEXT_GRID_TOOL, UIScale_deviceIndex(UI_DEVICE_NAME));
-+	float sp_max = (tool_px > 0 ? tool_px / (FIXED_SCALE * 12.0f / 14.0f) : TOOL_TEXT_SP * s) * 0.85f;
++	float sp_max = (tool_px > 0 ? tool_px / (FIXED_SCALE * 12.0f / 14.0f) : TOOL_TEXT_SP * s) * 0.82f;
 +	float sp_min = sp_max < TOOL_TEXT_MIN_SP ? sp_max : TOOL_TEXT_MIN_SP;
 +	TTF_Font* f = UIFont_get(Tiles_fitWordsSp(name, sp_max, sp_min, false, text_w), false);
 +	Lines l = {.n = 0};
 +	if (f)
-+		layoutLines(f, name, text_w, 3, true, &l);
++		layoutLines(f, name, text_w, 2, true, &l);
 +	int lh = f ? TTF_FontHeight(f) : 0;
-+	int widest = 0;
-+	for (int i = 0; i < l.n; i++) {
-+		int w = textWidth(f, l.line[i]);
-+		if (w > widest)
-+			widest = w;
-+	}
-+	int block_w = icon_w + gap + widest;
-+	int x = r.x + (r.w - block_w) / 2;
-+	if (x < r.x + pad)
-+		x = r.x + pad;
 +	if (icon && ink.w > 0 && ink.h > 0) {
 +		SDL_SetSurfaceColorMod(icon, c.r, c.g, c.b);
 +		SDL_SetSurfaceAlphaMod(icon, a);
 +		SDL_BlitSurface(icon, &ink, dst,
-+						&(SDL_Rect){x + (icon_w - ink.w) / 2, r.y + (r.h - ink.h) / 2, ink.w, ink.h});
++						&(SDL_Rect){r.x + pad + (slot - ink.w) / 2, r.y + (r.h - ink.h) / 2, ink.w, ink.h});
 +		SDL_SetSurfaceColorMod(icon, 255, 255, 255);
 +		SDL_SetSurfaceAlphaMod(icon, 255);
 +	}
 +	int ty = r.y + (r.h - l.n * lh) / 2;
 +	for (int i = 0; i < l.n; i++)
-+		blitTextColor(dst, f, l.line[i], x + icon_w + gap, ty + i * lh, c, a);
++		blitTextColor(dst, f, l.line[i], text_x, ty + i * lh, c, a);
 +}
 +
  static void drawTool(SDL_Surface* dst, SDL_Rect r, const TileSpec* t, float s, SDL_Color c, Uint8 a) {
@@ -20981,7 +23202,7 @@ index 3eed737..b14e297 100644
  	int pad = NX_DPF(TOOL_PAD_DP * s);
  	int icon_px = t->carousel ? (int)(r.h * CAROUSEL_TOOL_ICON_SHARE + 0.5f) : NX_DPF(TOOL_ICON_DP * s);
  	// the icon by what it shows: its pixels one height on every tile (Tiles_toolIconSized), a wide one capped and centred
-@@ -1119,12 +1171,33 @@ const char* Tiles_toolIcon(const char* pak_name) {
+@@ -1119,12 +1167,34 @@ const char* Tiles_toolIcon(const char* pak_name) {
  		{"PortMaster", "menu_icon_portmaster.png"},
  		{"Cheat Database", "menu_icon_cheats.png"},
  		{"Splore", "menu_icon_splore.png"},
@@ -21002,6 +23223,7 @@ index 3eed737..b14e297 100644
 +		const char* icon;
 +	} ru_map[] = {
 +		{"Русские названия игр", "menu_icon_rugames.png"},
++		{"Русские названия", "menu_icon_rugames.png"},
  	};
  	if (!pak_name)
  		return NULL;
@@ -24528,10 +26750,10 @@ index 0000000..be2c5fa
 +#endif
 diff --git a/workspace/all/themes/themes.c b/workspace/all/themes/themes.c
 new file mode 100644
-index 0000000..2126c00
+index 0000000..5b22183
 --- /dev/null
 +++ b/workspace/all/themes/themes.c
-@@ -0,0 +1,799 @@
+@@ -0,0 +1,801 @@
 +// Themes (NX Redux RU): ready-made looks - interface colours, a wallpaper and
 +// the light colour in one press - plus quick light colour/effect/brightness.
 +// The look you had before the first change is kept and can be brought back.
@@ -24952,7 +27174,7 @@ index 0000000..2126c00
 +// ------------------------------------------------------------------ stand clock
 +// Flip clock for a stand or a desk: two dark cards with big digits and a split
 +// line, 24-hour, the cards flip when they change. Date underneath. The picture
-+// moves a little each minute against burn-in. X dims the screen.
++// moves a little each minute against burn-in. Starts dim; X toggles full brightness.
 +static SDL_Surface* make_card(TTF_Font* f, const char* txt, int w, int h) {
 +	SDL_Surface* c = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_RGBA8888);
 +	if (!c)
@@ -25026,7 +27248,9 @@ index 0000000..2126c00
 +	if (!mid)
 +		mid = font.large;
 +	int saved_bright = GetBrightness();
-+	bool dim = false, dirty = true;
++	// starts dim (a bedside clock should not glare); X brings the normal brightness
++	bool dim = true, dirty = true;
++	SetBrightness(1);
 +	char shown_h[4] = "", shown_m[4] = "";
 +	SDL_Surface *ch_old = NULL, *ch_new = NULL, *cm_old = NULL, *cm_new = NULL;
 +	uint32_t flip_h = 0, flip_m = 0;
@@ -25332,18 +27556,19 @@ index 0000000..2126c00
 +	return 0;
 +}
 diff --git a/workspace/tg5040/cores/Makefile b/workspace/tg5040/cores/Makefile
-index 5784427..64bea9b 100755
+index 5784427..6e69961 100755
 --- a/workspace/tg5040/cores/Makefile
 +++ b/workspace/tg5040/cores/Makefile
-@@ -6,6 +6,7 @@ CORES+= c64
+@@ -6,6 +6,8 @@ CORES+= c64
  CORES+= c128
  CORES+= fake-08
  CORES+= fbneo
 +CORES+= neocd
++CORES+= mame2003_plus
  CORES+= fceumm
  CORES+= gambatte
  CORES+= gpsp
-@@ -71,6 +72,14 @@ fbneo_HASH = 6a5cc250c2db8d874a06ee86e302a2a78918b4c1
+@@ -71,6 +73,22 @@ fbneo_HASH = 6a5cc250c2db8d874a06ee86e302a2a78918b4c1
  # the root LICENSE.md only links to this
  fbneo_LICENSE = src/license.txt
  
@@ -25355,22 +27580,31 @@ index 5784427..64bea9b 100755
 +neocd_CORE = neocd_libretro.so
 +neocd_MAKE = make platform=unix CC=$${CROSS_COMPILE}gcc CXX=$${CROSS_COMPILE}g++ AR=$${CROSS_COMPILE}ar USE_LTO=0 LDFLAGS="-s -lm"
 +
++# MAME 2003-Plus (MAME.pak, Russian Edition+): arcade games from MAME's 0.78-era
++# romsets with later fixes. Generic unix branch with the toolchain's cross
++# compilers; it links with CC. The build job may fail without stopping the release
++# (build-ru.yml), the pak is then left without its core.
++mame2003_plus_REPO = https://github.com/libretro/mame2003-plus-libretro
++mame2003_plus_CORE = mame2003_plus_libretro.so
++mame2003_plus_MAKE = make platform=unix CC=$${CROSS_COMPILE}gcc CXX=$${CROSS_COMPILE}g++ AR=$${CROSS_COMPILE}ar
++
  mednafen_pce_fast_REPO = https://github.com/libretro/beetle-pce-fast-libretro
  mednafen_pce_fast_HASH = 52675734da114a19b3705f03906b1455f3d76644
  
 diff --git a/workspace/tg5050/cores/Makefile b/workspace/tg5050/cores/Makefile
-index dd74fd6..980f4e2 100755
+index dd74fd6..3196a0a 100755
 --- a/workspace/tg5050/cores/Makefile
 +++ b/workspace/tg5050/cores/Makefile
-@@ -6,6 +6,7 @@ CORES+= c64
+@@ -6,6 +6,8 @@ CORES+= c64
  CORES+= c128
  CORES+= fake-08
  CORES+= fbneo
 +CORES+= neocd
++CORES+= mame2003_plus
  CORES+= fceumm
  CORES+= gambatte
  CORES+= gpsp
-@@ -71,6 +72,14 @@ fbneo_HASH = 6a5cc250c2db8d874a06ee86e302a2a78918b4c1
+@@ -71,6 +73,22 @@ fbneo_HASH = 6a5cc250c2db8d874a06ee86e302a2a78918b4c1
  # the root LICENSE.md only links to this
  fbneo_LICENSE = src/license.txt
  
@@ -25381,6 +27615,14 @@ index dd74fd6..980f4e2 100755
 +neocd_REPO = https://github.com/libretro/neocd_libretro
 +neocd_CORE = neocd_libretro.so
 +neocd_MAKE = make platform=unix CC=$${CROSS_COMPILE}gcc CXX=$${CROSS_COMPILE}g++ AR=$${CROSS_COMPILE}ar USE_LTO=0 LDFLAGS="-s -lm"
++
++# MAME 2003-Plus (MAME.pak, Russian Edition+): arcade games from MAME's 0.78-era
++# romsets with later fixes. Generic unix branch with the toolchain's cross
++# compilers; it links with CC. The build job may fail without stopping the release
++# (build-ru.yml), the pak is then left without its core.
++mame2003_plus_REPO = https://github.com/libretro/mame2003-plus-libretro
++mame2003_plus_CORE = mame2003_plus_libretro.so
++mame2003_plus_MAKE = make platform=unix CC=$${CROSS_COMPILE}gcc CXX=$${CROSS_COMPILE}g++ AR=$${CROSS_COMPILE}ar
 +
  mednafen_pce_fast_REPO = https://github.com/libretro/beetle-pce-fast-libretro
  mednafen_pce_fast_HASH = 52675734da114a19b3705f03906b1455f3d76644
