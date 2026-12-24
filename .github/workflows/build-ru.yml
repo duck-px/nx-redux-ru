@@ -58,8 +58,11 @@ jobs:
   build-core:
     needs: core-matrix
     runs-on: ubuntu-24.04-arm
+    # Our added cores (Neo Geo CD, MAME 2003-Plus) may fail without stopping the release:
+    # the firmware is then built without that emulator.
+    continue-on-error: ${{ matrix.core == 'neocd' || matrix.core == 'mame2003_plus' }}
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         core: ${{ fromJson(needs.core-matrix.outputs.cores) }}
     steps:
@@ -92,7 +95,7 @@ jobs:
           esac
           # The key is taken from the original sources (before our patch), so the
           # stock cores keep their cache; our own cores get a salt of their own.
-          HASH=$( { cat $FILES; [ "${{ matrix.core }}" = neocd ] && echo "ru-neocd-1"; } | sha256sum | cut -d' ' -f1)
+          HASH=$( { cat $FILES; case "${{ matrix.core }}" in neocd|mame2003_plus) echo "ru-${{ matrix.core }}-1";; esac; } | sha256sum | cut -d' ' -f1)
           echo "hash=$HASH" >> $GITHUB_OUTPUT
 
       - name: Checkout this repository (the patch)
