@@ -20778,10 +20778,10 @@ index 0000000..a7c5296
 +bind R2 Button = R2
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh
 new file mode 100755
-index 0000000..cd7154a
+index 0000000..e3d318b
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Emus/MAME.pak/launch.sh
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,25 @@
 +#!/bin/sh
 +
 +EMU_EXE=mame2003_plus
@@ -20793,6 +20793,16 @@ index 0000000..cd7154a
 +HOME="$USERDATA_PATH"
 +cd "$HOME"
 +. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# NX Redux RU: MAME 2003-Plus wants a BIOS (neogeo.zip for Metal Slug and the
++# other Neo-Geo games, pgm.zip, ...) next to the game. Kept in Bios/MAME, it is
++# copied there when missing, and hidden from the game list via map.txt.
++ROMDIR="$(dirname "$ROM")"
++for B in neogeo.zip pgm.zip decocass.zip skns.zip stvbios.zip konamigx.zip nmk004.zip; do
++	SRC="$SDCARD_PATH/Bios/$EMU_TAG/$B"
++	[ -f "$SRC" ] || continue
++	[ -f "$ROMDIR/$B" ] || cp -f "$SRC" "$ROMDIR/$B"
++	grep -q "^$B	" "$ROMDIR/map.txt" 2>/dev/null || printf '%s\t.%s\n' "$B" "${B%.zip}" >> "$ROMDIR/map.txt"
++done
 +minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
 +if [ -f /tmp/netplay_session ]; then
 +	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
@@ -21132,10 +21142,10 @@ index 0000000..f940d7e
 \ No newline at end of file
 diff --git a/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh
 new file mode 100755
-index 0000000..0e2ae82
+index 0000000..9ff5a56
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Emus/NEOGEO.pak/launch.sh
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,29 @@
 +#!/bin/sh
 +
 +EMU_EXE=fbneo
@@ -21156,6 +21166,11 @@ index 0000000..0e2ae82
 +		break
 +	fi
 +done
++# a neogeo.zip put next to the games is the BIOS, not a game: hidden from the list
++ROMDIR="$(dirname "$1")"
++if [ -f "$ROMDIR/neogeo.zip" ] && ! grep -q "^neogeo.zip	" "$ROMDIR/map.txt" 2>/dev/null; then
++	printf 'neogeo.zip\t.neogeo\n' >> "$ROMDIR/map.txt"
++fi
 +minarch.elf "$CORES_PATH/${EMU_EXE}_libretro.so" "$ROM" &> "$LOGS_PATH/$EMU_TAG.txt"
 +if [ -f /tmp/netplay_session ]; then
 +	netplay.elf --cleanup >> "$LOGS_PATH/netplay-wizard.txt" 2>&1
@@ -23250,7 +23265,7 @@ index 0000000..e8c09d7
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..c48386f
+index 0000000..bce82b7
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -23258,16 +23273,16 @@ index 0000000..c48386f
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24e
++version=2026-12-25a
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..8c798b0
+index 0000000..aa626ca
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,90 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -23329,6 +23344,8 @@ index 0000000..8c798b0
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
 +	if (name == "") next
 +	if (substr(name, 1, 1) == ".") next
++	# ports are programs with their own names: not counted, not reported
++	if (index(sect, "(PORTS)") > 0) next
 +	low = tolower(name)
 +	if (isdir == 0) {
 +		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat|bin|img|sub|ccd|wav|ogg|flac|mp3)$/) next
@@ -23482,10 +23499,10 @@ index 0000000..e03ba7f
 +	--hint="Игр: $total, в словаре: $dictn" --timeout=8
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
-index 0000000..e2f000a
+index 0000000..1be2c94
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
-@@ -0,0 +1,1019 @@
+@@ -0,0 +1,1093 @@
 +# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
 +# --- NES / Dendy ---
 +Super Mario Bros.	Супер Марио Брос.
@@ -24505,6 +24522,80 @@ index 0000000..e2f000a
 +Need for Speed - Underground 2	Жажда скорости: Андеграунд 2
 +Summon Night - Swordcraft Story 2	Ночь призыва: Повесть о кузнеце 2
 +TMNT	Черепашки-ниндзя
++
++# --- NX Redux RU: titles from players' reports (2026-12-25) ---
++# SNES
++Aero Fighters	Аэро Файтерс
++Asterix & Obelix	Астерикс и Обеликс
++Asterix	Астерикс
++Beauty and the Beast	Красавица и Чудовище
++Biker Mice from Mars	Мыши-рокеры с Марса
++Donald in Maui Mallard	Дональд Дак: Мауи Маллард
++Eyra the Crow Maiden	Эйра — дева-ворон
++Flintstones, The - The Treasure of Sierra Madrock	Флинтстоуны: Сокровище Сьерра-Мадрок
++Fork Parkers Crunch Out	Форк Паркер: Аврал
++Great Circus Mystery Starring Mickey & Minnie, The	Микки и Минни: Тайна большого цирка
++Hind Strike	Хайнд Страйк: удар с вертолёта
++Indiana Jones' Greatest Adventures	Величайшие приключения Индианы Джонса
++Iron Commando - Koutetsu no Senshi	Железный коммандос
++Iron Commando	Железный коммандос
++Jurassic Park Part 2 - The Chaos Continues	Парк юрского периода 2: Хаос продолжается
++Marvel Super Heroes in War of the Gems	Супергерои Marvel: Война камней
++Mask, The	Маска
++Mickey to Donald - Magical Adventure 3	Микки и Дональд: Волшебное приключение 3
++Moto-X	Мото-Икс
++Ninjawarriors - The New Generation	Воины-ниндзя: Новое поколение
++Rem	Рем
++Shin Nekketsu Kouha - Kunio-tachi no Banka	Кунио: Реквием
++Street Fighter Alpha 2	Уличный боец Альфа 2
++Super Adventure Island II	Супер Остров приключений 2
++Super Bomberman 3	Супер Бомбермен 3
++Super Boss Gaiden	Супер Босс Гайдэн
++Super Mario All-Stars and Super Mario World	Супер Марио: Все звёзды и Мир Марио
++Super Probotector - Alien Rebels	Супер Проботектор: Восстание пришельцев
++Taco - Princess from the Moon	Тако — принцесса с Луны
++Teenage Mutant Hero Turtles - Tournament Fighters	Черепашки-ниндзя: Турнирные бойцы
++Teenage Mutant Ninja Turtles - Turtles in Time	Черепашки-ниндзя: Черепахи во времени
++Tiny Toon Adventures - Buster Busts Loose!	Приключения мультяшек: Бастер на свободе
++Undercover Cops	Полицейские под прикрытием
++X-Men - Mutant Apocalypse	Люди Икс: Апокалипсис мутантов
++# Neo Geo CD
++Big Tournament Golf ~ Neo Turf Masters	Нео Турф Мастерс: гольф
++Fuuun Mokushiroku - Kakutou Sousei ~ Savage Reign	Дикое правление
++Ghost Pilots	Призрачные пилоты
++Idol Mahjong - Final Romance 2	Маджонг: Последний роман 2
++King of Fighters '96, The	Король бойцов '96
++League Bowling	Лига боулинга
++Magical Drop 2	Волшебные капли 2
++Metal Slug	Метал Слаг
++Metal Slug 2	Метал Слаг 2
++Metal Slug 3	Метал Слаг 3
++Metal Slug 4	Метал Слаг 4
++Metal Slug 5	Метал Слаг 5
++Neo Drift Out - New Technology	Нео Дрифт Аут
++OverTop	Овертоп
++Puzzle Bobble ~ Bust-A-Move	Пазл Бобл
++Rally Chase	Ралли-погоня
++Riding Hero	Мотогонщик
++Ryuuko no Ken 2 ~ Art of Fighting 2	Искусство боя 2
++Sonic Wings 2 ~ Aero Fighters 2	Аэро Файтерс 2
++Sonic Wings 3 ~ Aero Fighters 3	Аэро Файтерс 3
++Tsuukai Gangan Koushinkyoku ~ Aggressors of Dark Kombat	Агрессоры тёмного боя
++Twinkle Star Sprites	Мерцающие звёздные феи
++# Arcade archives (short names)
++avsp	Чужой против Хищника
++dino	Кадиллаки и динозавры
++mslug	Метал Слаг
++mslug2	Метал Слаг 2
++mslug3	Метал Слаг 3
++mslug4	Метал Слаг 4
++mslug5	Метал Слаг 5
++mslugx	Метал Слаг Икс
++umk3	Мортал Комбат 3 Ultimate
++shocktr2	Шоковые войска: Второй отряд
++cps3boot	CPS-3: сборник игр
++punisher	Каратель
++sf2ce	Уличный боец 2: Чемпионское издание
 diff --git a/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5040/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
 index 0000000..8049d67
@@ -25405,10 +25496,10 @@ index 0000000..a7c5296
 +bind R2 Button = R2
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh
 new file mode 100755
-index 0000000..5671043
+index 0000000..62f9118
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Emus/MAME.pak/launch.sh
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,28 @@
 +#!/bin/sh
 +
 +EMU_EXE=mame2003_plus
@@ -25420,6 +25511,16 @@ index 0000000..5671043
 +HOME="$USERDATA_PATH"
 +cd "$HOME"
 +. "$SHARED_SYSTEM_PATH/bin/netplay-prelaunch.sh"
++# NX Redux RU: MAME 2003-Plus wants a BIOS (neogeo.zip for Metal Slug and the
++# other Neo-Geo games, pgm.zip, ...) next to the game. Kept in Bios/MAME, it is
++# copied there when missing, and hidden from the game list via map.txt.
++ROMDIR="$(dirname "$ROM")"
++for B in neogeo.zip pgm.zip decocass.zip skns.zip stvbios.zip konamigx.zip nmk004.zip; do
++	SRC="$SDCARD_PATH/Bios/$EMU_TAG/$B"
++	[ -f "$SRC" ] || continue
++	[ -f "$ROMDIR/$B" ] || cp -f "$SRC" "$ROMDIR/$B"
++	grep -q "^$B	" "$ROMDIR/map.txt" 2>/dev/null || printf '%s\t.%s\n' "$B" "${B%.zip}" >> "$ROMDIR/map.txt"
++done
 +# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
 +. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
 +nx_gpu_shader_boost
@@ -25721,10 +25822,10 @@ index 0000000..f940d7e
 \ No newline at end of file
 diff --git a/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh
 new file mode 100755
-index 0000000..250abe6
+index 0000000..c6c66f3
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Emus/NEOGEO.pak/launch.sh
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,32 @@
 +#!/bin/sh
 +
 +EMU_EXE=fbneo
@@ -25745,6 +25846,11 @@ index 0000000..250abe6
 +		break
 +	fi
 +done
++# a neogeo.zip put next to the games is the BIOS, not a game: hidden from the list
++ROMDIR="$(dirname "$1")"
++if [ -f "$ROMDIR/neogeo.zip" ] && ! grep -q "^neogeo.zip	" "$ROMDIR/map.txt" 2>/dev/null; then
++	printf 'neogeo.zip\t.neogeo\n' >> "$ROMDIR/map.txt"
++fi
 +# With a shader on, the GPU runs at performance (gpu-shader-boost.sh).
 +. "$SHARED_SYSTEM_PATH/bin/gpu-shader-boost.sh"
 +nx_gpu_shader_boost
@@ -27842,7 +27948,7 @@ index 0000000..e8c09d7
 +exit 0
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 new file mode 100644
-index 0000000..c48386f
+index 0000000..bce82b7
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/meta.txt
 @@ -0,0 +1,8 @@
@@ -27850,16 +27956,16 @@ index 0000000..c48386f
 +category=TOOL
 +platforms=tg5040 tg5050
 +version_source=internal
-+version=2026-12-24e
++version=2026-12-25a
 +desc=Показывает известные игры (Денди, Sega, SNES, Game Boy, GBA, PlayStation — около 900 игр) по-русски: «Танчики», «Утиные истории», «Червяк Джим». Файлы игр не переименовываются, пишется только map.txt. Ваши собственные названия не трогаются. После копирования новых игр откройте «Русские названия» в Приложениях.
 +size_mb=1
 +done_msg=Готово. Новые игры: Приложения → Русские названия
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
 new file mode 100644
-index 0000000..8c798b0
+index 0000000..aa626ca
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/apply.awk
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,90 @@
 +# NX Redux RU: Russian game titles for map.txt. Written for busybox awk:
 +# no multibyte regex, no `in` inside compound conditions.
 +# stdin: one entry per line, directories end in "/".
@@ -27921,6 +28027,8 @@ index 0000000..8c798b0
 +	if (substr(name, length(name), 1) == "/") { name = substr(name, 1, length(name) - 1); isdir = 1 }
 +	if (name == "") next
 +	if (substr(name, 1, 1) == ".") next
++	# ports are programs with their own names: not counted, not reported
++	if (index(sect, "(PORTS)") > 0) next
 +	low = tolower(name)
 +	if (isdir == 0) {
 +		if (low ~ /\.(txt|png|jpg|jpeg|cfg|srm|sav|state|bak|xml|nfo|log|dat|bin|img|sub|ccd|wav|ogg|flac|mp3)$/) next
@@ -28074,10 +28182,10 @@ index 0000000..e03ba7f
 +	--hint="Игр: $total, в словаре: $dictn" --timeout=8
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
 new file mode 100644
-index 0000000..e2f000a
+index 0000000..1be2c94
 --- /dev/null
 +++ b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/pak/names.tsv
-@@ -0,0 +1,1019 @@
+@@ -0,0 +1,1093 @@
 +# English title (as in No-Intro / Redump names, region tags not needed)	Русское название
 +# --- NES / Dendy ---
 +Super Mario Bros.	Супер Марио Брос.
@@ -29097,6 +29205,80 @@ index 0000000..e2f000a
 +Need for Speed - Underground 2	Жажда скорости: Андеграунд 2
 +Summon Night - Swordcraft Story 2	Ночь призыва: Повесть о кузнеце 2
 +TMNT	Черепашки-ниндзя
++
++# --- NX Redux RU: titles from players' reports (2026-12-25) ---
++# SNES
++Aero Fighters	Аэро Файтерс
++Asterix & Obelix	Астерикс и Обеликс
++Asterix	Астерикс
++Beauty and the Beast	Красавица и Чудовище
++Biker Mice from Mars	Мыши-рокеры с Марса
++Donald in Maui Mallard	Дональд Дак: Мауи Маллард
++Eyra the Crow Maiden	Эйра — дева-ворон
++Flintstones, The - The Treasure of Sierra Madrock	Флинтстоуны: Сокровище Сьерра-Мадрок
++Fork Parkers Crunch Out	Форк Паркер: Аврал
++Great Circus Mystery Starring Mickey & Minnie, The	Микки и Минни: Тайна большого цирка
++Hind Strike	Хайнд Страйк: удар с вертолёта
++Indiana Jones' Greatest Adventures	Величайшие приключения Индианы Джонса
++Iron Commando - Koutetsu no Senshi	Железный коммандос
++Iron Commando	Железный коммандос
++Jurassic Park Part 2 - The Chaos Continues	Парк юрского периода 2: Хаос продолжается
++Marvel Super Heroes in War of the Gems	Супергерои Marvel: Война камней
++Mask, The	Маска
++Mickey to Donald - Magical Adventure 3	Микки и Дональд: Волшебное приключение 3
++Moto-X	Мото-Икс
++Ninjawarriors - The New Generation	Воины-ниндзя: Новое поколение
++Rem	Рем
++Shin Nekketsu Kouha - Kunio-tachi no Banka	Кунио: Реквием
++Street Fighter Alpha 2	Уличный боец Альфа 2
++Super Adventure Island II	Супер Остров приключений 2
++Super Bomberman 3	Супер Бомбермен 3
++Super Boss Gaiden	Супер Босс Гайдэн
++Super Mario All-Stars and Super Mario World	Супер Марио: Все звёзды и Мир Марио
++Super Probotector - Alien Rebels	Супер Проботектор: Восстание пришельцев
++Taco - Princess from the Moon	Тако — принцесса с Луны
++Teenage Mutant Hero Turtles - Tournament Fighters	Черепашки-ниндзя: Турнирные бойцы
++Teenage Mutant Ninja Turtles - Turtles in Time	Черепашки-ниндзя: Черепахи во времени
++Tiny Toon Adventures - Buster Busts Loose!	Приключения мультяшек: Бастер на свободе
++Undercover Cops	Полицейские под прикрытием
++X-Men - Mutant Apocalypse	Люди Икс: Апокалипсис мутантов
++# Neo Geo CD
++Big Tournament Golf ~ Neo Turf Masters	Нео Турф Мастерс: гольф
++Fuuun Mokushiroku - Kakutou Sousei ~ Savage Reign	Дикое правление
++Ghost Pilots	Призрачные пилоты
++Idol Mahjong - Final Romance 2	Маджонг: Последний роман 2
++King of Fighters '96, The	Король бойцов '96
++League Bowling	Лига боулинга
++Magical Drop 2	Волшебные капли 2
++Metal Slug	Метал Слаг
++Metal Slug 2	Метал Слаг 2
++Metal Slug 3	Метал Слаг 3
++Metal Slug 4	Метал Слаг 4
++Metal Slug 5	Метал Слаг 5
++Neo Drift Out - New Technology	Нео Дрифт Аут
++OverTop	Овертоп
++Puzzle Bobble ~ Bust-A-Move	Пазл Бобл
++Rally Chase	Ралли-погоня
++Riding Hero	Мотогонщик
++Ryuuko no Ken 2 ~ Art of Fighting 2	Искусство боя 2
++Sonic Wings 2 ~ Aero Fighters 2	Аэро Файтерс 2
++Sonic Wings 3 ~ Aero Fighters 3	Аэро Файтерс 3
++Tsuukai Gangan Koushinkyoku ~ Aggressors of Dark Kombat	Агрессоры тёмного боя
++Twinkle Star Sprites	Мерцающие звёздные феи
++# Arcade archives (short names)
++avsp	Чужой против Хищника
++dino	Кадиллаки и динозавры
++mslug	Метал Слаг
++mslug2	Метал Слаг 2
++mslug3	Метал Слаг 3
++mslug4	Метал Слаг 4
++mslug5	Метал Слаг 5
++mslugx	Метал Слаг Икс
++umk3	Мортал Комбат 3 Ultimate
++shocktr2	Шоковые войска: Второй отряд
++cps3boot	CPS-3: сборник игр
++punisher	Каратель
++sf2ce	Уличный боец 2: Чемпионское издание
 diff --git a/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh b/skeleton/SYSTEM/tg5050/paks/Tools/Xtras.pak/catalog/ru-names/uninstall.sh
 new file mode 100755
 index 0000000..8049d67
@@ -31839,7 +32021,7 @@ index 0000000..0550fd4
 +int Md5_file(const char* path, char out[33]); // 0 on success
 +#endif
 diff --git a/workspace/all/cheatdb/Makefile b/workspace/all/cheatdb/Makefile
-index e5913f0..4ea7e9f 100644
+index e5913f0..13b981c 100644
 --- a/workspace/all/cheatdb/Makefile
 +++ b/workspace/all/cheatdb/Makefile
 @@ -15,8 +15,8 @@ SDL?=SDL
@@ -31848,7 +32030,7 @@ index e5913f0..4ea7e9f 100644
  include ../common/ui/ui.mk
 -SOURCE = cheatdb.c cheatdb_data.c \
 -         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/audio_manager.c \
-+SOURCE = cheatdb.c cheatdb_data.c cheatdb_mine.c ../common/cjson/cJSON.c \
++SOURCE = cheatdb.c cheatdb_data.c cheatdb_mine.c ../common/arcade_names.c ../common/cjson/cJSON.c \
 +         ../common/utils.c ../common/api.c ../common/text_shape.c ../common/i18n.c ../common/audio_manager.c \
           ../common/config.c ../common/scaler.c ../common/wget_fetch.c \
           $(UI_COMPONENT_SRCS) $(UI_DIR)/ui_list.c \
@@ -32022,10 +32204,10 @@ index a28ea08..4c820e4 100644
  			}
 diff --git a/workspace/all/cheatdb/cheatdb_mine.c b/workspace/all/cheatdb/cheatdb_mine.c
 new file mode 100644
-index 0000000..30360fa
+index 0000000..a424500
 --- /dev/null
 +++ b/workspace/all/cheatdb/cheatdb_mine.c
-@@ -0,0 +1,441 @@
+@@ -0,0 +1,499 @@
 +#define _GNU_SOURCE
 +// "Cheats for my games" (NX Redux RU): instead of the whole 256 MB cheats.zip,
 +// look at the games on the card and fetch only their .cht files from the
@@ -32050,6 +32232,7 @@ index 0000000..30360fa
 +
 +#include "cjson/cJSON.h"
 +#include "defines.h"
++#include "arcade_names.h"
 +#include "wget_fetch.h"
 +
 +#define API_CHT "https://api.github.com/repos/libretro/libretro-database/contents/cht"
@@ -32075,6 +32258,9 @@ index 0000000..30360fa
 +}
 +
 +// "The Legend of Zelda - A Link to the Past (USA) [!].sfc" -> "legendofzeldaalinktothepast"
++// A title as a matching key: lower-case letters and digits only, words joined.
++// Tags in brackets are cut; "the", "disney's" and similar filler words are
++// dropped; Roman numerals become digits ("III" = "3"); "&" counts as "and".
 +static void norm(const char* in, char* out, size_t sz) {
 +	char t[512];
 +	snprintf(t, sizeof(t), "%s", in);
@@ -32086,19 +32272,39 @@ index 0000000..30360fa
 +			*p = 0;
 +			break;
 +		}
-+	// "Legend of Zelda, The" / "The Legend of Zelda"
-+	char* the = strcasestr(t, ", the");
-+	if (the)
-+		memmove(the, the + 5, strlen(the + 5) + 1);
-+	const char* s = t;
-+	while (*s == ' ')
-+		s++;
-+	if (!strncasecmp(s, "the ", 4))
-+		s += 4;
++	static const char* drop[] = {"the", "disney", "disneys", "a", "s", NULL};
 +	size_t o = 0;
-+	for (; *s && o + 1 < sz; s++)
-+		if (isalnum((unsigned char)*s))
-+			out[o++] = (char)tolower((unsigned char)*s);
++	const char* p = t;
++	while (*p && o + 1 < sz) {
++		while (*p && !isalnum((unsigned char)*p) && *p != '&')
++			p++;
++		if (!*p)
++			break;
++		char w[64];
++		size_t n = 0;
++		if (*p == '&') {
++			snprintf(w, sizeof(w), "and");
++			p++;
++		} else {
++			while (*p && isalnum((unsigned char)*p) && n + 1 < sizeof(w))
++				w[n++] = (char)tolower((unsigned char)*p++);
++			w[n] = 0;
++		}
++		bool skip = false;
++		for (int i = 0; drop[i]; i++)
++			if (!strcmp(w, drop[i]))
++				skip = true;
++		if (skip)
++			continue;
++		if (!strcmp(w, "ii"))
++			snprintf(w, sizeof(w), "2");
++		else if (!strcmp(w, "iii"))
++			snprintf(w, sizeof(w), "3");
++		else if (!strcmp(w, "iv"))
++			snprintf(w, sizeof(w), "4");
++		for (size_t i = 0; w[i] && o + 1 < sz; i++)
++			out[o++] = w[i];
++	}
 +	out[o] = 0;
 +}
 +
@@ -32248,7 +32454,25 @@ index 0000000..30360fa
 +		if (!usa && (strstr(name, "USA") || strstr(name, "World")))
 +			usa = name;
 +	}
-+	return usa ? usa : first;
++	if (usa || first)
++		return usa ? usa : first;
++	// NX Redux RU: no exact title: a listed title that starts with this one and
++	// only adds a subtitle ("Double Dragon 3" -> "Double Dragon 3 The Sacred
++	// Stones"), never a number ("Adventure Island" is not "Adventure Island 2")
++	size_t kl = strlen(key);
++	if (kl < 8)
++		return NULL;
++	const char* best = NULL;
++	size_t best_len = 0;
++	for (int i = 0; i < l->n; i++) {
++		const char* k = l->keys[i];
++		if (strncmp(k, key, kl) || isdigit((unsigned char)k[kl]))
++			continue;
++		size_t len = strlen(k);
++		if (!best || len < best_len)
++			best = l->names[i], best_len = len;
++	}
++	return best;
 +}
 +
 +static int folder_tag(const char* name, char* tag, size_t sz) {
@@ -32400,14 +32624,22 @@ index 0000000..30360fa
 +			free(games);
 +			continue;
 +		}
++		// NX Redux RU: cheats go where the emulator looks: Cheats/<the folder's
++		// own tag> (MAME, CPS1, MGBA...), not the database's folder tag
 +		char dest_dir[700];
-+		snprintf(dest_dir, sizeof(dest_dir), "%s/%s", p->cheats_dir, ctag);
++		snprintf(dest_dir, sizeof(dest_dir), "%s/%s", p->cheats_dir, tag);
 +		mkdir(dest_dir, 0755);
++		bool arcade = !strcmp(ctag, "FBN");
++		static ArcadeNames* fbn = NULL;
++		if (arcade && !fbn)
++			fbn = ArcadeNames_load(RES_PATH "/arcade/FBN.txt");
 +		bool header = false;
 +		for (int g = 0; g < ng; g++) {
 +			r->games++;
 +			char key[256];
-+			norm(games[g], key, sizeof(key));
++			// arcade zips are short names ("dino.zip"): match the full title
++			const char* title = arcade && fbn ? ArcadeNames_get(fbn, games[g]) : NULL;
++			norm(title && title[0] ? title : games[g], key, sizeof(key));
 +			const char* hit = key[0] ? best_match(&l, games[g], key) : NULL;
 +			if (!hit) {
 +				r->missing++;
@@ -32421,7 +32653,15 @@ index 0000000..30360fa
 +				continue;
 +			}
 +			char dest[1200];
-+			snprintf(dest, sizeof(dest), "%s/%s", dest_dir, hit);
++			if (arcade) { // named after the zip, the way the emulator looks it up
++				char stem[400];
++				snprintf(stem, sizeof(stem), "%s", games[g]);
++				char* d = strrchr(stem, '.');
++				if (d)
++					*d = 0;
++				snprintf(dest, sizeof(dest), "%s/%s.cht", dest_dir, stem);
++			} else
++				snprintf(dest, sizeof(dest), "%s/%s", dest_dir, hit);
 +			struct stat st;
 +			if (stat(dest, &st) == 0 && st.st_size > 0) {
 +				r->already++;
@@ -38602,10 +38842,10 @@ index 0000000..d4ab3f3
 +}
 diff --git a/workspace/all/handbook/hb_text.c b/workspace/all/handbook/hb_text.c
 new file mode 100644
-index 0000000..d0612b1
+index 0000000..cc2eba5
 --- /dev/null
 +++ b/workspace/all/handbook/hb_text.c
-@@ -0,0 +1,256 @@
+@@ -0,0 +1,257 @@
 +// Texts of the Handbook (NX Redux RU). Markup, one line each:
 +//   "# Heading"   a heading inside the page
 +//   "- text"      a bullet
@@ -38702,6 +38942,7 @@ index 0000000..d0612b1
 +	"- Остальные автоматы → Roms/Arcade (FBN) или Roms/Arcade MAME (MAME)\n"
 +	"Первые четыре и Arcade (FBN) работают на эмуляторе FinalBurn Neo — ему нужны архивы из свежих наборов FBNeo. MAME — это MAME 2003-Plus, ему нужны наборы MAME 0.78. Архив из чужого набора может не запуститься.\n"
 +	"Если FinalBurn Neo пишет «romset is missing files» или «Romset is unknown», значит, архив из другого набора. Чаще всего это наборы для MAME 2003: перенесите такие игры в Roms/Arcade MAME (MAME) — там они запустятся.\n"
++	"Играм Neo-Geo в MAME (Metal Slug и другие) нужен neogeo.zip из набора MAME 2003-Plus: положите его в Bios/MAME — прошивка сама скопирует его к играм и спрячет из списка. Почему игра не запустилась, записано в Отчёты/Не запустились.txt.\n"
 +	"\n"
 +	"# Через кабель USB\n"
 +	"Приложения → Подключение к ПК, затем подключите приставку к компьютеру. Карта откроется в Проводнике как устройство, как телефон. Закончили — нажмите B, списки игр обновятся.\n"
@@ -39206,7 +39447,7 @@ index 717897d..56ca84f 100644
  # RA support
  ifneq (,$(filter $(PLATFORM),tg5040 tg5050 my355))
 diff --git a/workspace/all/minarch/ma_core.c b/workspace/all/minarch/ma_core.c
-index 7e7004d..71f1625 100644
+index 7e7004d..f0cbb4d 100644
 --- a/workspace/all/minarch/ma_core.c
 +++ b/workspace/all/minarch/ma_core.c
 @@ -1,3 +1,7 @@
@@ -39217,7 +39458,7 @@ index 7e7004d..71f1625 100644
  #include "ma_internal.h"
  #include "utils.h"
  #include "ma_core.h"
-@@ -266,6 +270,62 @@ void Core_applyPendingAV(void) {
+@@ -266,6 +270,75 @@ void Core_applyPendingAV(void) {
  	pending_av.has_geometry = 0;
  }
  
@@ -39273,6 +39514,19 @@ index 7e7004d..71f1625 100644
 +	fprintf(f, "  что случилось: %s\n", why);
 +	if (Core_lastMessages[0])
 +		fprintf(f, "  сообщение ядра: %s\n", Core_lastMessages);
++	// a hint for the usual causes
++	const char* hint = NULL;
++	if (strstr(core.name, "mame2003"))
++		hint = "архив должен быть из набора MAME 2003-Plus (0.78). Играм Neo-Geo (Metal Slug и др.) нужен neogeo.zip того же набора: "
++			   "положите его в Bios/MAME — прошивка сама скопирует его к играм и спрячет из списка";
++	else if (strstr(core.name, "fbneo") || strstr(core.name, "FinalBurn"))
++		hint = "архив должен быть из набора FinalBurn Neo. Если игра из набора MAME 2003 — перенесите её в Roms/Arcade MAME (MAME). "
++			   "Для игр Neo-Geo нужен neogeo.zip в Bios/NEOGEO";
++	else if (strstr(Core_lastMessages, "BIOS") || strstr(Core_lastMessages, "bios"))
++		hint = "не хватает BIOS: откройте «Проверку игр» — она покажет, какой файл и куда положить";
++	else
++		hint = "проверьте, что файл игры целый и от той же консоли; «Проверка игр» покажет, не нужен ли BIOS";
++	fprintf(f, "  что делать: %s\n", hint);
 +	fclose(f);
 +	sync();
 +}
@@ -39280,7 +39534,7 @@ index 7e7004d..71f1625 100644
  void Core_load(void) {
  	core.has_netpacket = false;
  
-@@ -276,6 +336,7 @@ void Core_load(void) {
+@@ -276,6 +349,7 @@ void Core_load(void) {
  	if (!core.load_game(&game_info)) {
  		// running a core with no loaded game is a guaranteed crash inside the core
  		LOG_error("core refused to load game: %s\n", game_info.path);
@@ -39288,7 +39542,7 @@ index 7e7004d..71f1625 100644
  		if (CoreNetplay_isActive()) // the core gave up waiting for the peer
  			Menu_notice("Netplay failed", "Couldn't connect to the other player.", 3000);
  		exit(EXIT_FAILURE);
-@@ -290,6 +351,7 @@ void Core_load(void) {
+@@ -290,6 +364,7 @@ void Core_load(void) {
  			// the core was promised a GL context it will never get: its GL
  			// calls would fail and its frames are not pixel data
  			LOG_error("GPU core context could not be started: %s\n", game_info.path);
@@ -40323,6 +40577,21 @@ index 0000000..162a9a5
 +#define USE_GME_SPC
 +#define USE_GME_VGM
 +#endif
+diff --git a/workspace/all/musicplayer/lyrics.c b/workspace/all/musicplayer/lyrics.c
+index 973b106..3f4639d 100644
+--- a/workspace/all/musicplayer/lyrics.c
++++ b/workspace/all/musicplayer/lyrics.c
+@@ -172,6 +172,10 @@ static void publish_lines(const LyricLine* lines, int count, int my_gen) {
+ 
+ // Returns malloc'd synced LRC text, or NULL.
+ static char* fetch_online_lrc(const FetchArgs* args, int my_gen) {
++	// NX Redux RU: no song is longer than 20 minutes: an audiobook or a long
++	// mix has no lyrics, so the network is left alone
++	if (args->duration_sec > 20 * 60)
++		return NULL;
+ 	// URL-encode artist and title separately
+ 	char encoded_artist[512];
+ 	char encoded_title[512];
 diff --git a/workspace/all/musicplayer/module_library.c b/workspace/all/musicplayer/module_library.c
 index 02b3767..3937483 100644
 --- a/workspace/all/musicplayer/module_library.c
